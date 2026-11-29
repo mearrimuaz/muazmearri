@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) 0 clamp(64px,8vw,96px);background:radial-gradient(ellipse 70% 80% at 85% 0,var(--glow),transparent 70%)}
 .hero .container{position:relative;z-index:2}
-#cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.55;pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.85;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 78%);opacity:.7}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:center}
@@ -469,98 +469,100 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     })();
   } else typed.style.borderRightColor='transparent';
 
-  // hero canvas: animated neural network (drifting nodes, links, travelling signals)
-  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,nodes=[],sigs=[],running=false,heroVisible=true,last=0,D=140,mx=-1e4,my=-1e4,fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
+  // hero canvas: layered neural network with forward-pass signals
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,layers=[],edges=[],pulses=[],running=false,heroVisible=true,last=0,nextPass=0,mx=-1e4,my=-1e4,fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
   var col={a:'#22d3ee',b:'#a78bfa',on:'#000'};
   function readCol(){var cs=getComputedStyle(root);col.a=cs.getPropertyValue('--accent').trim();col.b=cs.getPropertyValue('--accent2').trim();col.on=cs.getPropertyValue('--on-accent').trim()}
   function rnd(a,b){return a+Math.random()*(b-a)}
-  function fade(x){return x>=W*.6?1:.5+.5*Math.max(0,x)/(W*.6)}
-  function mk(){
-    var a=Math.random()*6.283,s=rnd(.15,.35);
-    return {x:rnd(0,W),y:rnd(0,H),vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:rnd(1.5,3),ph:rnd(0,6.28),alt:Math.random()<.2}
+  function fade(x){return x>=W*.55?1:.3+.7*Math.max(0,x)/(W*.55)}
+  function build(){
+    var sizes=W<600?[3,5,5,2]:W<1000?[4,6,7,6,3]:[4,7,9,9,7,3];
+    var L=sizes.length,x0=W*.06,x1=W*.94,mxn=Math.max.apply(null,sizes),G=Math.min(56,(H*.82)/mxn),cy=24+G*(mxn-1)/2;
+    layers=[];edges=[];pulses=[];
+    for(var l=0;l<L;l++){
+      var n=sizes[l],gap=G,y0=cy-gap*(n-1)/2,arr=[];
+      for(var i=0;i<n;i++)arr.push({bx:x0+(x1-x0)*l/(L-1),by:y0+gap*i,x:0,y:0,a:0,fired:-1e9,ph:rnd(0,6.28),r:l===0||l===L-1?5:4});
+      layers.push(arr);
+    }
+    for(l=0;l<L-1;l++){
+      var e=[];
+      for(i=0;i<layers[l].length;i++)for(var j=0;j<layers[l+1].length;j++)e.push({i:i,j:j,w:rnd(-1,1)});
+      edges.push(e);
+    }
+    place(0);
   }
-  function spawn(from){
-    var i=from===undefined?(Math.random()*nodes.length)|0:from,a=nodes[i],c=[];
-    if(!a)return null;
-    for(var j=0;j<nodes.length;j++){if(j===i)continue;var dx=nodes[j].x-a.x,dy=nodes[j].y-a.y;if(dx*dx+dy*dy<D*D)c.push(j)}
-    if(!c.length)return null;
-    return {a:i,b:c[(Math.random()*c.length)|0],p:0,alt:Math.random()<.5,sp:rnd(.012,.022)};
+  function place(t){
+    for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){
+      var o=layers[l][i];
+      o.x=o.bx+Math.cos(t/2100+o.ph)*7;o.y=o.by+Math.sin(t/1700+o.ph)*9;
+    }
+  }
+  function fire(l,i,t){
+    var o=layers[l][i];
+    o.a=1;
+    if(l>=layers.length-1||t-o.fired<700)return;
+    o.fired=t;
+    var next=layers[l+1].length,k=Math.min(next,2+((Math.random()*2)|0));
+    for(var c=0;c<k&&pulses.length<160;c++)pulses.push({l:l,i:i,j:(Math.random()*next)|0,p:0,sp:rnd(.0011,.0017)});
   }
   function resize(){
     var r=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
     W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    D=W<600?110:140;
-    var n=W<600?28:W<1000?45:70;while(nodes.length<n)nodes.push(mk());nodes.length=n;
-    nodes.forEach(function(o){if(o.x>W)o.x=rnd(0,W);if(o.y>H)o.y=rnd(0,H)});
-    sigs.length=0;
-    readCol();if(!running)draw(0);
+    readCol();build();if(!running)draw(0);
   }
   function draw(t){
-    var i,j,o,p,dx,dy,d,al,n=nodes.length;
     ctx.clearRect(0,0,W,H);
-    ctx.lineWidth=1;ctx.strokeStyle=col.a;
-    for(i=0;i<n;i++){
-      o=nodes[i];
-      for(j=i+1;j<n;j++){
-        p=nodes[j];dx=o.x-p.x;dy=o.y-p.y;d=dx*dx+dy*dy;
-        if(d<D*D){
-          d=Math.sqrt(d);al=(1-d/D)*.35*fade((o.x+p.x)/2);
-          ctx.globalAlpha=al;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(p.x,p.y);ctx.stroke();
-        }
-      }
-      if(fine){
-        dx=o.x-mx;dy=o.y-my;d=dx*dx+dy*dy;
-        if(d<150*150){
-          d=Math.sqrt(d);ctx.globalAlpha=(1-d/150)*.2*fade(o.x);
-          ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(mx,my);ctx.stroke();
-        }
-      }
+    var l,i,o,p,e,k;
+    // connections, coloured by weight sign, thickness by weight size
+    for(l=0;l<edges.length;l++)for(k=0;k<edges[l].length;k++){
+      e=edges[l][k];o=layers[l][e.i];p=layers[l+1][e.j];
+      ctx.strokeStyle=e.w>0?col.a:col.b;ctx.lineWidth=.4+Math.abs(e.w)*.9;
+      ctx.globalAlpha=(.07+.1*Math.abs(e.w)+.25*Math.max(o.a,p.a)*.5)*fade((o.x+p.x)/2);
+      ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(p.x,p.y);ctx.stroke();
     }
-    for(i=0;i<n;i++){
-      o=nodes[i];var cc=o.alt?col.b:col.a,f=fade(o.x),pulse=.5+.5*Math.sin(t/700+o.ph);
-      ctx.fillStyle=cc;
-      ctx.globalAlpha=(.08+.12*pulse)*f;
-      ctx.beginPath();ctx.arc(o.x,o.y,o.r*(3+2*pulse),0,6.283);ctx.fill();
-      ctx.globalAlpha=(.7+.3*pulse)*f;
-      ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.283);ctx.fill();
+    // signals travelling forward with a short glowing trail
+    ctx.lineCap='round';
+    for(k=0;k<pulses.length;k++){
+      var s=pulses[k];o=layers[s.l][s.i];p=layers[s.l+1][s.j];
+      var p0=Math.max(0,s.p-.22),ax=o.x+(p.x-o.x)*p0,ay=o.y+(p.y-o.y)*p0,bx=o.x+(p.x-o.x)*s.p,by=o.y+(p.y-o.y)*s.p,f=fade(bx);
+      ctx.strokeStyle=col.a;ctx.lineWidth=2;ctx.globalAlpha=.55*f;
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+      ctx.fillStyle=col.a;ctx.globalAlpha=.25*f;ctx.beginPath();ctx.arc(bx,by,6,0,6.283);ctx.fill();
+      ctx.globalAlpha=f;ctx.beginPath();ctx.arc(bx,by,2.4,0,6.283);ctx.fill();
     }
-    for(i=0;i<sigs.length;i++){
-      var s=sigs[i],a=nodes[s.a],b=nodes[s.b];if(!a||!b)continue;
-      var x=a.x+(b.x-a.x)*s.p,y=a.y+(b.y-a.y)*s.p,f2=fade(x);
-      ctx.fillStyle=s.alt?col.b:col.a;
-      ctx.globalAlpha=.25*f2;ctx.beginPath();ctx.arc(x,y,5,0,6.283);ctx.fill();
-      ctx.globalAlpha=Math.min(1,f2+.2);ctx.beginPath();ctx.arc(x,y,2.5,0,6.283);ctx.fill();
+    // neurons: ring + fill that lights up when activated
+    for(l=0;l<layers.length;l++)for(i=0;i<layers[l].length;i++){
+      o=layers[l][i];var f2=fade(o.x),cc=l===0||l===layers.length-1?col.b:col.a;
+      if(o.a>.02){ctx.fillStyle=cc;ctx.globalAlpha=.22*o.a*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r*3.2,0,6.283);ctx.fill()}
+      ctx.fillStyle=cc;ctx.globalAlpha=(.25+.75*o.a)*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r+1.5*o.a,0,6.283);ctx.fill();
+      ctx.strokeStyle=cc;ctx.lineWidth=1.2;ctx.globalAlpha=.8*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r+3,0,6.283);ctx.stroke();
     }
     ctx.globalAlpha=1;
   }
   function step(t){
     if(!running)return;
-    var dt=Math.min(40,t-last)||16;last=t;var k=dt/16,i,o;
-    for(i=0;i<nodes.length;i++){
-      o=nodes[i];
-      if(fine){
-        var dx=mx-o.x,dy=my-o.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<150&&d>1){var pf=(1-d/150)*.06*k;o.x+=dx/d*pf*20*.1;o.y+=dy/d*pf*20*.1}
-      }
-      o.x+=o.vx*k;o.y+=o.vy*k;
-      if(o.x<0){o.x=0;o.vx=Math.abs(o.vx)}else if(o.x>W){o.x=W;o.vx=-Math.abs(o.vx)}
-      if(o.y<0){o.y=0;o.vy=Math.abs(o.vy)}else if(o.y>H){o.y=H;o.vy=-Math.abs(o.vy)}
+    var dt=Math.min(40,t-last)||16;last=t;
+    place(t);
+    // start a new forward pass from a few input neurons
+    if(t>nextPass){
+      var inp=layers[0],m=1+((Math.random()*2)|0);
+      for(var c=0;c<m;c++)fire(0,(Math.random()*inp.length)|0,t);
+      nextPass=t+rnd(900,1600);
     }
-    for(i=sigs.length-1;i>=0;i--){
-      var s=sigs[i],a=nodes[s.a],b=nodes[s.b],ex=b.x-a.x,ey=b.y-a.y;
-      if(ex*ex+ey*ey>D*D){sigs.splice(i,1);continue}
-      s.p+=s.sp*k;
-      if(s.p>=1){
-        var nx=Math.random()<.5?spawn(s.b):null;
-        if(nx){sigs[i]=nx}else sigs.splice(i,1);
-      }
+    // mouse: hovering a neuron makes it fire
+    if(fine)for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){
+      var o=layers[l][i],dx=o.x-mx,dy=o.y-my;
+      if(dx*dx+dy*dy<26*26)fire(l,i,t);
     }
-    var target=nodes.length?10+((nodes.length/7)|0)%6:0,tries=0;
-    while(sigs.length<target&&tries++<10){var sp=spawn();if(sp)sigs.push(sp)}
+    for(var k=pulses.length-1;k>=0;k--){
+      var s=pulses[k];s.p+=s.sp*dt;
+      if(s.p>=1){pulses.splice(k,1);fire(s.l+1,s.j,t)}
+    }
+    for(l=0;l<layers.length;l++)for(i=0;i<layers[l].length;i++)layers[l][i].a*=Math.pow(.94,dt/16);
     draw(t);requestAnimationFrame(step);
   }
   function setRun(){
-    var on=!reduced&&heroVisible&&!document.hidden;
+    var on=heroVisible&&!document.hidden;
     if(on&&!running){running=true;last=performance.now();requestAnimationFrame(step)}
     else if(!on)running=false;
   }
