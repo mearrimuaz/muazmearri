@@ -1246,7 +1246,6 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* teaser bubble: pops up by itself, types its message, rotates a few lines */
   var teaser=$('#teaser'),ttx=$('#teaserTx'),tOff=false,tTimer;
-  try{tOff=sessionStorage.getItem('teaserOff')==='1'}catch(e){}
   var TEASE={en:['Need a website or an app? I can help you start.','Ask me about Muaz\'s work, skills or prices.','Want a quote? It takes 3 quick questions.'],
              ar:['تحتاج موقعًا أو تطبيقًا؟ يمكنني مساعدتك في البدء.','اسألني عن أعمال معاذ ومهاراته والأسعار.','تريد عرض سعر؟ 3 أسئلة سريعة فقط.']};
   function typeTease(n){
@@ -1254,7 +1253,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     var lines=TEASE[lang()],ch=gr(lines[n%lines.length]),c=0;teaser.hidden=false;
     (function tk(){if(tOff)return;ttx.textContent=ch.slice(0,++c).join('');if(c<ch.length)tTimer=setTimeout(tk,35);else tTimer=setTimeout(function(){typeTease(n+1)},5000)})();
   }
-  function hideTease(off){teaser.hidden=true;clearTimeout(tTimer);if(off){tOff=true;try{sessionStorage.setItem('teaserOff','1')}catch(e){}}}
+  function hideTease(off){teaser.hidden=true;clearTimeout(tTimer);if(off)tOff=true;}
   teaser.addEventListener('click',function(e){if(e.target.id==='teaserX'){hideTease(true);return}hideTease(true);openChat()});
   chatBtn.addEventListener('click',function(){hideTease(true)});
   setTimeout(function(){typeTease(0)},3500);
