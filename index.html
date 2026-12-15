@@ -428,6 +428,15 @@ footer a:hover{color:var(--accent)}
 .chat-fab .dotn{position:absolute;top:4px;inset-inline-end:4px;width:13px;height:13px;border-radius:50%;background:var(--accent3);border:2px solid var(--bg)}
 .chat-fab[aria-expanded="true"] .dotn,.chat-fab.seen .dotn{display:none}
 
+/* chat teaser bubble */
+.teaser{position:fixed;bottom:30px;inset-inline-end:92px;z-index:91;max-width:min(270px,calc(100vw - 120px));display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:18px;border-end-end-radius:6px;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);font-size:.9rem;line-height:1.45;cursor:pointer;animation:teaseIn .5s var(--spring)}
+[dir="rtl"] .teaser{border-end-end-radius:18px;border-end-start-radius:6px}
+.teaser b{display:block;font-size:.95rem;margin-bottom:2px}
+.teaser .tx{min-height:2.9em}
+.teaser button{flex:none;border:0;background:transparent;color:var(--muted);font-size:1.1rem;line-height:1;cursor:pointer;padding:0 2px}
+@keyframes teaseIn{from{opacity:0;transform:translateY(12px) scale(.9)}}
+body.chat-open .teaser{display:none}
+@media (max-width:520px){.teaser{bottom:20px;inset-inline-end:84px}}
 /* chat */
 .chat{position:fixed;inset-inline-end:22px;bottom:94px;z-index:95;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 130px));height:min(580px,calc(100dvh - 130px));display:flex;flex-direction:column;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;transform-origin:bottom right;animation:chatIn .45s var(--spring)}
 [dir="rtl"] .chat{transform-origin:bottom left}
@@ -784,6 +793,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
   <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
+<div class="teaser" id="teaser" role="status" hidden><div><b data-ar="مرحبًا 👋">Hi there 👋</b><span class="tx" id="teaserTx"></span></div><button type="button" id="teaserX" aria-label="Dismiss" data-ar-aria="إغلاق">×</button></div>
 <section class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
   <div class="chat-head">
     <span class="av" aria-hidden="true"></span>
@@ -1199,6 +1209,22 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     }
   });
   langListeners.push(function(){if(started)restart()});
+
+  /* teaser bubble: pops up by itself, types its message, rotates a few lines */
+  var teaser=$('#teaser'),ttx=$('#teaserTx'),tOff=false,tTimer;
+  try{tOff=sessionStorage.getItem('teaserOff')==='1'}catch(e){}
+  var TEASE={en:['Need a website or an app? I can help you start.','Ask me about Muaz\'s work, skills or prices.','Want a quote? It takes 3 quick questions.'],
+             ar:['تحتاج موقعًا أو تطبيقًا؟ يمكنني مساعدتك في البدء.','اسألني عن أعمال معاذ ومهاراته والأسعار.','تريد عرض سعر؟ 3 أسئلة سريعة فقط.']};
+  function typeTease(n){
+    clearTimeout(tTimer);if(tOff||!chat.hidden){teaser.hidden=true;return}
+    var lines=TEASE[lang()],ch=gr(lines[n%lines.length]),c=0;teaser.hidden=false;
+    (function tk(){if(tOff)return;ttx.textContent=ch.slice(0,++c).join('');if(c<ch.length)tTimer=setTimeout(tk,35);else tTimer=setTimeout(function(){typeTease(n+1)},5000)})();
+  }
+  function hideTease(off){teaser.hidden=true;clearTimeout(tTimer);if(off){tOff=true;try{sessionStorage.setItem('teaserOff','1')}catch(e){}}}
+  teaser.addEventListener('click',function(e){if(e.target.id==='teaserX'){hideTease(true);return}hideTease(true);openChat()});
+  chatBtn.addEventListener('click',function(){hideTease(true)});
+  setTimeout(function(){typeTease(0)},3500);
+  langListeners.push(function(){if(!teaser.hidden)typeTease(0)});
 
   /* ---------- init ---------- */
   applyLang(lang(),false);
