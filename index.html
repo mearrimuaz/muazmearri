@@ -14,11 +14,11 @@
 (function(){var r=document.documentElement,t=null,l=null;
 try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
 var q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')l=q;
-r.setAttribute('data-theme',t||'dark');try{var p=localStorage.getItem('palette');if(p)r.setAttribute('data-palette',p)}catch(e){}if(l==='ar'){r.lang='ar';r.dir='rtl'}})();
+r.setAttribute('data-theme',t||'dark');if(l==='ar'){r.lang='ar';r.dir='rtl'}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f4ef;--bg2:#eeebe3;--card:#ffffff;--text:#0d0c14;--muted:#57546b;--line:rgba(13,12,20,.11);
@@ -26,9 +26,9 @@ r.setAttribute('data-theme',t||'dark');try{var p=localStorage.getItem('palette')
   --nav-bg:rgba(246,244,239,.72);--grain:.05;
   --shadow:0 2px 6px rgba(13,12,20,.05),0 18px 40px -18px rgba(13,12,20,.25);
   --r:14px;--r-lg:24px;--ease:cubic-bezier(.22,.61,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
-  --display:Syne,"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --body:Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;
+  --display:"Plus Jakarta Sans",Cairo,system-ui,sans-serif;
+  --body:Inter,Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",Cairo,ui-monospace,Consolas,monospace;
 }
 [data-theme="dark"]{
   --bg:#08080d;--bg2:#0d0d15;--card:#12121c;--text:#f2f1f8;--muted:#a4a2b8;--line:rgba(255,255,255,.09);
@@ -45,6 +45,10 @@ html:not([data-theme="dark"])[data-palette="ocean"]{--accent:#0b6fd4;--accent2:#
 html:not([data-theme="dark"])[data-palette="lime"]{--accent:#3d7a00;--accent2:#0b8f5a;--accent3:#a37200;--on-accent:#fff}
 .swatch{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));transition:transform .6s var(--spring)}
 #palBtn:hover .swatch{transform:rotate(180deg) scale(1.1)}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#6ef3cf}
+@property --accent2{syntax:"<color>";inherits:true;initial-value:#9585ff}
+@property --accent3{syntax:"<color>";inherits:true;initial-value:#ff7ab6}
+html{transition:--accent 1.8s ease,--accent2 1.8s ease,--accent3 1.8s ease}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--body);font-size:1rem;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
@@ -98,7 +102,7 @@ header.hide{transform:translateY(-100%)}
 .icon-btn svg{width:18px;height:18px}
 .lang{display:flex;align-items:center;gap:2px;padding:4px;font-weight:600;font-size:.85rem}
 .lang span{padding:4px 10px;border-radius:99px;color:var(--muted);transition:background .3s,color .3s;line-height:1.3}
-.lang .l-ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:1rem}
+.lang .l-ar{font-family:Cairo,sans-serif;font-size:1rem}
 html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);color:var(--bg)}
 #menuBtn{display:none}
 .moon{display:none}
@@ -129,21 +133,24 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
 .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 1.8s var(--ease) infinite}
 @keyframes ping{to{transform:scale(3);opacity:0}}
-.hero h1{font-family:var(--display);font-size:clamp(3.2rem,10.5vw,8.6rem);font-weight:800;line-height:.92;letter-spacing:-.05em;margin:0 0 26px}
-.hero h1{direction:ltr}
-[dir="rtl"] .hero h1{text-align:right}
-.hero h1 .w{display:inline-block;white-space:nowrap}
-.hero h1 .w+.w{margin-left:.22em}
-.hero h1 .w:last-child{background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent3),var(--accent2),var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 7s linear infinite}
-.hero h1 .w:last-child .ch{color:transparent}
+.hi{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:500;color:var(--muted);margin:0 0 12px}
+.hi b{font-family:var(--display);font-weight:800}
+.shim,.hi b,.tw{background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent3),var(--accent2),var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
 @keyframes shimmer{to{background-position:-250% 0}}
-.roles .lbl{display:inline-block;direction:ltr}
+.wave{display:inline-block;animation:wave 2.6s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,55%,100%{transform:none}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.hero h1{font-family:var(--display);font-size:clamp(2.3rem,5.2vw,4.3rem);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin:0 0 22px}
+[lang="ar"] .hero h1{line-height:1.45}
+.tw-line{display:block}
+.caret{display:inline-block;width:.08em;min-width:3px;height:.92em;margin-inline-start:.08em;vertical-align:-.1em;background:var(--accent);border-radius:2px;animation:blink 1s steps(1) infinite}
+.sub{transition:opacity .35s,transform .35s var(--ease)}
+.sub.out{opacity:0;transform:translateY(8px)}
 .ch{display:inline-block;animation:chIn .9s var(--ease) both;animation-delay:calc(var(--i)*45ms + 120ms);transition:transform .45s var(--spring),color .3s}
 .ch:hover{transform:translateY(-.12em) rotate(-6deg)}
 @keyframes chIn{from{opacity:0;transform:translateY(.6em) rotate(8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .roles{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.3rem);font-weight:500;margin:0 0 22px;min-height:1.8em}
 .roles .lbl{color:var(--accent)}
-[lang="ar"] .roles{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600}
+[lang="ar"] .roles{font-family:Cairo,sans-serif;font-weight:600}
 #typed{color:var(--text);border-inline-end:2px solid var(--accent);padding-inline-end:4px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{border-color:transparent}}
 .lede{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--muted);max-width:56ch;margin:0 0 38px}
@@ -165,7 +172,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .stat span{font-size:.86rem;color:var(--muted)}
 .hero-grid>div>*{animation:fadeUp .9s var(--ease) both}
 .hero-grid>div>*:nth-child(1){animation-delay:.05s}.hero-grid>div>*:nth-child(3){animation-delay:.55s}.hero-grid>div>*:nth-child(4){animation-delay:.65s}.hero-grid>div>*:nth-child(5){animation-delay:.75s}
-.hero-grid>div>h1{animation:none}
+
 @media (max-width:900px){
   .hero{min-height:auto;padding-top:110px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
@@ -300,7 +307,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 @keyframes prog{to{width:92%}}
 /* portfolio */
 .s-pf{background:radial-gradient(60% 70% at 80% 20%,rgba(149,133,255,.35),transparent),#08080d;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
-.s-pf .big{font:800 clamp(2rem,6vw,3.2rem)/.9 Syne,sans-serif;letter-spacing:-.05em;background:linear-gradient(100deg,#6ef3cf,#9585ff 60%,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-pf .big{font:800 clamp(2rem,6vw,3.2rem)/.95 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em;background:linear-gradient(100deg,#6ef3cf,#9585ff 60%,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .s-pf .ln{height:6px;width:46%;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px}
 .s-pf .ln+.ln{width:30%;background:rgba(255,255,255,.12)}
 .s-pf .pill{position:absolute;top:10px;right:10px;font:600 9px var(--body);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 8px}
@@ -335,7 +342,7 @@ section.alt .timeline li::before{background:var(--bg2)}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .card:hover::before{transform:scaleX(1)}
 .metric{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent2);margin-bottom:14px;line-height:1.5}
-[lang="ar"] .metric,[lang="ar"] .work .tag{font-family:"IBM Plex Sans Arabic",sans-serif}
+[lang="ar"] .metric,[lang="ar"] .work .tag{font-family:Cairo,sans-serif}
 .card h3{font-size:1.25rem;margin-bottom:10px;font-family:var(--display)}
 .card p{color:var(--muted);font-size:.98rem;margin:0 0 20px;flex:1}
 .card .chips{margin-bottom:6px}
@@ -511,9 +518,9 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       <div class="hero-grid">
         <div>
           <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-ar="مصمم مواقع وتطبيقات · مؤسس Shaheen Vision · باحث دكتوراه في جامعة إسطنبول التقنية">Web &amp; App Designer · Founder of Shaheen Vision · Ph.D. Researcher at ITU</span></span>
-          <h1 id="name" aria-label="Muaz Mearri">Muaz Mearri</h1>
-          <p class="roles"><span class="lbl" aria-hidden="true">&gt;_ </span><span id="typed">Web Design</span></p>
-          <p class="lede" data-ar="أصمّم وأبني <strong>مواقع وتطبيقات لا تُنسى</strong>، من الفكرة الأولى حتى الإطلاق. وأنا أيضًا مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية، لذلك أستطيع أن أُدخل ذكاءً اصطناعيًا حقيقيًا إلى منتجك.">I design and build <strong>memorable websites and apps</strong>, from the first sketch to launch. I'm also the founder of Shaheen Vision and a Ph.D. researcher in computer vision at Istanbul Technical University, so I can bring real AI into your product.</p>
+          <p class="hi" data-ar="مرحبًا، أنا <b>Muaz Mearri</b> <span class='wave'>👋</span>">Hi, I'm <b>Muaz Mearri</b> <span class="wave">👋</span></p>
+          <h1><span data-ar="أصمّم وأبني">I design &amp; build</span><span class="tw-line"><span class="tw" id="heroTw"></span><span class="caret" aria-hidden="true"></span></span></h1>
+          <p class="lede sub" id="heroSub" aria-live="polite"></p>
           <div class="cta">
             <a class="btn primary mag" href="#contact"><span data-ar="لنبنِ موقعك أو تطبيقك">Let's build your website or app</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn ghost mag" href="#work" data-ar="شاهد أعمالي">See my work</a>
@@ -556,7 +563,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
         <article class="rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2"/></svg></div><h3 data-ar="ميزات بالذكاء الاصطناعي">AI-powered features</h3><p data-ar="مساعدون أذكياء وبحث ذكي ورؤية حاسوبية مدمجة في منتجك، على يد باحث في الذكاء الاصطناعي.">Assistants, smart search and computer vision built into your product by an AI researcher.</p></article>
       </div>
       <div class="cta-band rv">
-        <h3 data-ar="لديك مشروع في بالك؟">Have a project in mind?</h3>
+        <h3 data-ar="لديك <span class='tw' data-k='band'></span><span class='caret' aria-hidden='true'></span> في بالك؟">Have a <span class="tw" data-k="band"></span><span class="caret" aria-hidden="true"></span> in mind?</h3>
         <div class="cta">
           <button class="btn primary mag" type="button" data-chat="hire"><span data-ar="ابدأ المحادثة">Start a conversation</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="btn wa mag wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-ar="راسلني على واتساب">WhatsApp me</span></a>
@@ -735,7 +742,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   <section id="contact" class="contact">
     <div class="container">
       <span class="label rv" data-ar="09 — تواصل">09 — Contact</span>
-      <h2 class="rv" data-ar="لنصنع شيئًا <span class='grad'>استثنائيًا</span> معًا.">Let's build something <span class="grad">remarkable.</span></h2>
+      <h2 class="rv" data-ar="لنبنِ معًا <span class='tw' data-k='contact'></span><span class='caret' aria-hidden='true'></span>">Let's build your <span class="tw" data-k="contact"></span><span class="caret" aria-hidden="true"></span></h2>
       <p class="lead rv" data-ar="تحتاج موقعًا أو تطبيقًا أو ذكاءً اصطناعيًا في منتجك؟ أو تريد الحديث عن البحث العلمي؟ راسلني على واتساب لأسرع رد، أو أرسل بريدًا إلكترونيًا.">Need a website, an app or AI in your product? Or want to talk research? Message me on WhatsApp for the fastest reply, or send an email.</p>
       <div class="c-grid">
         <div class="c-links rv">
@@ -846,12 +853,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   });
 
   /* ---------- colour palette ---------- */
-  var PALS=['aurora','sunset','ocean','lime'];
-  $('#palBtn').addEventListener('click',function(){
-    var cur=root.getAttribute('data-palette')||'aurora',nx=PALS[(PALS.indexOf(cur)+1)%PALS.length];
-    if(nx==='aurora')root.removeAttribute('data-palette');else root.setAttribute('data-palette',nx);
-    try{localStorage.setItem('palette',nx==='aurora'?'':nx)}catch(e){}
-  });
+  var PALS=['aurora','sunset','ocean','lime'],palI=0;
+  function setPal(n){palI=n%PALS.length;var p=PALS[palI];if(p==='aurora')root.removeAttribute('data-palette');else root.setAttribute('data-palette',p)}
+  $('#palBtn').addEventListener('click',function(){setPal(palI+1)});
+  if(!reduced)setInterval(function(){if(!document.hidden)setPal(palI+1)},7000);
 
   /* ---------- nav ---------- */
   var menu=$('#menuBtn'),links=$('#links'),header=$('#top');
@@ -884,12 +889,6 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     form.hidden=true;thanks.hidden=false;thanks.focus();
   });
 
-  /* ---------- hero name letters ---------- */
-  var h1=$('#name'),ci=0;
-  h1.innerHTML=h1.textContent.split(' ').map(function(w){
-    return '<span class="w" aria-hidden="true">'+w.split('').map(function(c){return '<span class="ch" style="--i:'+(ci++)+'">'+c+'</span>'}).join('')+'</span>';
-  }).join('');
-
   /* ---------- reveal ---------- */
   if(!reduced&&'IntersectionObserver' in window){
     root.classList.add('rv-js');
@@ -913,22 +912,46 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     counters.forEach(function(el){cio.observe(el)});
   }
 
-  /* ---------- typewriter ---------- */
-  var typed=$('#typed'),tw={wi:0,ci:0,del:false,timer:0};
-  function startType(){
-    clearTimeout(tw.timer);var words=WORDS[lang()];
-    if(reduced){typed.textContent=words[0];typed.style.borderColor='transparent';return}
-    tw.wi=0;tw.ci=0;tw.del=false;
-    (function type(){
-      if(document.hidden){tw.timer=setTimeout(type,500);return}
-      var w=words[tw.wi],wait;tw.ci+=tw.del?-1:1;typed.textContent=w.slice(0,tw.ci);
-      wait=tw.del?40:85;
-      if(!tw.del&&tw.ci===w.length){tw.del=true;wait=2200}
-      else if(tw.del&&tw.ci===0){tw.del=false;tw.wi=(tw.wi+1)%words.length;wait=400}
-      tw.timer=setTimeout(type,wait);
-    })();
+  /* ---------- typewriter: write, hold, erase, next (like Shaheen Vision / Al-Minhaj) ---------- */
+  var TW={
+    hero:{
+      en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['mobile apps','Android and Windows apps from one codebase, like the Al-Minhaj Academy app.'],['web platforms','Full-stack platforms with accounts, dashboards and databases, built with Next.js and Supabase.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI products','Assistants and computer vision inside your product, from a Ph.D. researcher in AI.']],
+      ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز من قاعدة شيفرة واحدة، مثل تطبيق أكاديمية المنهاج.'],['منصات ويب','منصات متكاملة بحسابات ولوحات تحكم وقواعد بيانات، مبنية بـ Next.js وSupabase.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['منتجات بالذكاء الاصطناعي','مساعدون أذكياء ورؤية حاسوبية داخل منتجك، على يد باحث دكتوراه في الذكاء الاصطناعي.']]
+    },
+    band:{en:['project','website','app','startup idea'],ar:['مشروع','موقع','تطبيق','فكرة شركة ناشئة']},
+    contact:{en:['website.','app.','online store.','next big idea.'],ar:['موقعك الإلكتروني','تطبيقك','متجرك الإلكتروني','فكرتك الكبيرة القادمة']}
+  };
+  var seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  function gr(s){return seg?Array.from(seg.segment(s),function(x){return x.segment}):Array.from(s)}
+  var twRun=0;
+  function twStart(){
+    var run=++twRun;
+    $$('.tw').forEach(function(el){
+      var k=el.id==='heroTw'?'hero':el.dataset.k,list=TW[k][lang()],i=0,sub=k==='hero'?$('#heroSub'):null,box=el.closest('h1,h2,h3');
+      function word(n){var w=list[n%list.length];return typeof w==='string'?w:w[0]}
+      function showSub(n,anim){if(!sub)return;var t=list[n%list.length][1];if(!anim||reduced){sub.textContent=t;return}
+        sub.classList.add('out');setTimeout(function(){if(run!==twRun)return;sub.textContent=t;sub.classList.remove('out')},350)}
+      // reserve the tallest height so the page never jumps while words change
+      box.style.minHeight='';var mh=0;list.forEach(function(w,n){el.textContent=word(n);mh=Math.max(mh,box.offsetHeight)});box.style.minHeight=mh+'px';
+      if(sub){sub.style.minHeight='';var mx=0;list.forEach(function(w){sub.textContent=w[1];mx=Math.max(mx,sub.offsetHeight)});sub.style.minHeight=mx+'px'}
+      showSub(0,false);
+      if(reduced){el.textContent=word(0);return}
+      el.textContent='';
+      var c=0,del=false;
+      function tick(){
+        if(run!==twRun)return;
+        if(document.hidden){setTimeout(tick,500);return}
+        var ch=gr(word(i)),wait;
+        if(!del){c++;el.textContent=ch.slice(0,c).join('');wait=90;if(c>=ch.length){del=true;wait=2100}}
+        else{c--;el.textContent=ch.slice(0,c).join('');wait=45;if(c<=0){del=false;i++;showSub(i,true);wait=380}}
+        setTimeout(tick,wait);
+      }
+      setTimeout(tick,k==='hero'?700:1200);
+    });
   }
-  langListeners.push(startType);
+  langListeners.push(twStart);
+  var lastW=innerWidth,rzT;
+  addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rzT);rzT=setTimeout(twStart,400)});
 
   /* ---------- pointer effects (desktop only) ---------- */
   if(fine&&!reduced){
@@ -967,7 +990,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* ---------- hero canvas: neural network ---------- */
   var hero=$('#home'),cv=$('#cv'),ctx=cv.getContext('2d'),W=0,H=0,layers=[],edges=[],pulses=[],running=false,heroVisible=true,last=0,nextPass=0,mx=-1e4,my=-1e4;
-  var col={a:'#6ef3cf',b:'#9585ff'};
+  var col={a:'#6ef3cf',b:'#9585ff'},fc=0;
   function readCol(){var cs=getComputedStyle(root);col.a=cs.getPropertyValue('--accent').trim();col.b=cs.getPropertyValue('--accent2').trim()}
   function rnd(a,b){return a+Math.random()*(b-a)}
   function fade(x){if(root.dir==='rtl')x=W-x;return x>=W*.55?1:.25+.75*Math.max(0,x)/(W*.55)}
@@ -1004,7 +1027,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     ctx.globalAlpha=1;
   }
   function step(t){
-    if(!running)return;var dt=Math.min(40,t-last)||16;last=t;place(t);
+    if(!running)return;var dt=Math.min(40,t-last)||16;last=t;if((++fc&7)===0)readCol();place(t);
     if(t>nextPass){var m=1+((Math.random()*2)|0);for(var c=0;c<m;c++)fire(0,(Math.random()*layers[0].length)|0,t);nextPass=t+rnd(900,1600)}
     if(fine)for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){var o=layers[l][i],dx=o.x-mx,dy=o.y-my;if(dx*dx+dy*dy<30*30)fire(l,i,t)}
     for(var k=pulses.length-1;k>=0;k--){var s=pulses[k];s.p+=s.sp*dt;if(s.p>=1){pulses.splice(k,1);fire(s.l+1,s.j,t)}}
