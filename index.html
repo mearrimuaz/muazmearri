@@ -1,236 +1,504 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muaz Mearri — Ph.D. Student, Computer Vision Researcher</title>
-<meta name="description" content="Muaz Mearri, Ph.D. student in Computer Science at Istanbul Technical University. Computer vision researcher working on microscopy image analysis, segmentation and tracking.">
+<title>Muaz Mearri — Web &amp; App Designer, Developer &amp; Computer Vision Researcher</title>
+<meta name="description" content="Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.">
+<meta property="og:title" content="Muaz Mearri — Web Designer, Developer &amp; Computer Vision Researcher">
+<meta property="og:description" content="Memorable websites and apps, with real AI inside. Bilingual English / Arabic.">
+<meta property="og:image" content="https://mearrimuaz.github.io/muazmearri/muaz_face.png">
+<meta name="theme-color" content="#08080d">
+<script>
+/* set theme + language before paint */
+(function(){var r=document.documentElement,t=null,l=null;
+try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
+var q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')l=q;
+r.setAttribute('data-theme',t||'dark');try{var p=localStorage.getItem('palette');if(p)r.setAttribute('data-palette',p)}catch(e){}if(l==='ar'){r.lang='ar';r.dir='rtl'}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbfcfd;--bg-alt:#f2f5f8;--card:#ffffff;--text:#0f172a;--muted:#475569;
-  --border:#e2e8f0;--accent:#0e7490;--accent-h:#155e75;--accent2:#6d28d9;--on-accent:#ffffff;--chip:#eaf5f8;
-  --nav-bg:rgba(251,252,253,.82);--glow:rgba(14,116,144,.10);
-  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 2px 6px rgba(15,23,42,.04);
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 12px -2px rgba(15,23,42,.06),0 16px 32px -8px rgba(15,23,42,.08);
-  --shadow-lg:0 2px 4px rgba(15,23,42,.04),0 12px 24px -6px rgba(15,23,42,.10),0 32px 56px -16px rgba(15,23,42,.14);
-  --r:10px;--r-lg:16px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:#f6f4ef;--bg2:#eeebe3;--card:#ffffff;--text:#0d0c14;--muted:#57546b;--line:rgba(13,12,20,.11);
+  --accent:#0b8f78;--accent2:#5546ff;--accent3:#e0457f;--on-accent:#ffffff;--chip:rgba(13,12,20,.05);
+  --nav-bg:rgba(246,244,239,.72);--grain:.05;
+  --shadow:0 2px 6px rgba(13,12,20,.05),0 18px 40px -18px rgba(13,12,20,.25);
+  --r:14px;--r-lg:24px;--ease:cubic-bezier(.22,.61,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --display:Syne,"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;
 }
 [data-theme="dark"]{
-  --bg:#0a0f1a;--bg-alt:#0d1422;--card:#111a2b;--text:#e8ecf5;--muted:#9ba7c0;
-  --border:#1e2b44;--accent:#22d3ee;--accent-h:#67e8f9;--accent2:#a78bfa;--on-accent:#06202a;--chip:#16233a;
-  --nav-bg:rgba(10,15,26,.8);--glow:rgba(34,211,238,.08);
-  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.2);
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 16px -4px rgba(0,0,0,.35),0 20px 40px -12px rgba(0,0,0,.4);
-  --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 14px 28px -6px rgba(0,0,0,.45),0 36px 64px -16px rgba(0,0,0,.5);
+  --bg:#08080d;--bg2:#0d0d15;--card:#12121c;--text:#f2f1f8;--muted:#a4a2b8;--line:rgba(255,255,255,.09);
+  --accent:#6ef3cf;--accent2:#9585ff;--accent3:#ff7ab6;--on-accent:#04140f;--chip:rgba(255,255,255,.06);
+  --nav-bg:rgba(8,8,13,.66);--grain:.07;
+  --shadow:0 2px 6px rgba(0,0,0,.3),0 24px 60px -24px rgba(0,0,0,.7);
 }
+/* colour palettes (switcher in the nav) */
+[data-palette="sunset"]{--accent:#ffb454;--accent2:#ff6b8b;--accent3:#ffd93d;--on-accent:#1a0d00}
+[data-palette="ocean"]{--accent:#5cc8ff;--accent2:#8a7dff;--accent3:#3ee0d0;--on-accent:#021422}
+[data-palette="lime"]{--accent:#c6ff4d;--accent2:#38f0a0;--accent3:#ffe14d;--on-accent:#0f1400}
+html:not([data-theme="dark"])[data-palette="sunset"]{--accent:#d9480f;--accent2:#d6336c;--accent3:#e67700;--on-accent:#fff}
+html:not([data-theme="dark"])[data-palette="ocean"]{--accent:#0b6fd4;--accent2:#5f3dc4;--accent3:#0a9a8c;--on-accent:#fff}
+html:not([data-theme="dark"])[data-palette="lime"]{--accent:#3d7a00;--accent2:#0b8f5a;--accent3:#a37200;--on-accent:#fff}
+.swatch{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));transition:transform .6s var(--spring)}
+#palBtn:hover .swatch{transform:rotate(180deg) scale(1.1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:1rem;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:1rem;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+[lang="ar"] body{line-height:1.85}
+[lang="ar"] *{letter-spacing:0!important}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--accent);color:var(--on-accent)}
 a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.container{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:clamp(72px,9vw,120px) 0}
-section.alt{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-h1,h2,h3{line-height:1.2;margin:0}
-h2{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;margin-bottom:14px;letter-spacing:-.025em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:clamp(80px,11vw,150px) 0;position:relative}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-family:var(--display);font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:700;letter-spacing:-.035em;margin-bottom:18px}
 h3{font-weight:600}
-.lead{color:var(--muted);font-size:1.0625rem;max-width:65ch;margin:0 0 48px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--r);z-index:100}
-.skip:focus{left:8px}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 55%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;margin-bottom:18px}
+.label::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:60ch;margin:0 0 56px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--r);z-index:200}
+.skip:focus{inset-inline-start:8px}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--chip);border:1px solid var(--line);padding:3px 12px;border-radius:99px;font-size:.82rem;font-weight:500;line-height:1.7}
+
+/* progress + cursor */
+#progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:120;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));transform:scaleX(0);transform-origin:left center;pointer-events:none}
+[dir="rtl"] #progress{transform-origin:right center}
+.cursor{position:fixed;top:0;left:0;z-index:150;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+.cursor.dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.cursor.ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--accent);mix-blend-mode:difference}
+.cursor.on{opacity:1}
+.cursor.ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:transparent}
 
 /* nav */
-header{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;color:var(--text);font-size:1rem;letter-spacing:-.01em}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+header{position:fixed;top:0;inset-inline:0;z-index:60;transition:transform .45s var(--ease),background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:var(--text);font-family:var(--display);font-size:1.05rem}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font-size:.85rem;font-weight:800;transition:transform .5s var(--spring)}
+.logo:hover b{transform:rotate(-12deg) scale(1.08)}
 .nav-right{display:flex;align-items:center;gap:8px}
-.links{display:flex;gap:2px;list-style:none;margin:0 8px 0 0;padding:0}
-.links a{display:block;padding:8px 14px;border-radius:var(--r);color:var(--muted);text-decoration:none;font-weight:500;font-size:.925rem;transition:background .25s,color .25s}
-.links a:hover{background:var(--chip);color:var(--text)}
-.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:var(--r);cursor:pointer;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
-.icon-btn:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.links{display:flex;gap:2px;list-style:none;margin:0;margin-inline-end:8px;padding:0}
+.links a{position:relative;display:block;padding:8px 14px;border-radius:99px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;transition:color .25s,background .25s}
+.links a:hover{color:var(--text);background:var(--chip)}
+.links a.active{color:var(--text)}
+.links a.active::after{content:"";position:absolute;bottom:2px;inset-inline-start:50%;width:5px;height:5px;margin-inline-start:-2.5px;border-radius:50%;background:var(--accent)}
+.icon-btn{height:42px;min-width:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;cursor:pointer;font:inherit;transition:border-color .25s,transform .3s var(--ease)}
+.icon-btn:hover{border-color:var(--accent)}
 .icon-btn svg{width:18px;height:18px}
+.lang{display:flex;align-items:center;gap:2px;padding:4px;font-weight:600;font-size:.85rem}
+.lang span{padding:4px 10px;border-radius:99px;color:var(--muted);transition:background .3s,color .3s;line-height:1.3}
+.lang .l-ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:1rem}
+html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);color:var(--bg)}
 #menuBtn{display:none}
 .moon{display:none}
 [data-theme="dark"] .sun{display:none}
 [data-theme="dark"] .moon{display:block}
-@media (max-width:760px){
+@media (max-width:1080px){
   #menuBtn{display:grid}
-  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:8px 24px 16px;margin:0;display:none}
-  .links.open{display:flex}
-  .links a{padding:12px}
+  .links{position:absolute;top:74px;inset-inline:12px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:10px;margin:0;display:none}
+  .links.open{display:flex;animation:drop .35s var(--ease)}
+  .links a{padding:12px 16px;font-size:1.05rem}
+  .links a.active::after{display:none}
 }
-@media (max-width:380px){.logo span{display:none}}
+@media (max-width:420px){.nav-right{gap:5px}.icon-btn{min-width:38px;height:38px}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:420px){.logo span{display:none}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) 0 clamp(64px,8vw,96px);background:radial-gradient(ellipse 70% 80% at 85% 0,var(--glow),transparent 70%)}
+.hero{min-height:min(100vh,980px);min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px;overflow:hidden}
 .hero .container{position:relative;z-index:2}
-#cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.85;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 78%);opacity:.7}
-.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:56px;align-items:center}
-.eyebrow{display:inline-block;background:var(--chip);color:var(--accent);border:1px solid var(--border);font-weight:500;font-size:.8rem;padding:6px 14px;border-radius:99px;margin-bottom:28px;letter-spacing:.01em}
-.hero h1{font-size:clamp(2.5rem,6vw,4.25rem);font-weight:700;line-height:1.05;letter-spacing:-.035em;margin-bottom:20px}
-.hero h1 span{color:var(--accent)}
-.roles{font-size:clamp(1rem,2.4vw,1.25rem);font-weight:500;margin:0 0 24px;min-height:1.7em}
-.roles .lbl{color:var(--muted);font-weight:500}
-#typed{color:var(--accent2);border-right:2px solid var(--accent);padding-right:3px;animation:blink 1.1s steps(1) infinite}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.9}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 40% at 78% 22%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 70%),radial-gradient(35% 35% at 18% 78%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),radial-gradient(30% 30% at 60% 90%,color-mix(in srgb,var(--accent3) 14%,transparent),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) rotate(8deg)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 5%,transparent 75%);opacity:.75}
+[dir="rtl"] .hero::after{background:linear-gradient(270deg,var(--bg) 5%,transparent 75%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--chip);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem;font-weight:500;padding:7px 16px 7px 12px;border-radius:99px;margin-bottom:26px;color:var(--muted)}
+[dir="rtl"] .badge{padding:7px 12px 7px 16px}
+.pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{to{transform:scale(3);opacity:0}}
+.hero h1{font-family:var(--display);font-size:clamp(3.2rem,10.5vw,8.6rem);font-weight:800;line-height:.92;letter-spacing:-.05em;margin:0 0 26px}
+.hero h1{direction:ltr}
+[dir="rtl"] .hero h1{text-align:right}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .w+.w{margin-left:.22em}
+.hero h1 .w:last-child{background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent3),var(--accent2),var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 7s linear infinite}
+.hero h1 .w:last-child .ch{color:transparent}
+@keyframes shimmer{to{background-position:-250% 0}}
+.roles .lbl{display:inline-block;direction:ltr}
+.ch{display:inline-block;animation:chIn .9s var(--ease) both;animation-delay:calc(var(--i)*45ms + 120ms);transition:transform .45s var(--spring),color .3s}
+.ch:hover{transform:translateY(-.12em) rotate(-6deg)}
+@keyframes chIn{from{opacity:0;transform:translateY(.6em) rotate(8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.roles{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.3rem);font-weight:500;margin:0 0 22px;min-height:1.8em}
+.roles .lbl{color:var(--accent)}
+[lang="ar"] .roles{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600}
+#typed{color:var(--text);border-inline-end:2px solid var(--accent);padding-inline-end:4px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{border-color:transparent}}
-.lede{font-size:1.1875rem;line-height:1.7;color:var(--muted);max-width:56ch;margin:0 0 36px}
+.lede{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--muted);max-width:56ch;margin:0 0 38px}
 .lede strong{color:var(--text);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.portrait{position:relative;isolation:isolate;justify-self:end;width:100%;max-width:320px}
-.portrait::before{content:"";position:absolute;inset:0;transform:translate(12px,12px);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:26px;z-index:-1}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:26px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-lg)}
-@media (max-width:860px){
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .portrait{order:-1;justify-self:start;width:100%;max-width:300px}
-  .portrait::before{transform:translate(8px,8px);border-radius:20px}
-  .portrait img{border-radius:20px}
-  .hero::after{background:linear-gradient(180deg,var(--bg) 0,transparent 90%);opacity:.6}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.portrait{position:relative;justify-self:end;width:100%;max-width:330px;aspect-ratio:1;animation:fadeUp 1s .5s var(--ease) both}
+.portrait .ringc{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(from var(--a,0deg),var(--accent),var(--accent2),var(--accent3),var(--accent));animation:spin 8s linear infinite;filter:blur(1px);opacity:.9}
+.portrait .ringc::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.portrait img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--bg);background:var(--card)}
+.sticker{position:absolute;bottom:6%;inset-inline-start:-14%;background:var(--text);color:var(--bg);font-weight:700;font-size:.85rem;padding:10px 16px;border-radius:99px;box-shadow:var(--shadow);transform:rotate(-6deg);animation:bob 4s ease-in-out infinite;white-space:nowrap}
+[dir="rtl"] .sticker{transform:rotate(6deg)}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(48px,7vw,84px);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fadeUp 1s .7s var(--ease) both}
+.stat{background:color-mix(in srgb,var(--bg) 80%,transparent);padding:22px 24px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.stat span{font-size:.86rem;color:var(--muted)}
+.hero-grid>div>*{animation:fadeUp .9s var(--ease) both}
+.hero-grid>div>*:nth-child(1){animation-delay:.05s}.hero-grid>div>*:nth-child(3){animation-delay:.55s}.hero-grid>div>*:nth-child(4){animation-delay:.65s}.hero-grid>div>*:nth-child(5){animation-delay:.75s}
+.hero-grid>div>h1{animation:none}
+@media (max-width:900px){
+  .hero{min-height:auto;padding-top:110px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  #cv{opacity:.4}
+  .portrait{order:-1;justify-self:start;max-width:190px}
+  .sticker{inset-inline-start:auto;inset-inline-end:-70%;bottom:10%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero::after{background:linear-gradient(180deg,var(--bg) 0,transparent 90%)!important;opacity:.5}
 }
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:clamp(48px,7vw,80px)}
-.stat{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow-sm);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.stat b{display:block;font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:4px}
-.stat span{font-size:.875rem;color:var(--muted)}
-@media (max-width:420px){.stats{grid-template-columns:1fr 1fr;gap:12px}.stat{padding:16px}.stat b{font-size:1.6rem}}
 
 /* buttons */
-.btn{display:inline-block;padding:12px 24px;border-radius:var(--r);font-weight:600;font-size:.975rem;text-decoration:none;border:1px solid var(--accent);cursor:pointer;font-family:inherit;line-height:1.5;transition:transform .25s var(--ease),background .25s,box-shadow .25s,border-color .25s}
-.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-sm)}
-.btn.primary:hover{background:var(--accent-h);border-color:var(--accent-h);transform:translateY(-3px);box-shadow:var(--shadow)}
-.btn.ghost{background:var(--card);color:var(--accent);border-color:var(--border)}
-.btn.ghost:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font-weight:600;font-size:.98rem;text-decoration:none;border:1px solid var(--line);cursor:pointer;font-family:inherit;line-height:1.4;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),border-color .3s,color .3s,box-shadow .3s}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg.arr{transform:translateX(4px)}
+[dir="rtl"] .btn svg.arr{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover svg.arr{transform:scaleX(-1) translateX(4px)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--accent),var(--accent2));transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn.primary:hover{color:var(--on-accent);border-color:transparent;box-shadow:0 12px 30px -10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn.primary:hover::before{transform:none}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.wa{background:#25d366;color:#04210f;border-color:#25d366}
+.btn.wa:hover{box-shadow:0 12px 30px -10px rgba(37,211,102,.6)}
+.btn.sm{padding:9px 18px;font-size:.9rem}
 
-/* motion */
-.hero-grid>div>*,.hero .stats,.hero .portrait{animation:rise .7s var(--ease) both}
-.hero-grid>div>*:nth-child(2){animation-delay:70ms}
-.hero-grid>div>*:nth-child(3){animation-delay:140ms}
-.hero-grid>div>*:nth-child(4){animation-delay:210ms}
-.hero-grid>div>*:nth-child(5){animation-delay:280ms}
-.hero .portrait{animation-delay:200ms}
-.hero .stats{animation-delay:340ms}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.rv-js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms)}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--bg2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px;color:var(--muted);transition:color .3s}
+.track span:hover{color:var(--text)}
+.track span::after{content:"✦";font-size:.6em;color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.track.rev{animation-direction:reverse;animation-duration:46s;margin-top:10px}
+.track.rev span{color:transparent;-webkit-text-stroke:1.2px var(--muted)}
+.track.rev span:hover{color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+.track.rev span::after{content:"●";-webkit-text-stroke:0;color:var(--accent2);font-size:.4em}
+/* phone mockup */
+.mock{position:relative}
+.phone{position:absolute;right:-14px;bottom:-30px;width:27%;aspect-ratio:9/19;border-radius:22px;background:#111;padding:5px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);transform:translateZ(60px) rotate(6deg);animation:float 5s ease-in-out infinite;direction:ltr}
+.phone .ps{width:100%;height:100%;border-radius:17px;background:#f7f2e6;overflow:hidden;position:relative}
+.phone .ps::before{content:"";display:block;height:16%;background:#0f4d3a}
+.phone .ps i{display:block;margin:7% 8% 0;height:15%;border-radius:7px;background:linear-gradient(135deg,#e2b65a,#f3dca4)}
+.phone .ps i:nth-child(2){background:linear-gradient(135deg,#13684e,#4fa585)}
+.phone .ps i:nth-child(3){background:linear-gradient(135deg,#5b7bd5,#a8bdf0)}
+.phone .ps b{position:absolute;left:8%;right:8%;bottom:6%;height:7%;border-radius:99px;background:#13684e}
+.phone::after{content:"";position:absolute;top:9px;left:50%;width:28%;height:5px;margin-left:-14%;border-radius:4px;background:#111}
+@keyframes float{50%{translate:0 -10px}}
+[data-scr]{font-variant-ligatures:none}
+
+/* reveal */
+.rv-js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 .rv-js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv-js .rv{opacity:1;transform:none}
-}
+.rv-js h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity .6s}
+.rv-js h2.rv.in{clip-path:inset(-10% -10% -20% -10%);transform:none}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.svc article{position:relative;background:var(--bg);padding:34px 30px 38px;overflow:hidden;transition:background .4s}
+.svc article::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
+.svc article:hover::before{opacity:1}
+.svc .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.svc .ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin:22px 0 22px;background:var(--chip);border:1px solid var(--line);color:var(--accent);transition:transform .5s var(--spring),background .3s,color .3s}
+.svc article:hover .ic{transform:rotate(-10deg) scale(1.1);background:var(--accent);color:var(--on-accent)}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-family:var(--display);font-size:1.35rem;margin-bottom:10px;position:relative}
+.svc p{margin:0;color:var(--muted);position:relative}
+@media (max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}}
+.cta-band{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;border-radius:var(--r-lg);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 16%,var(--card)),color-mix(in srgb,var(--accent2) 16%,var(--card)));border:1px solid var(--line)}
+.cta-band h3{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2rem)}
+.cta-band .cta{gap:12px}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.work{position:relative;border-radius:28px;background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:24px;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s;will-change:transform}
+.work:hover{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.work::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.08),transparent 50%);opacity:0;transition:opacity .4s}
+.work:hover::after{opacity:1}
+.work.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:40px;padding:26px}
+.work .info{padding:4px 10px 10px}
+.work .tag{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.work h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:12px}
+.work p{margin:0 0 20px;color:var(--muted)}
+.work .chips{margin-bottom:24px}
+@media (max-width:860px){.work-grid{grid-template-columns:1fr}.work.big{grid-template-columns:1fr;gap:20px;padding:22px}}
+/* browser mockups (decorative) */
+.browser{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b0b12;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:translateZ(30px)}
+.bbar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#15151f}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar u{flex:1;margin-inline-start:12px;height:16px;border-radius:6px;background:#22222e;text-decoration:none;font:500 10px/16px var(--mono);color:#8a8aa0;padding:0 10px;overflow:hidden;white-space:nowrap;direction:ltr;text-align:left}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;direction:ltr}
+/* shaheen */
+.s-sh{background:linear-gradient(160deg,#0a1222,#111b33);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;padding:10px}
+.s-sh .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);color:#e5ecff}
+.s-sh .top em{font-style:normal;color:#ff5f57;display:flex;align-items:center;gap:5px}
+.s-sh .top em::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5f57;animation:blink 1s steps(1) infinite}
+.cam{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#1b2a44,#0d1628)}
+.cam:nth-of-type(2){background:linear-gradient(180deg,#2b2340,#141024)}
+.cam:nth-of-type(3){background:linear-gradient(180deg,#14303a,#0a1a20)}
+.cam:nth-of-type(4){background:linear-gradient(180deg,#30261a,#18120b)}
+.cam::before{content:"";position:absolute;inset-inline:0;bottom:0;height:35%;background:rgba(255,255,255,.04)}
+.box{position:absolute;border:2px solid #22d3ee;border-radius:3px;animation:boxm 5s ease-in-out infinite alternate}
+.box::after{content:attr(data-l);position:absolute;top:-15px;left:-2px;background:#22d3ee;color:#04141a;font:700 8px/13px var(--mono);padding:0 4px;border-radius:2px;white-space:nowrap}
+.box.r{border-color:#ff5f57}.box.r::after{background:#ff5f57;color:#fff}
+.box.y{border-color:#febc2e}.box.y::after{background:#febc2e}
+@keyframes boxm{to{translate:14% 6%}}
+.scan{position:absolute;inset-inline:0;height:40%;background:linear-gradient(180deg,transparent,rgba(34,211,238,.18));animation:scan 3s linear infinite}
+@keyframes scan{from{top:-40%}to{top:100%}}
+.toast{position:absolute;right:10px;bottom:10px;background:#ff5f57;color:#fff;font:700 9px var(--mono);padding:5px 9px;border-radius:6px;animation:toast 4s ease-in-out infinite}
+@keyframes toast{0%,15%{opacity:0;transform:translateY(8px)}25%,80%{opacity:1;transform:none}100%{opacity:0}}
+/* minhaj */
+.s-mh{background:#f7f2e6;padding:0}
+.mh-nav{height:12%;background:#0f4d3a;display:flex;align-items:center;gap:8px;padding:0 12px}
+.mh-nav b{width:22px;height:8px;border-radius:4px;background:#e2b65a}
+.mh-nav i{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
+.mh-nav i:first-of-type{margin-inline-start:auto}
+.mh-hero{margin:10px 12px;height:34%;border-radius:10px;background:linear-gradient(120deg,#13684e,#0f4d3a 60%,#c99a3f);position:relative;overflow:hidden}
+.mh-hero::before{content:"";position:absolute;left:12px;top:22%;width:42%;height:12%;border-radius:4px;background:rgba(255,255,255,.85);box-shadow:0 18px 0 -2px rgba(255,255,255,.4)}
+.play{position:absolute;right:14%;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:pp 2s ease-in-out infinite}
+.play::after{content:"";border-left:10px solid #0f4d3a;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+@keyframes pp{50%{box-shadow:0 0 0 10px rgba(255,255,255,.25)}}
+.mh-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px}
+.mh-cards div{background:#fff;border-radius:8px;padding:6px;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.mh-cards div::before{content:"";display:block;height:34px;border-radius:5px;background:linear-gradient(135deg,#e2b65a,#f3dca4)}
+.mh-cards div:nth-child(2)::before{background:linear-gradient(135deg,#13684e,#4fa585)}
+.mh-cards div:nth-child(3)::before{background:linear-gradient(135deg,#5b7bd5,#a8bdf0)}
+.mh-cards div::after{content:"";display:block;height:5px;margin-top:6px;border-radius:3px;background:#e7e0cf;box-shadow:0 9px 0 #efe9da}
+.mh-prog{position:absolute;left:12px;right:12px;bottom:10px;height:6px;border-radius:3px;background:#e7e0cf;overflow:hidden}
+.mh-prog::after{content:"";position:absolute;inset:0;width:30%;background:#13684e;border-radius:3px;animation:prog 4s var(--ease) infinite}
+@keyframes prog{to{width:92%}}
+/* portfolio */
+.s-pf{background:radial-gradient(60% 70% at 80% 20%,rgba(149,133,255,.35),transparent),#08080d;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
+.s-pf .big{font:800 clamp(2rem,6vw,3.2rem)/.9 Syne,sans-serif;letter-spacing:-.05em;background:linear-gradient(100deg,#6ef3cf,#9585ff 60%,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-pf .ln{height:6px;width:46%;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px}
+.s-pf .ln+.ln{width:30%;background:rgba(255,255,255,.12)}
+.s-pf .pill{position:absolute;top:10px;right:10px;font:600 9px var(--body);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 8px}
+.s-pf .bub{position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:#6ef3cf;animation:pp 2s infinite}
+.s-pf .nd{position:absolute;width:6px;height:6px;border-radius:50%;background:#6ef3cf;box-shadow:0 0 10px #6ef3cf;animation:twk 3s ease-in-out infinite}
+@keyframes twk{50%{opacity:.25}}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
-.about h2{margin:0}
-.about p{margin:0 0 18px;color:var(--muted);font-size:1.0625rem;max-width:65ch}
-.about p:last-child{margin-bottom:0}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:20px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:60px;align-items:start}
+.about .big-q{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1.25;position:sticky;top:110px}
+.about p{margin:0 0 18px;color:var(--muted);font-size:1.08rem;max-width:62ch}
+.about h3.sub{font-size:.85rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:32px 0 14px;font-weight:500}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:24px}.about .big-q{position:static}}
 
-/* skills */
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.group{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm)}
-.group h3{font-size:1rem;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{background:var(--chip);border:1px solid var(--border);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:500;line-height:1.6}
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;padding-inline-start:36px;border-inline-start:1px solid var(--line);max-width:820px}
+.timeline li{position:relative;padding-bottom:48px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;inset-inline-start:-44px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transition:background .3s,transform .4s var(--spring)}
+.timeline li:hover::before{background:var(--accent);transform:scale(1.3)}
+.timeline .date{font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--accent)}
+.timeline h3{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:6px 0 8px;font-family:var(--display)}
+.timeline p{margin:0;color:var(--muted);max-width:65ch}
+section.alt{background:var(--bg2)}
+section.alt .timeline li::before{background:var(--bg2)}
 
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;align-items:stretch}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
-.metric{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.78rem;font-weight:700;color:var(--accent2);margin-bottom:16px;display:flex;align-items:center;gap:8px;line-height:1.4}
-.metric::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent2)}
-.card h3{font-size:1.25rem;letter-spacing:-.015em;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.975rem;margin:0 0 20px;flex:1}
-.card .chips{margin-bottom:22px}
-.card .chips li{font-size:.76rem;padding:2px 10px}
-.card-links{display:flex;gap:20px;font-weight:600;font-size:.925rem;padding-top:18px;border-top:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
+.card::before{content:"";position:absolute;inset-inline-start:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+[dir="rtl"] .card::before{transform-origin:right}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.card:hover::before{transform:scaleX(1)}
+.metric{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent2);margin-bottom:14px;line-height:1.5}
+[lang="ar"] .metric,[lang="ar"] .work .tag{font-family:"IBM Plex Sans Arabic",sans-serif}
+.card h3{font-size:1.25rem;margin-bottom:10px;font-family:var(--display)}
+.card p{color:var(--muted);font-size:.98rem;margin:0 0 20px;flex:1}
+.card .chips{margin-bottom:6px}
+.card .chips li{font-size:.75rem;padding:1px 10px}
+.card-links{display:flex;gap:20px;font-weight:600;font-size:.92rem;padding-top:18px;margin-top:16px;border-top:1px solid var(--line)}
 .card-links a{text-decoration:none}
 .card-links a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* timeline */
-.timeline{list-style:none;margin:0;padding:0 0 0 32px;border-left:1px solid var(--border);max-width:760px}
-.timeline li{position:relative;padding-bottom:44px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;left:-42px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--accent);border:4px solid var(--bg-alt);box-sizing:border-box}
-.timeline .date{font-size:.8rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
-.timeline h3{font-size:1.15rem;letter-spacing:-.01em;margin:4px 0 8px}
-.timeline p{margin:0;color:var(--muted);max-width:65ch}
-
-/* contact */
-form{max-width:560px;display:grid;gap:20px}
-label{font-weight:600;font-size:.9rem;display:block;margin-bottom:8px}
-input,textarea{width:100%;padding:12px 14px;border-radius:var(--r);border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;box-shadow:var(--shadow-sm);transition:border-color .25s,box-shadow .25s}
-input:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
-input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
-textarea{resize:vertical;min-height:140px}
-.thanks{max-width:560px;padding:28px;border-radius:var(--r-lg);background:var(--chip);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));box-shadow:var(--shadow-sm)}
-.thanks h3{margin-bottom:8px;font-size:1.15rem}
-.thanks p{margin:0;color:var(--muted)}
-[hidden]{display:none!important}
-
-footer{padding:36px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* back to top */
-.back-to-top{position:fixed;right:24px;bottom:24px;z-index:40;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s var(--ease),background .25s,border-color .25s,box-shadow .25s}
-.back-to-top.visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-.back-to-top:hover{background:var(--accent-h);border-color:var(--accent-h);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.back-to-top svg{width:20px;height:20px}
-@media (max-width:640px){.back-to-top{right:16px;bottom:16px}.container{padding:0 20px}}
-/* additions */
-.about .sub{font-size:1rem;margin:28px 0 14px}
-.about .sub:first-of-type{margin-top:8px}
-.timeline.on-bg li::before{border-color:var(--bg)}
-.pubs{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-.pub{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px 28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
-.pub:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
-.pub h3{font-size:1.1rem;letter-spacing:-.01em;line-height:1.35;margin-bottom:8px}
-.pub p{margin:0;color:var(--muted);font-size:.95rem}
-.pub .authors{margin-bottom:4px}
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:28px;align-items:center;padding:30px 6px;border-bottom:1px solid var(--line);transition:background .4s,padding .4s var(--ease)}
+.pub:hover{background:var(--chip);padding-inline:22px}
+.pub .yr{font-family:var(--display);font-size:1.8rem;font-weight:700;color:var(--muted)}
+.pub:hover .yr{color:var(--accent)}
+.pub h3{font-size:1.12rem;line-height:1.4;margin-bottom:8px}
+.pub p{margin:0;color:var(--muted);font-size:.94rem}
 .pub .authors strong{color:var(--text)}
 .pub .venue{font-style:italic}
-.pub .doi{flex:none;padding:8px 18px}
-@media (max-width:640px){.pub{flex-direction:column;align-items:flex-start;gap:16px}}
-.award{margin:0;color:var(--muted);font-size:.95rem}
-.contact-list{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px}
-.contact-list span{display:inline-block;min-width:88px;font-weight:600;font-size:.9rem}
+.pub-body{direction:ltr;text-align:left}
+[dir="rtl"] .pub-body{text-align:right;direction:ltr;unicode-bidi:plaintext}
+@media (max-width:700px){.pub{grid-template-columns:1fr;gap:12px}}
+
+/* background */
+.bg-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:60px}
+.bg-grid>div>h3{font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:500;margin-bottom:28px}
+.honour{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;margin-bottom:18px;transition:transform .4s var(--ease)}
+.honour:hover{transform:translateY(-4px) rotate(-.5deg)}
+.honour .medal{font-size:1.6rem;line-height:1;margin-bottom:12px}
+.honour h4{margin:0 0 6px;font-size:1.1rem;font-family:var(--display)}
+.honour p{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.bg-grid{grid-template-columns:1fr;gap:40px}}
+
+/* skills */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:border-color .3s}
+.group:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.group h3{font-size:1.05rem;margin-bottom:18px;font-family:var(--display)}
+.group .chips li{transition:background .3s,color .3s,transform .3s var(--spring)}
+.group .chips li:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-2px)}
+
+/* contact */
+.contact h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.98;letter-spacing:-.045em;max-width:14ch}
+[lang="ar"] .contact h2{line-height:1.25}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:20px}
+.c-links{display:grid;gap:12px;align-content:start}
+.c-link{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .4s var(--ease),border-color .3s,background .3s}
+.c-link:hover{transform:translateX(6px);border-color:var(--accent)}
+[dir="rtl"] .c-link:hover{transform:translateX(-6px)}
+.c-link .ci{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--chip);color:var(--accent);flex:none}
+.c-link .ci svg{width:22px;height:22px}
+.c-link small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.c-link strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.c-link.wa .ci{background:#25d366;color:#fff}
+.c-link .go{margin-inline-start:auto;color:var(--muted);transition:transform .3s}
+[dir="rtl"] .c-link .go{transform:scaleX(-1)}
+form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px}
+label{font-weight:600;font-size:.88rem;display:block;margin-bottom:8px}
+input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+textarea{resize:vertical;min-height:130px}
+.thanks{padding:28px;border-radius:var(--r-lg);background:var(--chip);border:1px solid var(--accent)}
+.thanks h3{margin-bottom:8px}
+.thanks p{margin:0;color:var(--muted)}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
+
+footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
 .foot-links{display:flex;align-items:center;gap:18px}
 .foot-links svg{width:20px;height:20px;display:block}
+
+/* floating buttons */
+.fab{position:fixed;inset-inline-end:22px;z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .4s var(--spring),opacity .3s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px}
+.wa-fab{bottom:94px;background:#25d366;color:#fff;width:52px;height:52px;inset-inline-end:25px}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:ping 2.4s var(--ease) infinite}
+.chat-fab{bottom:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
+.chat-fab .x{display:none}
+.chat-fab[aria-expanded="true"] .x{display:block}
+.chat-fab[aria-expanded="true"] .b{display:none}
+.chat-fab .dotn{position:absolute;top:4px;inset-inline-end:4px;width:13px;height:13px;border-radius:50%;background:var(--accent3);border:2px solid var(--bg)}
+.chat-fab[aria-expanded="true"] .dotn,.chat-fab.seen .dotn{display:none}
+
+/* chat */
+.chat{position:fixed;inset-inline-end:22px;bottom:94px;z-index:95;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 130px));height:min(580px,calc(100dvh - 130px));display:flex;flex-direction:column;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;transform-origin:bottom right;animation:chatIn .45s var(--spring)}
+[dir="rtl"] .chat{transform-origin:bottom left}
+section.chat{padding:0}
+body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
+@keyframes chatIn{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 22%,transparent));border-bottom:1px solid var(--line)}
+.av{position:relative;width:42px;height:42px;border-radius:50%;flex:none;background:url(profile.jpg) center/cover,var(--accent);border:2px solid var(--card)}
+.av::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#25d366;border:2px solid var(--card)}
+.chat-head h2{font-family:var(--body);font-size:1rem;font-weight:700;letter-spacing:0;margin:0;line-height:1.3}
+.chat-head p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.chat-head .icon-btn{margin-inline-start:auto;width:36px;height:36px;min-width:36px;background:transparent}
+.chat-head .icon-btn+.icon-btn{margin-inline-start:0}
+.msgs{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;overscroll-behavior:contain}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:.93rem;line-height:1.55;animation:msgIn .35s var(--ease);white-space:pre-line;overflow-wrap:anywhere}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.msg.bot{align-self:flex-start;background:var(--chip);border:1px solid var(--line);border-end-start-radius:6px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);border-end-end-radius:6px}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg .acts a,.msg .acts button{font:600 .8rem var(--body);padding:6px 12px;border-radius:99px;border:1px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.msg .acts a:hover,.msg .acts button:hover{background:var(--accent);color:var(--on-accent)}
+.msg .acts .wa{background:#25d366;border-color:#25d366;color:#04210f}
+.msg .sum{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:.86rem}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 4px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;font:600 .8rem var(--body);padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:border-color .25s,color .25s,transform .3s var(--spring)}
+.quick button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.chat-form{display:flex;gap:8px;padding:10px 12px 14px}
+.chat-form input{border-radius:99px;padding:11px 16px;background:var(--bg)}
+.chat-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--text);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--spring)}
+.chat-form button:hover{transform:scale(1.08)}
+.chat-form button svg{width:18px;height:18px}
+[dir="rtl"] .chat-form button svg{transform:scaleX(-1)}
+@media (max-width:520px){
+  .chat{inset-inline:10px;width:auto;bottom:86px;height:calc(100dvh - 160px);border-radius:22px}
+  .fab{inset-inline-end:14px}.chat-fab{bottom:14px}.wa-fab{bottom:82px;inset-inline-end:17px}
+  body.chat-open .wa-fab{opacity:0;pointer-events:none}
+  .container{padding:0 20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv-js .rv,.rv-js h2.rv{opacity:1;transform:none;clip-path:none}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
-<header>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<div class="cursor dot" aria-hidden="true"></div><div class="cursor ring" aria-hidden="true"></div>
+
+<header id="top">
   <div class="container nav">
-    <a class="logo" href="#home" aria-label="Muaz Mearri, home"><b aria-hidden="true">MM</b><span aria-hidden="true">Muaz Mearri</span></a>
+    <a class="logo" href="#home" aria-label="Muaz Mearri, home" data-ar-aria="Muaz Mearri، الصفحة الرئيسية"><b aria-hidden="true">MM</b><span aria-hidden="true">Muaz Mearri</span></a>
     <div class="nav-right">
-      <nav aria-label="Main">
+      <nav aria-label="Main" data-ar-aria="القائمة الرئيسية">
         <ul class="links" id="links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#services" data-ar="الخدمات">Services</a></li>
+          <li><a href="#work" data-ar="أعمالي">Work</a></li>
+          <li><a href="#about" data-ar="نبذة">About</a></li>
+          <li><a href="#experience" data-ar="الخبرة">Experience</a></li>
+          <li><a href="#publications" data-ar="الأبحاث">Research</a></li>
+          <li><a href="#contact" data-ar="تواصل">Contact</a></li>
         </ul>
       </nav>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+      <button class="icon-btn lang" id="langBtn" type="button" aria-label="التبديل إلى العربية" data-ar-aria="Switch to English"><span class="l-en">EN</span><span class="l-ar">ع</span></button>
+      <button class="icon-btn" id="palBtn" type="button" aria-label="Change colour palette" data-ar-aria="تغيير ألوان الموقع" title="Colours"><span class="swatch" aria-hidden="true"></span></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" data-ar-aria="تبديل الوضع الفاتح والداكن">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
     </div>
   </div>
@@ -242,141 +510,254 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow mono">Ph.D. Student · Istanbul Technical University · Founder, Shaheen Vision</span>
-          <h1><span>Muaz Mearri</span></h1>
-          <p class="roles mono" aria-label="Specialties: Computer Vision, Cell Segmentation &amp; Tracking, Foundation Models, Embedded AI, Robotics, Full-Stack &amp; Mobile Apps"><span class="lbl" aria-hidden="true">&gt; </span><span id="typed" aria-hidden="true">Computer Vision</span></p>
-          <p class="lede"><strong>Computer vision researcher</strong> working on microscopy image analysis, segmentation and tracking, from foundation models to embedded deployment.</p>
+          <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-ar="مصمم مواقع وتطبيقات · مؤسس Shaheen Vision · باحث دكتوراه في جامعة إسطنبول التقنية">Web &amp; App Designer · Founder of Shaheen Vision · Ph.D. Researcher at ITU</span></span>
+          <h1 id="name" aria-label="Muaz Mearri">Muaz Mearri</h1>
+          <p class="roles"><span class="lbl" aria-hidden="true">&gt;_ </span><span id="typed">Web Design</span></p>
+          <p class="lede" data-ar="أصمّم وأبني <strong>مواقع وتطبيقات لا تُنسى</strong>، من الفكرة الأولى حتى الإطلاق. وأنا أيضًا مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية، لذلك أستطيع أن أُدخل ذكاءً اصطناعيًا حقيقيًا إلى منتجك.">I design and build <strong>memorable websites and apps</strong>, from the first sketch to launch. I'm also the founder of Shaheen Vision and a Ph.D. researcher in computer vision at Istanbul Technical University, so I can bring real AI into your product.</p>
           <div class="cta">
-            <a class="btn primary" href="#projects">View my work</a>
-            <a class="btn ghost" href="#contact">Get in touch</a>
+            <a class="btn primary mag" href="#contact"><span data-ar="لنبنِ موقعك أو تطبيقك">Let's build your website or app</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn ghost mag" href="#work" data-ar="شاهد أعمالي">See my work</a>
           </div>
         </div>
-        <div class="portrait">
-          <img src="muaz_face.png" width="1350" height="900" alt="Muaz Mearri with a face-mesh landmark overlay" fetchpriority="high">
+        <div class="portrait" data-speed="-0.12">
+          <span class="ringc" aria-hidden="true"></span>
+          <img src="muaz_face.png" width="1350" height="900" alt="Muaz Mearri with a face-mesh landmark overlay" data-ar-alt="معاذ مع شبكة نقاط ملامح الوجه" fetchpriority="high">
+          <span class="sticker" data-ar="متاح لمشاريع المواقع والتطبيقات ✦">Open to web &amp; app projects ✦</span>
         </div>
       </div>
-      <div class="stats" role="list" aria-label="Highlights">
-        <div class="stat" role="listitem"><b data-count="3">3</b><span>Publications</span></div>
-        <div class="stat" role="listitem"><b data-count="3.54" data-dec="2">3.54</b><span>B.Sc. GPA</span></div>
-        <div class="stat" role="listitem"><b>2nd</b><span>Department rank (of 120)</span></div>
-        <div class="stat" role="listitem"><b data-count="4">4</b><span>Languages</span></div>
+      <div class="stats" role="list" aria-label="Highlights" data-ar-aria="أبرز الأرقام">
+        <div class="stat" role="listitem"><b data-count="3">3</b><span data-ar="منتجات ويب منشورة">Live web products</span></div>
+        <div class="stat" role="listitem"><b data-count="3">3</b><span data-ar="أوراق بحثية في IEEE">IEEE papers</span></div>
+        <div class="stat" role="listitem"><b data-count="4">4</b><span data-ar="لغات أتحدثها">Languages spoken</span></div>
+        <div class="stat" role="listitem"><b>#2</b><span data-ar="الترتيب في القسم (من 120)">Dept. rank (of 120)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true" dir="ltr"><div class="track">
+    <span>Web Design</span><span>UI / UX</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Android</span><span>Electron</span><span>Computer Vision</span><span>PyTorch</span><span>YOLO</span><span>Edge AI</span><span>Robotics</span>
+    <span>Web Design</span><span>UI / UX</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Android</span><span>Electron</span><span>Computer Vision</span><span>PyTorch</span><span>YOLO</span><span>Edge AI</span><span>Robotics</span>
+  </div><div class="track rev">
+    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
+    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
+  </div></div>
+
+  <section id="services">
+    <div class="container">
+      <span class="label rv" data-ar="01 — الخدمات">01 — Services</span>
+      <h2 class="rv" data-ar="ما الذي يمكنني <span class='grad'>بناؤه لك</span>">What I can <span class="grad">build for you</span></h2>
+      <p class="lead rv" data-ar="شخص واحد من التصميم حتى الإطلاق: تتحدث مع المصمم والمطوّر والمهندس في آن واحد.">One person from design to deployment: you talk to the designer, the developer and the engineer at once.</p>
+      <div class="svc">
+        <article class="rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-ar="تصميم الواجهات وتجربة المستخدم">UI/UX &amp; visual design</h3><p data-ar="واجهات مميّزة بهوية واضحة وحركة سلسة وتخطيط يقود الزائر إلى اتخاذ الخطوة التالية.">Distinctive interfaces with a clear identity, smooth motion and layouts that guide visitors to act.</p></article>
+        <article class="rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1.5"/><path d="M6 19h6"/></svg></div><h3 data-ar="مواقع متجاوبة">Responsive websites</h3><p data-ar="مواقع سريعة وسهلة الوصول تبدو رائعة على كل الشاشات، من الهاتف إلى الشاشات العريضة.">Fast, accessible sites that look sharp on every screen, from phones to wide desktops.</p></article>
+        <article class="rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3 data-ar="تطبيقات الويب">Web applications</h3><p data-ar="منصات متكاملة بحسابات ولوحات تحكم وقواعد بيانات، مبنية باستخدام Next.js وSupabase.">Full-stack platforms with accounts, dashboards and databases, built with Next.js and Supabase.</p></article>
+        <article class="rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-ar="تطبيقات الجوال وسطح المكتب">Mobile &amp; desktop apps</h3><p data-ar="قاعدة شيفرة واحدة تُقدَّم كموقع وتطبيق أندرويد وتطبيق ويندوز (Capacitor وElectron).">One codebase delivered as a website, an Android app and a Windows app (Capacitor, Electron).</p></article>
+        <article class="rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><h3 data-ar="مواقع متعددة اللغات">Multilingual &amp; RTL</h3><p data-ar="مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار، لا مجرد نص مترجم.">Arabic, English and Turkish sites with proper right-to-left layouts, not just translated text.</p></article>
+        <article class="rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2"/></svg></div><h3 data-ar="ميزات بالذكاء الاصطناعي">AI-powered features</h3><p data-ar="مساعدون أذكياء وبحث ذكي ورؤية حاسوبية مدمجة في منتجك، على يد باحث في الذكاء الاصطناعي.">Assistants, smart search and computer vision built into your product by an AI researcher.</p></article>
+      </div>
+      <div class="cta-band rv">
+        <h3 data-ar="لديك مشروع في بالك؟">Have a project in mind?</h3>
+        <div class="cta">
+          <button class="btn primary mag" type="button" data-chat="hire"><span data-ar="ابدأ المحادثة">Start a conversation</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="btn wa mag wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-ar="راسلني على واتساب">WhatsApp me</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="work">
+    <div class="container">
+      <span class="label rv" data-ar="02 — أعمال ويب مختارة">02 — Featured web work</span>
+      <h2 class="rv" data-ar="منتجات حقيقية، <span class='grad'>تعمل الآن</span>">Real products, <span class="grad">live today</span></h2>
+      <p class="lead rv" data-ar="مواقع ومنصات صمّمتها وبنيتها بنفسي، ويمكنك زيارتها الآن.">Sites and platforms I designed and built myself. Go and click around.</p>
+      <div class="work-grid">
+        <article class="work big tilt rv">
+          <div class="browser" aria-hidden="true">
+            <div class="bbar"><i></i><i></i><i></i><u>mearrimuaz.github.io/shaheen-vision</u></div>
+            <div class="screen s-sh">
+              <div class="top"><span>SHAHEEN · LIVE</span><em>REC</em></div>
+              <div class="cam"><span class="box" data-l="person 0.94" style="left:18%;top:26%;width:22%;height:58%"></span><span class="scan"></span></div>
+              <div class="cam"><span class="box y" data-l="queue 7" style="left:10%;top:40%;width:70%;height:42%"></span></div>
+              <div class="cam"><span class="box" data-l="car 0.91" style="left:40%;top:48%;width:44%;height:34%"></span></div>
+              <div class="cam"><span class="box r" data-l="intrusion" style="left:28%;top:22%;width:24%;height:62%"></span><span class="toast">⚠ ALERT</span></div>
+            </div>
+          </div>
+          <div class="info">
+            <div class="tag" data-ar="شركة ناشئة · مؤسس">Startup · Founder</div>
+            <h3>Shaheen Vision</h3>
+            <p data-ar="تحليلات فيديو بالذكاء الاصطناعي تحوّل الكاميرات الموجودة إلى تنبيهات فورية للسلامة والطوابير والتسلل والمركبات. موقع بثلاث لغات (الإنجليزية والعربية والتركية) مع مساعد تفاعلي وتواصل عبر واتساب.">AI video analytics that turns existing cameras into real-time alerts for safety, queues, intrusions and vehicles. Trilingual site (EN/AR/TR) with a guided assistant and WhatsApp contact.</p>
+            <ul class="chips"><li>Computer Vision</li><li>YOLO</li><li>Edge AI</li><li>EN · AR · TR</li></ul>
+            <a class="btn primary sm mag" href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener"><span data-ar="زيارة الموقع">Visit live site</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+        <article class="work tilt rv">
+          <div class="mock" aria-hidden="true"><div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><u>alminhaj-academy.vercel.app</u></div>
+            <div class="screen s-mh">
+              <div class="mh-nav"><b></b><i></i><i></i><i></i></div>
+              <div class="mh-hero"><span class="play"></span></div>
+              <div class="mh-cards"><div></div><div></div><div></div></div>
+              <div class="mh-prog"></div>
+            </div>
+          </div><div class="phone"><div class="ps"><i></i><i></i><i></i><b></b></div></div></div>
+          <div class="info">
+            <div class="tag" data-ar="تطوير متكامل · ويب وأندرويد وويندوز">Full-stack · Web, Android &amp; Windows</div>
+            <h3 data-ar="أكاديمية المنهاج">Al-Minhaj Academy</h3>
+            <p data-ar="منصة تعليم إلكتروني متكاملة تضم دروس فيديو واختبارات وحسابات للطلاب وتقارير ومساعدًا داخل التطبيق، وتعمل كموقع وتطبيق أندرويد محمي وتطبيق ويندوز.">A complete online-learning platform with video lessons, quizzes, student accounts, reports and an in-app assistant, served as a website, a protected Android app and a Windows desktop app.</p>
+            <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Capacitor</li><li>Electron</li></ul>
+            <a class="btn primary sm mag" href="https://alminhaj-academy.vercel.app/" target="_blank" rel="noopener"><span data-ar="زيارة الموقع">Visit live site</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+        <article class="work tilt rv">
+          <div class="browser" aria-hidden="true">
+            <div class="bbar"><i></i><i></i><i></i><u>mearrimuaz.github.io/muazmearri</u></div>
+            <div class="screen s-pf">
+              <span class="pill">EN | ع</span>
+              <span class="nd" style="left:62%;top:22%"></span><span class="nd" style="left:74%;top:40%;animation-delay:.6s"></span><span class="nd" style="left:86%;top:26%;animation-delay:1.2s"></span><span class="nd" style="left:80%;top:60%;animation-delay:1.8s"></span>
+              <div class="big">Muaz<br>Mearri</div><div class="ln"></div><div class="ln"></div>
+              <span class="bub"></span>
+            </div>
+          </div>
+          <div class="info">
+            <div class="tag" data-ar="تصميم · ثنائي اللغة">Design · Bilingual EN/AR</div>
+            <h3 data-ar="هذا الموقع">This portfolio</h3>
+            <p data-ar="مكتوب يدويًا دون أي إطار عمل: واجهة بشبكة عصبية تفاعلية، ومساعد محادثة، ونسخة عربية كاملة تعكس التخطيط بالكامل من اليمين إلى اليسار.">Hand-coded with no framework: an interactive neural-network hero, a guided chat assistant and a full Arabic version that mirrors the whole layout right-to-left.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>RTL</li></ul>
+            <a class="btn ghost sm mag" href="#home" data-ar="أنت هنا ✦">You're here ✦</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="about">
-    <div class="container about">
-      <h2 class="rv">About</h2>
-      <div>
-        <p class="rv">Muaz Mearri is a Ph.D. student in Computer Science at Istanbul Technical University (ITU). He completed an M.Sc. in Information and Communication Engineering at ITU and a B.Sc. in Mechatronics Engineering at Yildiz Technical University (GPA 3.54/4.0, ranked 2nd of 120, high honour).</p>
-        <p class="rv">His research focuses on computer vision and deep learning, especially biomedical and microscopy image segmentation and tracking, with a strong background in embedded systems, robotics and IoT that bridges research and real-world deployment.</p>
-        <p class="rv">He is the founder of <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener">Shaheen Vision</a>, which brings AI video analytics, software and electronics engineering to real-world operations, and he builds full-stack web and mobile platforms such as the Al-Minhaj Academy learning platform.</p>
-        <h3 class="sub rv">Research interests</h3>
-        <ul class="chips rv"><li>Computer Vision</li><li>Image Processing</li><li>Machine/Deep Learning</li><li>Biomedical Image Analysis</li><li>Foundation Models</li><li>Internet of Things</li><li>Embedded Systems</li></ul>
-        <h3 class="sub rv">Languages</h3>
-        <ul class="chips rv"><li>Arabic (Native)</li><li>English (Fluent)</li><li>Turkish (Fluent)</li><li>Spanish (Basic)</li></ul>
+    <div class="container">
+      <span class="label rv" data-ar="03 — نبذة">03 — About</span>
+      <div class="about">
+        <div>
+          <h2 class="rv" data-ar="مصمم، مهندس، <span class='grad'>وباحث</span>">Designer, engineer, <span class="grad">researcher</span></h2>
+          <p class="big-q rv" data-ar="أحب أن تبدو المنتجات جميلة، وأن تعمل بإتقان تحت السطح.">I like products that look beautiful and work flawlessly underneath.</p>
+        </div>
+        <div>
+          <p class="rv" data-ar="أنا طالب دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية (ITU). أنهيت الماجستير في هندسة المعلومات والاتصالات في الجامعة نفسها، والبكالوريوس في هندسة الميكاترونكس من جامعة يلدز التقنية بمعدل 3.54 من 4.0، وكنت الثاني على القسم من بين 120 طالبًا مع مرتبة الشرف العليا.">I'm a Ph.D. student in Computer Science at Istanbul Technical University (ITU). I completed an M.Sc. in Information and Communication Engineering at ITU and a B.Sc. in Mechatronics Engineering at Yildiz Technical University (GPA 3.54/4.0, ranked 2nd of 120, high honour).</p>
+          <p class="rv" data-ar="يتركّز بحثي على الرؤية الحاسوبية والتعلّم العميق، وخاصةً تقطيع الصور الطبية الحيوية والمجهرية وتتبّعها. وتتيح لي خلفيتي القوية في الأنظمة المدمجة والروبوتات وإنترنت الأشياء أن أنقل الأفكار من البحث إلى التطبيق الفعلي.">My research focuses on computer vision and deep learning, especially biomedical and microscopy image segmentation and tracking. A strong background in embedded systems, robotics and IoT lets me take ideas from research all the way to real-world deployment.</p>
+          <p class="rv" data-ar="أسّستُ <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener'>Shaheen Vision</a> التي تقدّم تحليلات الفيديو بالذكاء الاصطناعي وهندسة البرمجيات والإلكترونيات لعمليات حقيقية، وأصمّم وأبني منصات ويب وجوال متكاملة مثل منصة أكاديمية المنهاج التعليمية.">I founded <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener">Shaheen Vision</a>, which brings AI video analytics, software and electronics engineering to real-world operations, and I design and build full-stack web and mobile platforms such as the Al-Minhaj Academy learning platform.</p>
+          <h3 class="sub rv" data-ar="الاهتمامات البحثية">Research interests</h3>
+          <ul class="chips rv"><li data-ar="الرؤية الحاسوبية">Computer Vision</li><li data-ar="معالجة الصور">Image Processing</li><li data-ar="تعلّم الآلة والتعلّم العميق">Machine/Deep Learning</li><li data-ar="تحليل الصور الطبية الحيوية">Biomedical Image Analysis</li><li data-ar="النماذج التأسيسية">Foundation Models</li><li data-ar="إنترنت الأشياء">Internet of Things</li><li data-ar="الأنظمة المدمجة">Embedded Systems</li></ul>
+          <h3 class="sub rv" data-ar="اللغات">Languages</h3>
+          <ul class="chips rv"><li data-ar="العربية (اللغة الأم)">Arabic (Native)</li><li data-ar="الإنجليزية (بطلاقة)">English (Fluent)</li><li data-ar="التركية (بطلاقة)">Turkish (Fluent)</li><li data-ar="الإسبانية (مبتدئ)">Spanish (Basic)</li></ul>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="alt" id="publications">
-    <div class="container">
-      <h2 class="rv">Publications</h2>
-      <p class="lead rv">Peer-reviewed conference papers, newest first.</p>
-      <ol class="pubs">
-        <li class="pub rv"><div class="pub-body"><h3>Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences</h3><p class="authors">Y. Ata, <strong>M. Mearri</strong>, B. Mayalı, O. Vural, D. Ünay, B. U. Töreyin</p><p class="venue">2026 11th International Conference on Computer Science and Engineering (UBMK), 2026</p></div><a class="btn ghost doi" href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener" aria-label="DOI for Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences">DOI</a></li>
-        <li class="pub rv"><div class="pub-body"><h3>Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models</h3><p class="authors"><strong>M. Mearri</strong>, B. U. Töreyin</p><p class="venue">2026 34th Signal Processing and Communications Applications Conference (SIU), 2026</p></div><a class="btn ghost doi" href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener" aria-label="DOI for Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models">DOI</a></li>
-        <li class="pub rv"><div class="pub-body"><h3>Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs</h3><p class="authors">M. Amhan, <strong>M. Mearri</strong>, C. Topal</p><p class="venue">2025 33rd Signal Processing and Communications Applications Conference (SIU), 2025</p></div><a class="btn ghost doi" href="https://doi.org/10.1109/siu66497.2025.11111906" target="_blank" rel="noopener" aria-label="DOI for Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs">DOI</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="container">
-      <h2 class="rv">Education</h2>
-      <p class="lead rv">Academic background in computer science, information engineering and mechatronics.</p>
-      <ol class="timeline on-bg">
-        <li class="rv"><span class="date">2026 — Present</span><h3>Ph.D. in Computer Science</h3><p>Istanbul Technical University</p></li>
-        <li class="rv"><span class="date">2024 — 2026</span><h3>M.Sc. in Information and Communication Engineering</h3><p>Istanbul Technical University</p></li>
-        <li class="rv"><span class="date">2020 — 2024</span><h3>B.Sc. in Mechatronics Engineering</h3><p>Yildiz Technical University. GPA 3.54/4.0, ranked 2nd in department, High Honour.</p></li>
-      </ol>
     </div>
   </section>
 
   <section class="alt" id="experience">
     <div class="container">
-      <h2 class="rv">Experience</h2>
-      <p class="lead rv">Entrepreneurship, industry and laboratory work in computer vision, software, embedded systems and IoT.</p>
+      <span class="label rv" data-ar="04 — الخبرة">04 — Experience</span>
+      <h2 class="rv" data-ar="أين <span class='grad'>عملت</span>">Where I've <span class="grad">worked</span></h2>
+      <p class="lead rv" data-ar="ريادة أعمال وعمل في الصناعة والمختبرات في الرؤية الحاسوبية والبرمجيات والأنظمة المدمجة وإنترنت الأشياء.">Entrepreneurship, industry and laboratory work in computer vision, software, embedded systems and IoT.</p>
       <ol class="timeline">
-        <li class="rv"><span class="date">2026 — Present</span><h3>Founder &amp; CEO, Shaheen Vision</h3><p>Founded an AI and engineering company in Istanbul: computer-vision video analytics on existing cameras (safety, queues, intrusions, vehicles), plus web and mobile applications, electronics and PCB design, motor control and robotics. <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" style="white-space:nowrap">Visit site ↗</a></p></li>
-        <li class="rv"><span class="date">2024</span><h3>Embedded Systems &amp; IoT, Nardan Technology (ITU Teknopark)</h3><p>Embedded systems and IoT; read motor sensor data and implemented IoT algorithms for microcontroller-to-database communication.</p></li>
-        <li class="rv"><span class="date">2023 — 2024</span><h3>Computer Vision in Drones, Energy Conversion Lab, Istanbul Technical University</h3><p>Applied image processing with OpenCV and PyTorch for object detection in autonomous drones, optimized for real-time performance on NVIDIA Jetson Nano.</p></li>
-        <li class="rv"><span class="date">2022 — 2023</span><h3>Robotic Embedded Systems Engineering Intern, Yasa Technology</h3><p>Developed motor control software drivers for a mobile robot and integrated real-time IoT with Firebase for web-based remote sensor access (PIC, AVR, Raspberry Pi, ESP).</p></li>
-        <li class="rv"><span class="date">2022</span><h3>Prototype Workshop Intern, YTÜ Yıldız Teknopark</h3><p>Operated CNC machines with G-code and used Fusion 360/CAD to design and manufacture car wheels.</p></li>
+        <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="المؤسس والرئيس التنفيذي، Shaheen Vision">Founder &amp; CEO, Shaheen Vision</h3><p data-ar="أسّست شركة للذكاء الاصطناعي والهندسة في إسطنبول: تحليلات فيديو بالرؤية الحاسوبية على الكاميرات الموجودة (السلامة، الطوابير، التسلل، المركبات)، إضافةً إلى تطبيقات الويب والجوال، وتصميم الإلكترونيات والدوائر المطبوعة، والتحكم بالمحركات والروبوتات. <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener' style='white-space:nowrap'>زيارة الموقع ↗</a>">Founded an AI and engineering company in Istanbul: computer-vision video analytics on existing cameras (safety, queues, intrusions, vehicles), plus web and mobile applications, electronics and PCB design, motor control and robotics. <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" style="white-space:nowrap">Visit site ↗</a></p></li>
+        <li class="rv"><span class="date">2024</span><h3 data-ar="الأنظمة المدمجة وإنترنت الأشياء، Nardan Technology (ITU Teknopark)">Embedded Systems &amp; IoT, Nardan Technology (ITU Teknopark)</h3><p data-ar="قراءة بيانات حساسات المحركات وتطوير خوارزميات إنترنت الأشياء لربط المتحكمات الدقيقة بقواعد البيانات.">Embedded systems and IoT; read motor sensor data and implemented IoT algorithms for microcontroller-to-database communication.</p></li>
+        <li class="rv"><span class="date">2023 — 2024</span><h3 data-ar="الرؤية الحاسوبية في الطائرات المسيّرة، مختبر تحويل الطاقة، جامعة إسطنبول التقنية">Computer Vision in Drones, Energy Conversion Lab, Istanbul Technical University</h3><p data-ar="تطبيق معالجة الصور باستخدام OpenCV وPyTorch لاكتشاف الأجسام في الطائرات المسيّرة ذاتية القيادة، مع تحسين الأداء للعمل في الزمن الحقيقي على NVIDIA Jetson Nano.">Applied image processing with OpenCV and PyTorch for object detection in autonomous drones, optimized for real-time performance on NVIDIA Jetson Nano.</p></li>
+        <li class="rv"><span class="date">2022 — 2023</span><h3 data-ar="متدرّب هندسة أنظمة روبوتية مدمجة، Yasa Technology">Robotic Embedded Systems Engineering Intern, Yasa Technology</h3><p data-ar="تطوير برمجيات تشغيل المحركات لروبوت متنقل، وربط إنترنت الأشياء في الزمن الحقيقي مع Firebase للوصول إلى بيانات الحساسات عبر الويب (PIC وAVR وRaspberry Pi وESP).">Developed motor control software drivers for a mobile robot and integrated real-time IoT with Firebase for web-based remote sensor access (PIC, AVR, Raspberry Pi, ESP).</p></li>
+        <li class="rv"><span class="date">2022</span><h3 data-ar="متدرّب في ورشة النماذج الأولية، YTÜ Yıldız Teknopark">Prototype Workshop Intern, YTÜ Yıldız Teknopark</h3><p data-ar="تشغيل آلات CNC باستخدام G-code، واستخدام Fusion 360 وبرامج CAD لتصميم عجلات سيارات وتصنيعها.">Operated CNC machines with G-code and used Fusion 360/CAD to design and manufacture car wheels.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="projects">
     <div class="container">
-      <h2 class="rv">Projects</h2>
-      <p class="lead rv">Selected research and engineering projects.</p>
+      <span class="label rv" data-ar="05 — مشاريع هندسية وبحثية">05 — Engineering &amp; research</span>
+      <h2 class="rv" data-ar="ما <span class='grad'>وراء الويب</span>">Beyond <span class="grad">the web</span></h2>
+      <p class="lead rv" data-ar="الروبوتات والأنظمة المدمجة وأبحاث الرؤية الحاسوبية.">Robotics, embedded systems and computer-vision research.</p>
       <div class="grid">
-        <article class="card rv" style="--d:0ms"><div class="metric">Startup · Founder</div><h3>Shaheen Vision</h3><p>AI video analytics that turns existing cameras into real-time alerts, alongside software, electronics and robotics services. Trilingual site (EN/AR/TR) with a guided assistant and WhatsApp contact.</p><ul class="chips"><li>Computer Vision</li><li>YOLO</li><li>Edge AI</li><li>Web</li></ul><div class="card-links"><a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" aria-label="Visit the Shaheen Vision website">Live site</a></div></article>
-        <article class="card rv" style="--d:70ms"><div class="metric">Full-stack · Web, Android &amp; Windows</div><h3>Al-Minhaj Academy</h3><p>A complete online-learning platform with video lessons, quizzes, student accounts, reports and an in-app assistant — one system served as a website, a protected Android app and a Windows desktop app.</p><ul class="chips"><li>Next.js</li><li>Supabase</li><li>Capacitor</li><li>Electron</li></ul><div class="card-links"><a href="https://alminhaj-academy.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Al-Minhaj Academy">Live site</a></div></article>
-        <article class="card rv" style="--d:140ms"><div class="metric">Robotics · Simulation</div><h3>Vision-Guided Robot Arm</h3><p>A factory robot arm that finds glasses on a table with its camera and picks and places them, developed and tested in a Gazebo simulation running in Docker.</p><ul class="chips"><li>YOLO</li><li>Gazebo</li><li>Docker</li><li>Pick &amp; Place</li></ul></article>
-        <article class="card rv" style="--d:0ms"><div class="metric">Research</div><h3>Zero-Shot Cell Tracking with Foundation Models</h3><p>Prompt-optimized foundation models for instance segmentation and tracking in phase-contrast microscopy, with no task-specific training.</p><ul class="chips"><li>Foundation Models</li><li>Segmentation</li><li>Tracking</li><li>Microscopy</li></ul><div class="card-links"><a href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener" aria-label="DOI for Zero-Shot Cell Tracking with Foundation Models">DOI</a></div></article>
-        <article class="card rv" style="--d:70ms"><div class="metric">Research</div><h3>Adaptive Decision Fusion for Cell Segmentation</h3><p>Fusing segmentation decisions across time-lapse microscopy sequences.</p><ul class="chips"><li>Segmentation</li><li>Time-Lapse</li><li>Fusion</li></ul><div class="card-links"><a href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener" aria-label="DOI for Adaptive Decision Fusion for Cell Segmentation">DOI</a></div></article>
-        <article class="card rv" style="--d:140ms"><div class="metric">B.Sc. thesis, TÜBİTAK 2209-B, DRONETECH</div><h3>Drone Catcher Drone</h3><p>Autonomous drone that detects illegal drones with a trained detection model, then tracks and localizes them. Integrated with ROS and a gimbal for targeting and interception.</p><ul class="chips"><li>Jetson Nano</li><li>Object Detection</li><li>ROS</li><li>Tracking</li></ul></article>
-        <article class="card rv" style="--d:0ms"><div class="metric">Yasa Technology, Atalay</div><h3>IoT Communication System</h3><p>Web interface to monitor sensor data and control machinery in real time, built on an ESP microcontroller with a real-time database.</p><ul class="chips"><li>ESP</li><li>Firebase</li><li>IoT</li><li>Web</li></ul></article>
-        <article class="card rv" style="--d:70ms"><div class="metric">Best Project award, Microprocessors course</div><h3>Autonomous Sun Tracking System</h3><p>Two-axis servo solar tracker built on a PIC16F887 microcontroller.</p><ul class="chips"><li>PIC16F887</li><li>Embedded C</li><li>Servo Control</li></ul></article>
+        <article class="card rv"><div class="metric" data-ar="روبوتات · محاكاة">Robotics · Simulation</div><h3 data-ar="ذراع روبوتية موجّهة بالرؤية">Vision-Guided Robot Arm</h3><p data-ar="ذراع روبوتية صناعية تكتشف الأكواب الزجاجية على الطاولة بكاميرتها ثم تلتقطها وتضعها، طُوّرت واختُبرت في محاكاة Gazebo داخل Docker.">A factory robot arm that finds glasses on a table with its camera and picks and places them, developed and tested in a Gazebo simulation running in Docker.</p><ul class="chips"><li>YOLO</li><li>Gazebo</li><li>Docker</li><li>Pick &amp; Place</li></ul></article>
+        <article class="card rv"><div class="metric" data-ar="بحث">Research</div><h3 data-ar="التتبّع الصفري للخلايا بالنماذج التأسيسية">Zero-Shot Cell Tracking with Foundation Models</h3><p data-ar="نماذج تأسيسية مُحسَّنة بالتلقين لتقطيع الخلايا وتتبّعها في صور المجهر بتباين الطور، دون أي تدريب خاص بالمهمة.">Prompt-optimized foundation models for instance segmentation and tracking in phase-contrast microscopy, with no task-specific training.</p><ul class="chips"><li>Foundation Models</li><li>Segmentation</li><li>Tracking</li><li>Microscopy</li></ul><div class="card-links"><a href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener">DOI ↗</a></div></article>
+        <article class="card rv"><div class="metric" data-ar="بحث">Research</div><h3 data-ar="دمج القرارات التكيّفي لتقطيع الخلايا">Adaptive Decision Fusion for Cell Segmentation</h3><p data-ar="دمج قرارات التقطيع عبر تسلسلات صور المجهر الزمنية.">Fusing segmentation decisions across time-lapse microscopy sequences.</p><ul class="chips"><li>Segmentation</li><li>Time-Lapse</li><li>Fusion</li></ul><div class="card-links"><a href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener">DOI ↗</a></div></article>
+        <article class="card rv"><div class="metric" data-ar="مشروع تخرّج البكالوريوس، TÜBİTAK 2209-B، DRONETECH">B.Sc. thesis, TÜBİTAK 2209-B, DRONETECH</div><h3 data-ar="طائرة مسيّرة لاصطياد الطائرات المسيّرة">Drone Catcher Drone</h3><p data-ar="طائرة ذاتية القيادة تكتشف الطائرات المسيّرة غير المشروعة بنموذج كشف مُدرَّب، ثم تتتبّعها وتحدد موقعها، مع تكامل ROS ومثبّت كاميرا (Gimbal) للتصويب والاعتراض.">Autonomous drone that detects illegal drones with a trained detection model, then tracks and localizes them. Integrated with ROS and a gimbal for targeting and interception.</p><ul class="chips"><li>Jetson Nano</li><li>Object Detection</li><li>ROS</li><li>Tracking</li></ul></article>
+        <article class="card rv"><div class="metric">Yasa Technology, Atalay</div><h3 data-ar="نظام اتصال لإنترنت الأشياء">IoT Communication System</h3><p data-ar="واجهة ويب لمراقبة بيانات الحساسات والتحكم بالآلات في الزمن الحقيقي، مبنية على متحكم ESP مع قاعدة بيانات فورية.">Web interface to monitor sensor data and control machinery in real time, built on an ESP microcontroller with a real-time database.</p><ul class="chips"><li>ESP</li><li>Firebase</li><li>IoT</li><li>Web</li></ul></article>
+        <article class="card rv"><div class="metric" data-ar="جائزة أفضل مشروع، مقرر المعالجات الدقيقة">Best Project award, Microprocessors course</div><h3 data-ar="نظام تتبّع شمسي ذاتي">Autonomous Sun Tracking System</h3><p data-ar="متتبّع شمسي بمحورين ومحركات سيرفو، مبني على المتحكم الدقيق PIC16F887.">Two-axis servo solar tracker built on a PIC16F887 microcontroller.</p><ul class="chips"><li>PIC16F887</li><li>Embedded C</li><li>Servo Control</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="publications">
+    <div class="container">
+      <span class="label rv" data-ar="06 — المنشورات">06 — Publications</span>
+      <h2 class="rv" data-ar="أبحاث <span class='grad'>محكّمة</span>">Peer-reviewed <span class="grad">research</span></h2>
+      <p class="lead rv" data-ar="أوراق مؤتمرات IEEE، الأحدث أولًا.">IEEE conference papers, newest first.</p>
+      <ol class="pubs">
+        <li class="pub rv"><span class="yr">2026</span><div class="pub-body"><h3>Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences</h3><p class="authors">Y. Ata, <strong>M. Mearri</strong>, B. Mayalı, O. Vural, D. Ünay, B. U. Töreyin</p><p class="venue">2026 11th International Conference on Computer Science and Engineering (UBMK)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener" aria-label="DOI for Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences">DOI ↗</a></li>
+        <li class="pub rv"><span class="yr">2026</span><div class="pub-body"><h3>Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models</h3><p class="authors"><strong>M. Mearri</strong>, B. U. Töreyin</p><p class="venue">2026 34th Signal Processing and Communications Applications Conference (SIU)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener" aria-label="DOI for Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models">DOI ↗</a></li>
+        <li class="pub rv"><span class="yr">2025</span><div class="pub-body"><h3>Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs</h3><p class="authors">M. Amhan, <strong>M. Mearri</strong>, C. Topal</p><p class="venue">2025 33rd Signal Processing and Communications Applications Conference (SIU)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/siu66497.2025.11111906" target="_blank" rel="noopener" aria-label="DOI for Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs">DOI ↗</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <span class="label rv" data-ar="07 — التعليم والجوائز">07 — Education &amp; honours</span>
+      <h2 class="rv" data-ar="الخلفية <span class='grad'>الأكاديمية</span>">Academic <span class="grad">background</span></h2>
+      <div class="bg-grid">
+        <div>
+          <h3 class="rv" data-ar="التعليم">Education</h3>
+          <ol class="timeline">
+            <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="دكتوراه في علوم الحاسوب">Ph.D. in Computer Science</h3><p data-ar="جامعة إسطنبول التقنية">Istanbul Technical University</p></li>
+            <li class="rv"><span class="date">2024 — 2026</span><h3 data-ar="ماجستير في هندسة المعلومات والاتصالات">M.Sc. in Information and Communication Engineering</h3><p data-ar="جامعة إسطنبول التقنية">Istanbul Technical University</p></li>
+            <li class="rv"><span class="date">2020 — 2024</span><h3 data-ar="بكالوريوس في هندسة الميكاترونكس">B.Sc. in Mechatronics Engineering</h3><p data-ar="جامعة يلدز التقنية. المعدل 3.54 من 4.0، الثاني على القسم، مرتبة الشرف العليا.">Yildiz Technical University. GPA 3.54/4.0, ranked 2nd in department, High Honour.</p></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="rv" data-ar="الجوائز والتكريمات">Honours &amp; awards</h3>
+          <div class="honour rv"><div class="medal" aria-hidden="true">🥈</div><h4 data-ar="المرتبة الثانية ومرتبة الشرف العليا">Second Rank &amp; High Honour</h4><p data-ar="جامعة يلدز التقنية (بكالوريوس الميكاترونكس، الثاني من بين 120 طالبًا)">Yildiz Technical University (B.Sc. Mechatronics, 2nd of 120 students)</p></div>
+          <div class="honour rv"><div class="medal" aria-hidden="true">🏆</div><h4 data-ar="جائزة أفضل مشروع">Best Project Award</h4><p data-ar="مقرر المعالجات الدقيقة والبرمجة (نظام تتبّع شمسي ذاتي)">Microprocessors and Programming course (Autonomous Sun Tracking System)</p></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="alt" id="skills">
     <div class="container">
-      <h2 class="rv">Skills</h2>
-      <p class="lead rv">Tools and technologies used across research and engineering work.</p>
+      <span class="label rv" data-ar="08 — الأدوات">08 — Toolbox</span>
+      <h2 class="rv" data-ar="المهارات <span class='grad'>والأدوات</span>">Skills &amp; <span class="grad">tools</span></h2>
+      <p class="lead rv" data-ar="التقنيات التي أستخدمها في التصميم والتطوير والبحث.">The technologies I use across design, development and research.</p>
       <div class="groups">
-        <div class="group rv"><h3>Computer Vision &amp; ML</h3><ul class="chips"><li>OpenCV</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-Learn</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul></div>
-        <div class="group rv"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>JavaScript</li><li>PLC Programming</li><li>Databases</li></ul></div>
-        <div class="group rv"><h3>Embedded &amp; Robotics</h3><ul class="chips"><li>NVIDIA Jetson</li><li>Raspberry Pi</li><li>ESP</li><li>PIC</li><li>ATMEL AVR</li><li>ROS</li><li>Firebase</li></ul></div>
-        <div class="group rv"><h3>Design &amp; Simulation</h3><ul class="chips"><li>MATLAB</li><li>Simulink</li><li>SolidWorks</li><li>Fusion 360</li><li>Proteus</li><li>Multisim</li><li>KiCad (PCB)</li><li>Gazebo</li></ul></div>
-        <div class="group rv"><h3>Web &amp; Mobile</h3><ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Capacitor (Android)</li><li>Electron</li><li>Vercel</li><li>Docker</li><li>Git</li></ul></div>
+        <div class="group rv"><h3 data-ar="الويب والجوال">Web &amp; Mobile</h3><ul class="chips"><li>UI/UX Design</li><li>Responsive &amp; RTL</li><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Capacitor (Android)</li><li>Electron</li><li>Vercel</li><li>Docker</li><li>Git</li></ul></div>
+        <div class="group rv"><h3 data-ar="الرؤية الحاسوبية وتعلّم الآلة">Computer Vision &amp; ML</h3><ul class="chips"><li>OpenCV</li><li>PyTorch</li><li>TensorFlow</li><li>YOLO</li><li>Scikit-Learn</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul></div>
+        <div class="group rv"><h3 data-ar="البرمجة">Programming</h3><ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>JavaScript</li><li>PLC Programming</li><li>Databases</li></ul></div>
+        <div class="group rv"><h3 data-ar="الأنظمة المدمجة والروبوتات">Embedded &amp; Robotics</h3><ul class="chips"><li>NVIDIA Jetson</li><li>Raspberry Pi</li><li>ESP</li><li>PIC</li><li>ATMEL AVR</li><li>ROS</li><li>Firebase</li></ul></div>
+        <div class="group rv"><h3 data-ar="التصميم والمحاكاة">Design &amp; Simulation</h3><ul class="chips"><li>MATLAB</li><li>Simulink</li><li>SolidWorks</li><li>Fusion 360</li><li>Proteus</li><li>Multisim</li><li>KiCad (PCB)</li><li>Gazebo</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section id="honours">
+  <section id="contact" class="contact">
     <div class="container">
-      <h2 class="rv">Honours &amp; Awards</h2>
-      <div class="groups">
-        <div class="group rv"><h3>Second Rank &amp; High Honour</h3><p class="award">Yildiz Technical University (B.Sc. Mechatronics, 2nd of 120 students)</p></div>
-        <div class="group rv"><h3>Best Project Award</h3><p class="award">Microprocessors and Programming course (Autonomous Sun Tracking System)</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="contact">
-    <div class="container">
-      <h2 class="rv">Contact</h2>
-      <p class="lead rv">Questions about the research or possible collaborations are welcome.</p>
-      <ul class="contact-list rv">
-        <li><span>Email</span><a href="mailto:muazmearri1@gmail.com">muazmearri1@gmail.com</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener">linkedin.com/in/muaz-mearri</a></li>
-        <li><span>Location</span>Istanbul, Turkey</li>
-      </ul>
-      <form id="form" class="rv">
-        <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="subject">Subject</label><input id="subject" name="subject" type="text"></div>
-        <div><label for="msg">Message</label><textarea id="msg" name="message" required></textarea></div>
-        <div><button class="btn primary" type="submit">Send message</button></div>
-      </form>
-      <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
-        <h3>Thank you for your message</h3>
-        <p>Your email client should have opened with the message pre-filled. If it did not, write directly to <a href="mailto:muazmearri1@gmail.com">muazmearri1@gmail.com</a>.</p>
+      <span class="label rv" data-ar="09 — تواصل">09 — Contact</span>
+      <h2 class="rv" data-ar="لنصنع شيئًا <span class='grad'>استثنائيًا</span> معًا.">Let's build something <span class="grad">remarkable.</span></h2>
+      <p class="lead rv" data-ar="تحتاج موقعًا أو تطبيقًا أو ذكاءً اصطناعيًا في منتجك؟ أو تريد الحديث عن البحث العلمي؟ راسلني على واتساب لأسرع رد، أو أرسل بريدًا إلكترونيًا.">Need a website, an app or AI in your product? Or want to talk research? Message me on WhatsApp for the fastest reply, or send an email.</p>
+      <div class="c-grid">
+        <div class="c-links rv">
+          <a class="c-link wa wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small data-ar="واتساب · أسرع رد">WhatsApp · fastest reply</small><strong dir="ltr">+90 535 251 36 16</strong></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="c-link" href="mailto:muazmearri1@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small data-ar="البريد الإلكتروني">Email</small><strong>muazmearri1@gmail.com</strong></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="c-link" href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></span><span><small>LinkedIn</small><strong>linkedin.com/in/muaz-mearri</strong></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="c-link" href="https://github.com/mearrimuaz" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></span><span><small>GitHub</small><strong>github.com/mearrimuaz</strong></span><span class="go" aria-hidden="true">→</span></a>
+          <div class="c-link" style="cursor:default"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-ar="الموقع">Location</small><strong data-ar="إسطنبول، تركيا">Istanbul, Turkey</strong></span></div>
+        </div>
+        <div class="rv">
+          <form id="form">
+            <div><label for="name" data-ar="الاسم">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div><label for="email" data-ar="البريد الإلكتروني">Email</label><input id="email" name="email" type="email" autocomplete="email" required dir="auto"></div>
+            <div><label for="subject" data-ar="الموضوع">Subject</label><input id="subject" name="subject" type="text" dir="auto"></div>
+            <div><label for="msg" data-ar="الرسالة">Message</label><textarea id="msg" name="message" required dir="auto"></textarea></div>
+            <div><button class="btn primary mag" type="submit"><span data-ar="إرسال الرسالة">Send message</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </form>
+          <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
+            <h3 data-ar="شكرًا لرسالتك">Thank you for your message</h3>
+            <p data-ar="من المفترض أن يكون برنامج البريد قد فُتح والرسالة جاهزة. إن لم يحدث ذلك، راسلني مباشرة على <a href='mailto:muazmearri1@gmail.com'>muazmearri1@gmail.com</a>.">Your email client should have opened with the message pre-filled. If it did not, write directly to <a href="mailto:muazmearri1@gmail.com">muazmearri1@gmail.com</a>.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -384,201 +765,425 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 <footer>
   <div class="container foot">
-    <span>&copy; 2026 Muaz Mearri</span>
+    <span>&copy; 2026 Muaz Mearri · <span data-ar="صُمّم وبُني يدويًا في إسطنبول.">Designed &amp; hand-coded in Istanbul.</span></span>
     <span class="foot-links">
-      <a href="mailto:muazmearri1@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
-      <a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.75 2.6 4.75 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg></a>
-      <a href="#home">Back to top ↑</a>
+      <a href="https://github.com/mearrimuaz" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></a>
+      <a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></a>
+      <a href="#home" data-ar="العودة للأعلى ↑">Back to top ↑</a>
     </span>
   </div>
 </footer>
 
+<!-- floating WhatsApp + chat -->
+<a class="fab wa-fab wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-ar-aria="تواصل عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<button class="fab chat-fab" id="chatBtn" type="button" aria-controls="chat" aria-expanded="false" aria-label="Chat with my assistant" data-ar-aria="تحدث مع مساعدي">
+  <span class="dotn" aria-hidden="true"></span>
+  <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
+  <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<section class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head">
+    <span class="av" aria-hidden="true"></span>
+    <div><h2 id="chatTitle" data-ar="مساعد معاذ">Muaz's assistant</h2><p data-ar="متصل · ردود فورية">Online · instant replies</p></div>
+    <button class="icon-btn" id="chatRestart" type="button" aria-label="Start over" data-ar-aria="ابدأ من جديد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <button class="icon-btn" id="chatClose" type="button" aria-label="Close chat" data-ar-aria="إغلاق المحادثة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatIn" type="text" autocomplete="off" maxlength="300" dir="auto" aria-label="Type a question" data-ar-aria="اكتب سؤالك" placeholder="Type a question…">
+    <button type="submit" aria-label="Send" data-ar-aria="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 5 5.2-1.4A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 12 20z"/><path fill="currentColor" d="M16.4 14.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.5 1 1.4 2.3 2.6 3.9 3.3 1.7.7 2.1.5 2.5.5.6 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.75 2.6 4.75 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></symbol>
+</svg>
+
 <script>
 (function(){
-  var root=document.documentElement,btn=document.getElementById('themeBtn');
-  var stored=null;try{stored=localStorage.getItem('theme')}catch(e){}
-  var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  root.setAttribute('data-theme',stored||(mq.matches?'dark':'light'));
-  btn.addEventListener('click',function(){
+  var root=document.documentElement;
+  var WA='905352513616',MAIL='muazmearri1@gmail.com';
+  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),reduced=rmq.matches;
+  var fine=window.matchMedia('(pointer:fine)').matches;
+  function $(s,c){return (c||document).querySelector(s)}
+  function $$(s,c){return [].slice.call((c||document).querySelectorAll(s))}
+  function lang(){return root.lang==='ar'?'ar':'en'}
+
+  /* ---------- i18n ---------- */
+  var META={
+    en:{title:'Muaz Mearri — Web & App Designer, Developer & Computer Vision Researcher',desc:'Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.'},
+    ar:{title:'Muaz Mearri — مصمم ومطوّر مواقع وتطبيقات وباحث في الرؤية الحاسوبية',desc:'أصمّم وأبني مواقع وتطبيقات لا تُنسى. مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية.'}
+  };
+  var WORDS={
+    en:['Web Design','App Design','UI/UX Design','Full-Stack Web Apps','Mobile & Desktop Apps','Computer Vision','AI Video Analytics','Embedded AI & Robotics'],
+    ar:['تصميم المواقع','تصميم التطبيقات','تصميم واجهات المستخدم','تطبيقات الويب المتكاملة','تطبيقات الجوال وسطح المكتب','الرؤية الحاسوبية','تحليلات الفيديو بالذكاء الاصطناعي','الذكاء الاصطناعي المدمج والروبوتات']
+  };
+  var txtEls=$$('[data-ar]'),ariaEls=$$('[data-ar-aria]'),altEls=$$('[data-ar-alt]');
+  txtEls.forEach(function(el){el._en=el.innerHTML});
+  ariaEls.forEach(function(el){el._en=el.getAttribute('aria-label')});
+  altEls.forEach(function(el){el._en=el.getAttribute('alt')});
+  var langListeners=[];
+  function applyLang(l,save){
+    var ar=l==='ar';
+    root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
+    txtEls.forEach(function(el){el.innerHTML=ar?el.dataset.ar:el._en});
+    ariaEls.forEach(function(el){el.setAttribute('aria-label',ar?el.dataset.arAria:el._en)});
+    altEls.forEach(function(el){el.setAttribute('alt',ar?el.dataset.arAlt:el._en)});
+    document.title=META[l].title;$('meta[name="description"]').setAttribute('content',META[l].desc);
+    $('#chatIn').placeholder=ar?'اكتب سؤالك…':'Type a question…';
+    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+    langListeners.forEach(function(f){f(l)});
+  }
+  $('#langBtn').addEventListener('click',function(){applyLang(lang()==='ar'?'en':'ar',true)});
+
+  /* ---------- theme ---------- */
+  $('#themeBtn').addEventListener('click',function(){
     var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',t);
-    try{localStorage.setItem('theme',t)}catch(e){}
+    root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}
   });
 
-  var menu=document.getElementById('menuBtn'),links=document.getElementById('links');
-  function setMenu(o){links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')}
+  /* ---------- colour palette ---------- */
+  var PALS=['aurora','sunset','ocean','lime'];
+  $('#palBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-palette')||'aurora',nx=PALS[(PALS.indexOf(cur)+1)%PALS.length];
+    if(nx==='aurora')root.removeAttribute('data-palette');else root.setAttribute('data-palette',nx);
+    try{localStorage.setItem('palette',nx==='aurora'?'':nx)}catch(e){}
+  });
+
+  /* ---------- nav ---------- */
+  var menu=$('#menuBtn'),links=$('#links'),header=$('#top');
+  function setMenu(o){links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?(lang()==='ar'?'إغلاق القائمة':'Close menu'):(lang()==='ar'?'فتح القائمة':'Open menu'))}
   menu.addEventListener('click',function(){setMenu(!links.classList.contains('open'))});
   links.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  langListeners.push(function(){setMenu(links.classList.contains('open'))});
+  var lastY=0,prog=$('#progress');
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+    header.classList.toggle('scrolled',y>20);
+    header.classList.toggle('hide',y>lastY&&y>400&&!links.classList.contains('open'));
+    lastY=y;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var navA=$$('.links a');
+  if('IntersectionObserver' in window){
+    var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    $$('main > section').forEach(function(s){sio.observe(s)});
+  }
 
-  var backToTop=document.getElementById('backToTop');
-  function updateBackToTop(){backToTop.classList.toggle('visible',window.scrollY>400)}
-  window.addEventListener('scroll',updateBackToTop,{passive:true});
-  updateBackToTop();
-  backToTop.addEventListener('click',function(){
-    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-  });
-
-  var form=document.getElementById('form'),thanks=document.getElementById('thanks');
+  /* ---------- form ---------- */
+  var form=$('#form'),thanks=$('#thanks');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var n=form.elements.name.value.trim(),em=form.elements.email.value.trim(),m=form.elements.message.value.trim();
-    var subj=form.elements.subject.value.trim()||('Message from '+n);
-    var body=m+'\n\n-- \n'+n+' ('+em+')';
-    window.location.href='mailto:muazmearri1@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    var subj=form.elements.subject.value.trim()||((lang()==='ar'?'رسالة من ':'Message from ')+n);
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(m+'\n\n-- \n'+n+' ('+em+')');
     form.hidden=true;thanks.hidden=false;thanks.focus();
   });
 
-  /* ---- motion ---- */
-  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),reduced=rmq.matches;
-  if(rmq.addEventListener)rmq.addEventListener('change',function(){location.reload()});
-  var hero=document.getElementById('home');
+  /* ---------- hero name letters ---------- */
+  var h1=$('#name'),ci=0;
+  h1.innerHTML=h1.textContent.split(' ').map(function(w){
+    return '<span class="w" aria-hidden="true">'+w.split('').map(function(c){return '<span class="ch" style="--i:'+(ci++)+'">'+c+'</span>'}).join('')+'</span>';
+  }).join('');
 
-  // scroll reveal (short fade + small rise, gentle stagger)
-  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  /* ---------- reveal ---------- */
   if(!reduced&&'IntersectionObserver' in window){
     root.classList.add('rv-js');
-    document.querySelectorAll('.groups,.timeline,.pubs').forEach(function(w){[].forEach.call(w.querySelectorAll('.rv'),function(el,i){el.style.setProperty('--d',i*70+'ms')})});
+    $$('.svc,.grid,.groups,.timeline,.pubs,.work-grid,.c-grid').forEach(function(w){$$('.rv',w).forEach(function(el,i){el.style.setProperty('--d',(i%6)*80+'ms')})});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
       var el=e.target;el.classList.add('in');io.unobserve(el);
-      // drop reveal transition afterwards so hover transitions use their own timing
-      setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--d')},650+(parseInt(el.style.getPropertyValue('--d'))||0));
-    }})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    rvs.forEach(function(el){io.observe(el)});
+      setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--d')},1100+(parseInt(el.style.getPropertyValue('--d'))||0));
+    }})},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+    $$('.rv').forEach(function(el){io.observe(el)});
   }
 
-  // counters
-  var counters=[].slice.call(document.querySelectorAll('[data-count]'));
-  function fmt(el,v){var d=+el.dataset.dec||0;el.textContent=v.toFixed(d)+(el.dataset.suffix||'')}
+  /* ---------- counters ---------- */
+  var counters=$$('[data-count]');
   if(!reduced&&'IntersectionObserver' in window){
-    counters.forEach(function(el){fmt(el,0)});
+    counters.forEach(function(el){el.textContent='0'});
     var cio=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;cio.unobserve(e.target);
-      var el=e.target,end=+el.dataset.count,t0=performance.now(),dur=1800;
-      (function tick(t){var p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,3);fmt(el,end*k);if(p<1)requestAnimationFrame(tick)})(t0);
+      var el=e.target,end=+el.dataset.count,t0=performance.now();
+      (function tick(t){var p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
     })},{threshold:.5});
     counters.forEach(function(el){cio.observe(el)});
   }
 
-  // typewriter (slow, calm)
-  var typed=document.getElementById('typed');
-  if(!reduced){
-    var words=['Computer Vision','Cell Segmentation & Tracking','Foundation Models','Embedded AI','Robotics','Full-Stack & Mobile Apps'],wi=0,ci=words[0].length,del=true;
+  /* ---------- typewriter ---------- */
+  var typed=$('#typed'),tw={wi:0,ci:0,del:false,timer:0};
+  function startType(){
+    clearTimeout(tw.timer);var words=WORDS[lang()];
+    if(reduced){typed.textContent=words[0];typed.style.borderColor='transparent';return}
+    tw.wi=0;tw.ci=0;tw.del=false;
     (function type(){
-      if(document.hidden){setTimeout(type,500);return}
-      var w=words[wi],wait;ci+=del?-1:1;typed.textContent=w.slice(0,ci);
-      wait=del?60:110;
-      if(!del&&ci===w.length){del=true;wait=2400}
-      else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=500}
-      setTimeout(type,wait);
+      if(document.hidden){tw.timer=setTimeout(type,500);return}
+      var w=words[tw.wi],wait;tw.ci+=tw.del?-1:1;typed.textContent=w.slice(0,tw.ci);
+      wait=tw.del?40:85;
+      if(!tw.del&&tw.ci===w.length){tw.del=true;wait=2200}
+      else if(tw.del&&tw.ci===0){tw.del=false;tw.wi=(tw.wi+1)%words.length;wait=400}
+      tw.timer=setTimeout(type,wait);
     })();
-  } else typed.style.borderRightColor='transparent';
+  }
+  langListeners.push(startType);
 
-  // hero canvas: layered neural network with forward-pass signals
-  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,layers=[],edges=[],pulses=[],running=false,heroVisible=true,last=0,nextPass=0,mx=-1e4,my=-1e4,fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
-  var col={a:'#22d3ee',b:'#a78bfa',on:'#000'};
-  function readCol(){var cs=getComputedStyle(root);col.a=cs.getPropertyValue('--accent').trim();col.b=cs.getPropertyValue('--accent2').trim();col.on=cs.getPropertyValue('--on-accent').trim()}
+  /* ---------- pointer effects (desktop only) ---------- */
+  if(fine&&!reduced){
+    var dot=$('.cursor.dot'),ring=$('.cursor.ring'),cx=-100,cy=-100,rx=-100,ry=-100;
+    addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;dot.classList.add('on');ring.classList.add('on')},{passive:true});
+    document.addEventListener('mouseleave',function(){dot.classList.remove('on');ring.classList.remove('on')});
+    (function loop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;dot.style.transform='translate('+cx+'px,'+cy+'px)';ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
+    document.addEventListener('mouseover',function(e){ring.classList.toggle('big',!!e.target.closest('a,button,.work,input,textarea'))});
+    $$('.mag').forEach(function(b){
+      b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
+      b.addEventListener('mouseleave',function(){b.style.transform=''});
+    });
+    $$('.tilt').forEach(function(c){
+      c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        c.style.transform='perspective(1100px) rotateY('+((x-.5)*7)+'deg) rotateX('+(-(y-.5)*7)+'deg)';c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+      c.addEventListener('mouseleave',function(){c.style.transform=''});
+    });
+    $$('.svc article').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+  }
+
+  /* ---------- parallax + label scramble ---------- */
+  if(!reduced){
+    var par=$$('[data-speed]');
+    (function pl(){par.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;el.style.translate='0 '+(c*+el.dataset.speed).toFixed(1)+'px'});requestAnimationFrame(pl)})();
+    if('IntersectionObserver' in window){
+      var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*';
+      var lio=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(!e.isIntersecting||lang()!=='en')return;lio.unobserve(e.target);
+        var el=e.target,fin=el.textContent,f=0;el.setAttribute('data-scr','');
+        (function sc(){if(lang()!=='en')return;f++;el.textContent=fin.split('').map(function(ch,i){return i<f/2||ch===' '?ch:GL[(Math.random()*GL.length)|0]}).join('');
+          if(f/2<fin.length)setTimeout(sc,28);else el.textContent=fin})();
+      })},{threshold:1});
+      $$('.label').forEach(function(el){lio.observe(el)});
+    }
+  }
+
+  /* ---------- hero canvas: neural network ---------- */
+  var hero=$('#home'),cv=$('#cv'),ctx=cv.getContext('2d'),W=0,H=0,layers=[],edges=[],pulses=[],running=false,heroVisible=true,last=0,nextPass=0,mx=-1e4,my=-1e4;
+  var col={a:'#6ef3cf',b:'#9585ff'};
+  function readCol(){var cs=getComputedStyle(root);col.a=cs.getPropertyValue('--accent').trim();col.b=cs.getPropertyValue('--accent2').trim()}
   function rnd(a,b){return a+Math.random()*(b-a)}
-  function fade(x){return x>=W*.55?1:.3+.7*Math.max(0,x)/(W*.55)}
+  function fade(x){if(root.dir==='rtl')x=W-x;return x>=W*.55?1:.25+.75*Math.max(0,x)/(W*.55)}
   function build(){
     var sizes=W<600?[3,5,5,2]:W<1000?[4,6,7,6,3]:[4,7,9,9,7,3];
-    var L=sizes.length,x0=W*.06,x1=W*.94,mxn=Math.max.apply(null,sizes),G=Math.min(56,(H*.82)/mxn),cy=24+G*(mxn-1)/2;
+    var L=sizes.length,x0=W*.06,x1=W*.94,mxn=Math.max.apply(null,sizes),G=Math.min(64,(H*.8)/mxn),cy=H*.5;
     layers=[];edges=[];pulses=[];
-    for(var l=0;l<L;l++){
-      var n=sizes[l],gap=G,y0=cy-gap*(n-1)/2,arr=[];
-      for(var i=0;i<n;i++)arr.push({bx:x0+(x1-x0)*l/(L-1),by:y0+gap*i,x:0,y:0,a:0,fired:-1e9,ph:rnd(0,6.28),r:l===0||l===L-1?5:4});
-      layers.push(arr);
-    }
-    for(l=0;l<L-1;l++){
-      var e=[];
-      for(i=0;i<layers[l].length;i++)for(var j=0;j<layers[l+1].length;j++)e.push({i:i,j:j,w:rnd(-1,1)});
-      edges.push(e);
-    }
+    for(var l=0;l<L;l++){var n=sizes[l],y0=cy-G*(n-1)/2,arr=[];
+      for(var i=0;i<n;i++)arr.push({bx:x0+(x1-x0)*l/(L-1),by:y0+G*i,x:0,y:0,a:0,fired:-1e9,ph:rnd(0,6.28),r:l===0||l===L-1?5:4});
+      layers.push(arr)}
+    for(l=0;l<L-1;l++){var e=[];for(i=0;i<layers[l].length;i++)for(var j=0;j<layers[l+1].length;j++)e.push({i:i,j:j,w:rnd(-1,1)});edges.push(e)}
     place(0);
   }
-  function place(t){
-    for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){
-      var o=layers[l][i];
-      o.x=o.bx+Math.cos(t/2100+o.ph)*7;o.y=o.by+Math.sin(t/1700+o.ph)*9;
-    }
-  }
-  function fire(l,i,t){
-    var o=layers[l][i];
-    o.a=1;
-    if(l>=layers.length-1||t-o.fired<700)return;
-    o.fired=t;
+  function place(t){for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){var o=layers[l][i];o.x=o.bx+Math.cos(t/2100+o.ph)*8;o.y=o.by+Math.sin(t/1700+o.ph)*10;
+    if(fine&&mx>-1e3){var dx=o.x-mx,dy=o.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<160){var k=(160-d)/160*18;o.x+=dx/(d||1)*k;o.y+=dy/(d||1)*k}}}}
+  function fire(l,i,t){var o=layers[l][i];o.a=1;if(l>=layers.length-1||t-o.fired<700)return;o.fired=t;
     var next=layers[l+1].length,k=Math.min(next,2+((Math.random()*2)|0));
-    for(var c=0;c<k&&pulses.length<160;c++)pulses.push({l:l,i:i,j:(Math.random()*next)|0,p:0,sp:rnd(.0011,.0017)});
-  }
-  function resize(){
-    var r=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
-    W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    readCol();build();if(!running)draw(0);
-  }
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    var l,i,o,p,e,k;
-    // connections, coloured by weight sign, thickness by weight size
-    for(l=0;l<edges.length;l++)for(k=0;k<edges[l].length;k++){
-      e=edges[l][k];o=layers[l][e.i];p=layers[l+1][e.j];
-      ctx.strokeStyle=e.w>0?col.a:col.b;ctx.lineWidth=.4+Math.abs(e.w)*.9;
-      ctx.globalAlpha=(.07+.1*Math.abs(e.w)+.25*Math.max(o.a,p.a)*.5)*fade((o.x+p.x)/2);
-      ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(p.x,p.y);ctx.stroke();
-    }
-    // signals travelling forward with a short glowing trail
+    for(var c=0;c<k&&pulses.length<160;c++)pulses.push({l:l,i:i,j:(Math.random()*next)|0,p:0,sp:rnd(.0011,.0017)})}
+  function resize(){var r=hero.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);readCol();build();if(!running)draw()}
+  function draw(){
+    ctx.clearRect(0,0,W,H);var l,i,o,p,e,k;
+    for(l=0;l<edges.length;l++)for(k=0;k<edges[l].length;k++){e=edges[l][k];o=layers[l][e.i];p=layers[l+1][e.j];
+      ctx.strokeStyle=e.w>0?col.a:col.b;ctx.lineWidth=.4+Math.abs(e.w)*.9;ctx.globalAlpha=(.06+.09*Math.abs(e.w)+.25*Math.max(o.a,p.a)*.5)*fade((o.x+p.x)/2);
+      ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
     ctx.lineCap='round';
-    for(k=0;k<pulses.length;k++){
-      var s=pulses[k];o=layers[s.l][s.i];p=layers[s.l+1][s.j];
+    for(k=0;k<pulses.length;k++){var s=pulses[k];o=layers[s.l][s.i];p=layers[s.l+1][s.j];
       var p0=Math.max(0,s.p-.22),ax=o.x+(p.x-o.x)*p0,ay=o.y+(p.y-o.y)*p0,bx=o.x+(p.x-o.x)*s.p,by=o.y+(p.y-o.y)*s.p,f=fade(bx);
-      ctx.strokeStyle=col.a;ctx.lineWidth=2;ctx.globalAlpha=.55*f;
-      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
-      ctx.fillStyle=col.a;ctx.globalAlpha=.25*f;ctx.beginPath();ctx.arc(bx,by,6,0,6.283);ctx.fill();
-      ctx.globalAlpha=f;ctx.beginPath();ctx.arc(bx,by,2.4,0,6.283);ctx.fill();
-    }
-    // neurons: ring + fill that lights up when activated
-    for(l=0;l<layers.length;l++)for(i=0;i<layers[l].length;i++){
-      o=layers[l][i];var f2=fade(o.x),cc=l===0||l===layers.length-1?col.b:col.a;
+      ctx.strokeStyle=col.a;ctx.lineWidth=2;ctx.globalAlpha=.55*f;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+      ctx.fillStyle=col.a;ctx.globalAlpha=.25*f;ctx.beginPath();ctx.arc(bx,by,6,0,6.283);ctx.fill();ctx.globalAlpha=f;ctx.beginPath();ctx.arc(bx,by,2.4,0,6.283);ctx.fill()}
+    for(l=0;l<layers.length;l++)for(i=0;i<layers[l].length;i++){o=layers[l][i];var f2=fade(o.x),cc=l===0||l===layers.length-1?col.b:col.a;
       if(o.a>.02){ctx.fillStyle=cc;ctx.globalAlpha=.22*o.a*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r*3.2,0,6.283);ctx.fill()}
       ctx.fillStyle=cc;ctx.globalAlpha=(.25+.75*o.a)*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r+1.5*o.a,0,6.283);ctx.fill();
-      ctx.strokeStyle=cc;ctx.lineWidth=1.2;ctx.globalAlpha=.8*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r+3,0,6.283);ctx.stroke();
-    }
+      ctx.strokeStyle=cc;ctx.lineWidth=1.2;ctx.globalAlpha=.8*f2;ctx.beginPath();ctx.arc(o.x,o.y,o.r+3,0,6.283);ctx.stroke()}
     ctx.globalAlpha=1;
   }
   function step(t){
-    if(!running)return;
-    var dt=Math.min(40,t-last)||16;last=t;
-    place(t);
-    // start a new forward pass from a few input neurons
-    if(t>nextPass){
-      var inp=layers[0],m=1+((Math.random()*2)|0);
-      for(var c=0;c<m;c++)fire(0,(Math.random()*inp.length)|0,t);
-      nextPass=t+rnd(900,1600);
-    }
-    // mouse: hovering a neuron makes it fire
-    if(fine)for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){
-      var o=layers[l][i],dx=o.x-mx,dy=o.y-my;
-      if(dx*dx+dy*dy<26*26)fire(l,i,t);
-    }
-    for(var k=pulses.length-1;k>=0;k--){
-      var s=pulses[k];s.p+=s.sp*dt;
-      if(s.p>=1){pulses.splice(k,1);fire(s.l+1,s.j,t)}
-    }
+    if(!running)return;var dt=Math.min(40,t-last)||16;last=t;place(t);
+    if(t>nextPass){var m=1+((Math.random()*2)|0);for(var c=0;c<m;c++)fire(0,(Math.random()*layers[0].length)|0,t);nextPass=t+rnd(900,1600)}
+    if(fine)for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){var o=layers[l][i],dx=o.x-mx,dy=o.y-my;if(dx*dx+dy*dy<30*30)fire(l,i,t)}
+    for(var k=pulses.length-1;k>=0;k--){var s=pulses[k];s.p+=s.sp*dt;if(s.p>=1){pulses.splice(k,1);fire(s.l+1,s.j,t)}}
     for(l=0;l<layers.length;l++)for(i=0;i<layers[l].length;i++)layers[l][i].a*=Math.pow(.94,dt/16);
-    draw(t);requestAnimationFrame(step);
+    draw();requestAnimationFrame(step);
   }
-  function setRun(){
-    var on=heroVisible&&!document.hidden;
-    if(on&&!running){running=true;last=performance.now();requestAnimationFrame(step)}
-    else if(!on)running=false;
-  }
-  resize();draw(0);
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else window.addEventListener('resize',resize);
+  function setRun(){var on=heroVisible&&!document.hidden&&!reduced;if(on&&!running){running=true;last=performance.now();requestAnimationFrame(step)}else if(!on)running=false}
+  resize();
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;setRun()}).observe(hero);
-  document.addEventListener('visibilitychange',setRun);
-  setRun();
+  document.addEventListener('visibilitychange',setRun);setRun();
   if(fine){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('mouseleave',function(){mx=my=-1e4})}
-  new MutationObserver(function(){readCol();if(!running)draw(0)}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(function(){readCol();if(!running)draw()}).observe(root,{attributes:true,attributeFilter:['data-theme','data-palette']});
+  langListeners.push(function(){if(!running)draw()});
+
+  /* ---------- WhatsApp links ---------- */
+  function waUrl(text){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text)}
+  function updateWa(){var t=lang()==='ar'?'مرحبًا! وجدت موقعك الشخصي وأودّ التحدث معك.':"Hi Muaz! I found your portfolio and I'd like to talk to you.";$$('.wa-link').forEach(function(a){a.href=waUrl(t)})}
+  langListeners.push(updateWa);
+
+  /* ---------- chatbot (rule-based, no backend) ---------- */
+  var B={
+    en:{
+      chips:[['about','About Muaz'],['services','Web design services'],['work','See his web work'],['research','Research'],['skills','Skills'],['hire','Hire me / Get a quote'],['contact','Contact']],
+      greet:"Hi! 👋 I'm Muaz's assistant. I can tell you about his web design services, his work and his research, or help you start a project. What would you like to know?",
+      about:"Muaz is a web designer and full-stack developer, the founder of Shaheen Vision, and a Ph.D. student in Computer Science at Istanbul Technical University, researching computer vision. He speaks Arabic, English and Turkish.",
+      services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Full-stack web apps (Next.js + Supabase)\n• Android and Windows apps from one codebase\n• Arabic / English / Turkish sites with proper RTL\n• AI features: assistants and computer vision",
+      work:"Two live products: Shaheen Vision, an AI video-analytics startup site in 3 languages, and Al-Minhaj Academy, a learning platform running as a website, an Android app and a Windows app. Plus this bilingual portfolio, of course.",
+      research:"His research is computer vision for microscopy: cell segmentation and tracking, including zero-shot tracking with foundation models. He has 3 IEEE conference papers (SIU 2025, SIU 2026, UBMK 2026).",
+      skills:"Web: Next.js, React, TypeScript, Supabase, Capacitor, Electron.\nAI / vision: PyTorch, OpenCV, YOLO, TensorFlow.\nEngineering: Python, C/C++, ROS, Jetson, Raspberry Pi, ESP, KiCad.",
+      contact:"The fastest way is WhatsApp: +90 535 251 36 16. You can also email "+MAIL+" or connect on LinkedIn.",
+      price:"Every project is different, so Muaz gives a quote after a quick chat about what you need. Want to tell me about your project? It's 3 short questions.",
+      cv:"His education, experience and publications are all on this page. For a full CV, just ask Muaz on WhatsApp or by email.",
+      thanks:"You're welcome! Anything else I can help with?",
+      fallback:"I'm not sure I understood that. Try one of these topics, or ask Muaz directly on WhatsApp.",
+      q1:"Great! What would you like to build?",o1:['Website','Web app','Mobile / desktop app','AI / computer vision','Something else'],
+      q2:"When would you like to start?",o2:['As soon as possible','Within a month','In 1–3 months','Just exploring'],
+      q3:"Describe your project in one line (or tap Skip).",skip:'Skip',
+      done:"Perfect, thanks! Send this to Muaz on WhatsApp and he'll get back to you personally:",
+      sumType:'Project',sumTime:'Timeline',sumDet:'Details',
+      waMsg:function(a){return "Hi Muaz! I found your portfolio and I'd like to build: "+a.type+".\nTimeline: "+a.time+(a.det?"\nDetails: "+a.det:'')},
+      waTopic:function(t){return "Hi Muaz! I found your portfolio and I have a question about "+t+"."},
+      act:{more:'Read more',wa:'Continue on WhatsApp',waSend:'Send on WhatsApp',mail:'Send by email',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'Al-Minhaj Academy ↗',hire:'Start a project',sec:'Open section'},
+      topic:{about:'you',services:'your web design services',work:'your work',research:'your research',skills:'your skills',contact:'working together',price:'pricing',cv:'your CV'}
+    },
+    ar:{
+      chips:[['about','من هو معاذ؟'],['services','خدمات تصميم المواقع'],['work','أعماله'],['research','الأبحاث'],['skills','المهارات'],['hire','اطلب مشروعًا'],['contact','التواصل']],
+      greet:"أهلًا وسهلًا! 👋 أنا مساعد معاذ. يمكنني إخبارك عن خدمات تصميم المواقع وأعماله وأبحاثه، أو مساعدتك في بدء مشروعك. بماذا أساعدك؟",
+      about:"معاذ مصمم مواقع ومطوّر متكامل، ومؤسس Shaheen Vision، وطالب دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية يبحث في الرؤية الحاسوبية. يتحدث العربية والإنجليزية والتركية.",
+      services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• تطبيقات ويب متكاملة (Next.js وSupabase)\n• تطبيقات أندرويد وويندوز من قاعدة شيفرة واحدة\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدون ورؤية حاسوبية",
+      work:"منتجان يعملان الآن: Shaheen Vision، موقع شركة ناشئة لتحليلات الفيديو بالذكاء الاصطناعي بثلاث لغات، وأكاديمية المنهاج، منصة تعليمية تعمل كموقع وتطبيق أندرويد وتطبيق ويندوز. إضافةً إلى هذا الموقع ثنائي اللغة طبعًا.",
+      research:"يبحث في الرؤية الحاسوبية لصور المجهر: تقطيع الخلايا وتتبّعها، ومنها التتبّع الصفري بالنماذج التأسيسية. لديه 3 أوراق في مؤتمرات IEEE (SIU 2025 وSIU 2026 وUBMK 2026).",
+      skills:"الويب: Next.js وReact وTypeScript وSupabase وCapacitor وElectron.\nالذكاء الاصطناعي والرؤية: PyTorch وOpenCV وYOLO وTensorFlow.\nالهندسة: Python وC/C++ وROS وJetson وRaspberry Pi وESP وKiCad.",
+      contact:"أسرع طريقة هي واتساب: ‎+90 535 251 36 16‎. ويمكنك أيضًا مراسلته على "+MAIL+" أو التواصل عبر LinkedIn.",
+      price:"كل مشروع مختلف، لذلك يقدّم معاذ عرض السعر بعد محادثة قصيرة عن احتياجك. هل تخبرني عن مشروعك؟ إنها 3 أسئلة قصيرة فقط.",
+      cv:"تجد تعليمه وخبراته وأبحاثه كلها في هذه الصفحة. وللحصول على السيرة الذاتية كاملة، اطلبها من معاذ عبر واتساب أو البريد الإلكتروني.",
+      thanks:"العفو! هل من شيء آخر أساعدك به؟",
+      fallback:"لم أفهم سؤالك تمامًا. جرّب أحد هذه المواضيع، أو اسأل معاذ مباشرة عبر واتساب.",
+      q1:"رائع! ماذا تريد أن تبني؟",o1:['موقع إلكتروني','تطبيق ويب','تطبيق جوال / سطح مكتب','ذكاء اصطناعي / رؤية حاسوبية','شيء آخر'],
+      q2:"متى تريد أن تبدأ؟",o2:['في أقرب وقت','خلال شهر','خلال 1–3 أشهر','أستكشف الخيارات فقط'],
+      q3:"صِف مشروعك في سطر واحد (أو اضغط تخطٍّ).",skip:'تخطٍّ',
+      done:"ممتاز، شكرًا لك! أرسل هذا إلى معاذ عبر واتساب وسيردّ عليك شخصيًا:",
+      sumType:'المشروع',sumTime:'الموعد',sumDet:'التفاصيل',
+      waMsg:function(a){return "مرحبًا! وجدت موقعك الشخصي وأودّ بناء: "+a.type+".\nالموعد: "+a.time+(a.det?"\nالتفاصيل: "+a.det:'')},
+      waTopic:function(t){return "مرحبًا! وجدت موقعك الشخصي ولديّ سؤال عن "+t+"."},
+      act:{more:'اقرأ المزيد',wa:'أكمل عبر واتساب',waSend:'أرسل عبر واتساب',mail:'أرسل بالبريد',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'أكاديمية المنهاج ↗',hire:'ابدأ مشروعًا',sec:'افتح القسم'},
+      topic:{about:'خبراتك',services:'خدمات تصميم المواقع',work:'أعمالك',research:'أبحاثك',skills:'مهاراتك',contact:'العمل معًا',price:'الأسعار',cv:'سيرتك الذاتية'}
+    }
+  };
+  var KW=[
+    ['price',['price','cost','budget','how much','rate','fee','سعر','اسعار','تكلف','كم يكلف','ميزانيه','بكم','كم سعر']],
+    ['cv',['cv','resume','résumé','سيره','السيره']],
+    ['contact',['contact','whatsapp','email','e-mail','mail','phone','number','call','reach','linkedin','تواصل','واتس','ايميل','بريد','رقم','هاتف','اتصال','جوال']],
+    ['hire',['hire','quote','build','project','start','work with','freelance','need a','want a','i want','order','مشروع','اريد','ابغى','بدي','احتاج','عرض','توظيف','اطلب','اعمل معك','ابني','بناء']],
+    ['work',['portfolio','your work','his work','example','sample','shaheen','minhaj','client','اعمال','اعماله','نماذج','امثله','شاهين','المنهاج','منهاج']],
+    ['research','research,paper,publication,phd,ph.d,cell,microscopy,ieee,thesis,بحث,ابحاث,دكتوراه,ورقه,اوراق,منشور,خلايا,مجهر'.split(',')],
+    ['skills','skill,tech,stack,tool,react,next,python,language,framework,مهار,تقنيات,ادوات,برمجه,لغات'.split(',')],
+    ['services','service,design,website,site,web,app,develop,landing,store,shop,ui,ux,خدم,تصميم,موقع,مواقع,تطبيق,برمج,متجر,ويب'.split(',')],
+    ['about','who,about,muaz,yourself,background,من هو,من انت,عن,معاذ,نبذه,خلفيه'.split(',')],
+    ['thanks','thank,thx,great,awesome,شكر,ممتاز,رائع,جميل'.split(',')],
+    ['greet','hi,hello,hey,salam,good morning,good evening,مرحب,السلام,اهلا,هلا,صباح,مساء'.split(',')]
+  ];
+  function norm(s){return (' '+s.toLowerCase()+' ').replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
+  function intent(s){var n=norm(s);for(var i=0;i<KW.length;i++)for(var j=0;j<KW[i][1].length;j++){var k=KW[i][1][j];
+    if(/^[a-z. -]+$/.test(k)&&k.length<=3){if(new RegExp('[^a-z]'+k.replace('.','\\.')+'[^a-z]').test(n))return KW[i][0]}else if(n.indexOf(norm(k).trim())>-1)return KW[i][0]}
+    return null}
+
+  var chat=$('#chat'),chatBtn=$('#chatBtn'),msgs=$('#msgs'),quick=$('#quick'),cform=$('#chatForm'),cin=$('#chatIn');
+  var flow=null,answers={},started=false,queue=Promise.resolve();
+  function L(){return B[lang()]}
+  function scrollDown(){msgs.scrollTop=msgs.scrollHeight}
+  function addMe(text){var d=document.createElement('div');d.className='msg me';d.textContent=text;msgs.appendChild(d);scrollDown()}
+  function makeAct(a){
+    var el;
+    if(a.href){el=document.createElement('a');el.href=a.href;if(/^https?:/.test(a.href)){el.target='_blank';el.rel='noopener'}}
+    else{el=document.createElement('button');el.type='button';el.addEventListener('click',a.fn)}
+    if(a.wa)el.className='wa';el.textContent=a.label;return el;
+  }
+  function addBot(text,acts,sum){
+    queue=queue.then(function(){return new Promise(function(res){
+      var t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-hidden','true');
+      msgs.appendChild(t);scrollDown();
+      setTimeout(function(){
+        t.remove();var d=document.createElement('div');d.className='msg bot';d.textContent=text;
+        if(sum){var s=document.createElement('span');s.className='sum';s.textContent=sum;d.appendChild(s)}
+        if(acts&&acts.length){var w=document.createElement('div');w.className='acts';acts.forEach(function(a){w.appendChild(makeAct(a))});d.appendChild(w)}
+        msgs.appendChild(d);scrollDown();res();
+      },reduced?0:Math.min(1100,350+text.length*6));
+    })});
+    return queue;
+  }
+  function setChips(list){quick.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[1];b.addEventListener('click',function(){addMe(c[1]);c[0].call?c[0]():handle(c[0])});quick.appendChild(b)})}
+  function mainChips(){setChips(L().chips)}
+  function go(id){return {label:L().act.sec,fn:function(){closeChat(false);var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth'})}}}
+  function waAct(topicKey){return {label:L().act.wa,wa:true,href:waUrl(L().waTopic(L().topic[topicKey]||L().topic.contact))}}
+  function handle(k){
+    var T=L(),a=T.act;flow=null;
+    switch(k){
+      case 'about':addBot(T.about,[go('about'),waAct('about')]);break;
+      case 'services':addBot(T.services,[go('services'),{label:a.hire,fn:function(){addMe(a.hire);startHire()}}]);break;
+      case 'work':addBot(T.work,[{label:a.sh,href:'https://mearrimuaz.github.io/shaheen-vision/'},{label:a.mh,href:'https://alminhaj-academy.vercel.app/'},go('work')]);break;
+      case 'research':addBot(T.research,[go('publications'),waAct('research')]);break;
+      case 'skills':addBot(T.skills,[go('skills')]);break;
+      case 'contact':addBot(T.contact,[waAct('contact'),{label:a.mail,href:'mailto:'+MAIL},{label:a.li,href:'https://www.linkedin.com/in/muaz-mearri'}]);break;
+      case 'price':addBot(T.price,[{label:a.hire,fn:function(){addMe(a.hire);startHire()}},waAct('price')]);break;
+      case 'cv':addBot(T.cv,[waAct('cv'),{label:a.mail,href:'mailto:'+MAIL},go('experience')]);break;
+      case 'hire':startHire();return;
+      case 'thanks':addBot(T.thanks);break;
+      case 'greet':addBot(T.greet);break;
+      default:addBot(T.fallback,[waAct('contact')]);
+    }
+    mainChips();
+  }
+  function startHire(){
+    var T=L();flow='type';answers={};
+    addBot(T.q1);setChips(T.o1.map(function(o){return [function(){answers.type=o;askTime()},o]}));
+  }
+  function askTime(){var T=L();flow='time';addBot(T.q2);setChips(T.o2.map(function(o){return [function(){answers.time=o;askDet()},o]}))}
+  function askDet(){var T=L();flow='det';addBot(T.q3);setChips([[function(){answers.det='';finishHire()},T.skip]])}
+  function finishHire(){
+    var T=L(),a=T.act;flow=null;
+    var sum=T.sumType+': '+answers.type+'\n'+T.sumTime+': '+answers.time+(answers.det?'\n'+T.sumDet+': '+answers.det:'');
+    var subj=lang()==='ar'?'طلب مشروع من موقعك':'Project request from your portfolio';
+    addBot(T.done,[{label:a.waSend,wa:true,href:waUrl(T.waMsg(answers))},{label:a.mail,href:'mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(T.waMsg(answers))}],sum);
+    mainChips();
+  }
+  cform.addEventListener('submit',function(e){
+    e.preventDefault();var v=cin.value.trim();if(!v)return;cin.value='';addMe(v);
+    if(flow==='det'){answers.det=v;finishHire();return}
+    if(flow==='type'){answers.type=v;askTime();return}
+    if(flow==='time'){answers.time=v;askDet();return}
+    handle(intent(v));
+  });
+  function restart(){msgs.innerHTML='';flow=null;queue=Promise.resolve();addBot(L().greet);mainChips();started=true}
+  function openChat(then){
+    chat.hidden=false;chatBtn.setAttribute('aria-expanded','true');chatBtn.classList.add('seen');document.body.classList.add('chat-open');
+    if(!started)restart();
+    if(then)then();
+    setTimeout(function(){cin.focus()},50);
+  }
+  function closeChat(focusBtn){chat.hidden=true;chatBtn.setAttribute('aria-expanded','false');document.body.classList.remove('chat-open');if(focusBtn!==false)chatBtn.focus()}
+  chatBtn.addEventListener('click',function(){chat.hidden?openChat():closeChat()});
+  $('#chatClose').addEventListener('click',function(){closeChat()});
+  $('#chatRestart').addEventListener('click',restart);
+  $$('[data-chat]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.chat;openChat(function(){if(k==='hire'){addMe(L().act.hire);startHire()}})})});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(!chat.hidden)closeChat();setMenu(false)}
+    if(e.key==='Tab'&&!chat.hidden&&chat.contains(document.activeElement)){
+      var f=$$('button,a[href],input',chat).filter(function(x){return x.offsetParent!==null});
+      if(!f.length)return;var first=f[0],lastF=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastF.focus()}
+      else if(!e.shiftKey&&document.activeElement===lastF){e.preventDefault();first.focus()}
+    }
+  });
+  langListeners.push(function(){if(started)restart()});
+
+  /* ---------- init ---------- */
+  applyLang(lang(),false);
+  if(rmq.addEventListener)rmq.addEventListener('change',function(){location.reload()});
 })();
 </script>
 </body>
