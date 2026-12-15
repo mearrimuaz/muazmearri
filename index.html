@@ -395,37 +395,18 @@ section.alt{background:var(--bg2)}
 
 [lang="ar"] .work .tag{font-family:Cairo,sans-serif}
 .off,.off *{animation-play-state:paused!important}
-/* contact */
-.contact h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.98;letter-spacing:-.045em;max-width:14ch}
-[lang="ar"] .contact h2{line-height:1.25}
-.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:20px}
-.c-links{display:grid;gap:12px;align-content:start}
-.c-link{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .4s var(--ease),border-color .3s,background .3s}
-.c-link:hover{transform:translateX(6px);border-color:var(--accent)}
-[dir="rtl"] .c-link:hover{transform:translateX(-6px)}
-.c-link .ci{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--chip);color:var(--accent);flex:none}
-.c-link .ci svg{width:22px;height:22px}
-.c-link small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
-.c-link strong{display:block;font-weight:600;overflow-wrap:anywhere}
-.c-link.wa .ci{background:#25d366;color:#fff}
-.c-link .go{margin-inline-start:auto;color:var(--muted);transition:transform .3s}
-[dir="rtl"] .c-link .go{transform:scaleX(-1)}
+/* form fields (chat) */
 form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px}
 label{font-weight:600;font-size:.88rem;display:block;margin-bottom:8px}
 input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;transition:border-color .25s,box-shadow .25s}
 input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
 textarea{resize:vertical;min-height:130px}
-.thanks{padding:28px;border-radius:var(--r-lg);background:var(--chip);border:1px solid var(--accent)}
-.thanks h3{margin-bottom:8px}
-.thanks p{margin:0;color:var(--muted)}
-@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
 
 footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--accent)}
 .foot-links{display:flex;align-items:center;gap:18px}
-.foot-links svg{width:20px;height:20px;display:block}
 
 /* floating buttons */
 .fab{position:fixed;inset-inline-end:22px;z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .4s var(--spring),opacity .3s}
@@ -511,7 +492,6 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
           <li><a href="#services" data-ar="الخدمات">Services</a></li>
           <li><a href="#work" data-ar="أعمالي">Work</a></li>
           <li><a href="#about" data-ar="نبذة">About</a></li>
-          <li><a href="#contact" data-ar="تواصل">Contact</a></li>
         </ul>
       </nav>
       <button class="icon-btn lang" id="langBtn" type="button" aria-label="التبديل إلى العربية" data-ar-aria="Switch to English"><span class="l-en"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><rect y="1.538" width="30" height="1.539" fill="#fff"/><rect y="4.615" width="30" height="1.539" fill="#fff"/><rect y="7.692" width="30" height="1.539" fill="#fff"/><rect y="10.769" width="30" height="1.539" fill="#fff"/><rect y="13.846" width="30" height="1.539" fill="#fff"/><rect y="16.923" width="30" height="1.539" fill="#fff"/><rect width="12" height="10.77" fill="#3c3b6e"/><circle cx="1.8" cy="1.6" r=".55" fill="#fff"/><circle cx="3.9" cy="1.6" r=".55" fill="#fff"/><circle cx="6.0" cy="1.6" r=".55" fill="#fff"/><circle cx="8.1" cy="1.6" r=".55" fill="#fff"/><circle cx="10.2" cy="1.6" r=".55" fill="#fff"/><circle cx="1.8" cy="3.5" r=".55" fill="#fff"/><circle cx="3.9" cy="3.5" r=".55" fill="#fff"/><circle cx="6.0" cy="3.5" r=".55" fill="#fff"/><circle cx="8.1" cy="3.5" r=".55" fill="#fff"/><circle cx="10.2" cy="3.5" r=".55" fill="#fff"/><circle cx="1.8" cy="5.4" r=".55" fill="#fff"/><circle cx="3.9" cy="5.4" r=".55" fill="#fff"/><circle cx="6.0" cy="5.4" r=".55" fill="#fff"/><circle cx="8.1" cy="5.4" r=".55" fill="#fff"/><circle cx="10.2" cy="5.4" r=".55" fill="#fff"/><circle cx="1.8" cy="7.3" r=".55" fill="#fff"/><circle cx="3.9" cy="7.3" r=".55" fill="#fff"/><circle cx="6.0" cy="7.3" r=".55" fill="#fff"/><circle cx="8.1" cy="7.3" r=".55" fill="#fff"/><circle cx="10.2" cy="7.3" r=".55" fill="#fff"/><circle cx="1.8" cy="9.2" r=".55" fill="#fff"/><circle cx="3.9" cy="9.2" r=".55" fill="#fff"/><circle cx="6.0" cy="9.2" r=".55" fill="#fff"/><circle cx="8.1" cy="9.2" r=".55" fill="#fff"/><circle cx="10.2" cy="9.2" r=".55" fill="#fff"/></svg>EN</span><span class="l-ar"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007a3d"/><rect y="13.33" width="30" height="6.67" fill="#000"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(8 10) scale(2.3)"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(15 10) scale(2.3)"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(22 10) scale(2.3)"/></svg>ع</span></button>
@@ -538,7 +518,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
           <h1><span data-ar="أصمّم وأبني">I design &amp; build</span><span class="tw-line"><span class="tw" id="heroTw"></span><span class="caret" aria-hidden="true"></span></span></h1>
           <p class="lede sub" id="heroSub" aria-live="polite"></p>
           <div class="cta">
-            <a class="btn primary mag" href="#contact"><span data-ar="لنبنِ موقعك أو تطبيقك">Let's build your website or app</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn primary mag wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><span data-ar="لنبنِ موقعك أو تطبيقك">Let's build your website or app</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn ghost mag" href="#work" data-ar="شاهد أعمالي">See my work</a>
           </div>
         </div>
@@ -683,43 +663,12 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       </div>
     </div>
   </section>
-
-  <section id="contact" class="contact">
-    <div class="container">
-      <span class="label rv" data-ar="04 — تواصل">04 — Contact</span>
-      <h2 class="rv" data-ar="لنبنِ معًا <span class='tw' data-k='contact'></span><span class='caret' aria-hidden='true'></span>">Let's build your <span class="tw" data-k="contact"></span><span class="caret" aria-hidden="true"></span></h2>
-      <p class="lead rv" data-ar="تحتاج موقعًا أو تطبيقًا أو نظام ويب؟ راسلني على واتساب لأسرع رد، أو أرسل بريدًا إلكترونيًا.">Need a website, an app or a web system? Message me on WhatsApp for the fastest reply, or send an email.</p>
-      <div class="c-grid">
-        <div class="c-links rv">
-          <a class="c-link wa wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small data-ar="واتساب · أسرع رد">WhatsApp · fastest reply</small><strong dir="ltr">+90 535 251 36 16</strong></span><span class="go" aria-hidden="true">→</span></a>
-          <a class="c-link" href="mailto:muazmearri1@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small data-ar="البريد الإلكتروني">Email</small><strong>muazmearri1@gmail.com</strong></span><span class="go" aria-hidden="true">→</span></a>
-          <a class="c-link" href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></span><span><small>LinkedIn</small><strong>linkedin.com/in/muaz-mearri</strong></span><span class="go" aria-hidden="true">→</span></a>
-          <a class="c-link" href="https://github.com/mearrimuaz" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></span><span><small>GitHub</small><strong>github.com/mearrimuaz</strong></span><span class="go" aria-hidden="true">→</span></a>
-        </div>
-        <div class="rv">
-          <form id="form">
-            <div><label for="name" data-ar="الاسم">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-            <div><label for="email" data-ar="البريد الإلكتروني">Email</label><input id="email" name="email" type="email" autocomplete="email" required dir="auto"></div>
-            <div><label for="subject" data-ar="الموضوع">Subject</label><input id="subject" name="subject" type="text" dir="auto"></div>
-            <div><label for="msg" data-ar="الرسالة">Message</label><textarea id="msg" name="message" required dir="auto"></textarea></div>
-            <div><button class="btn primary mag" type="submit"><span data-ar="إرسال الرسالة">Send message</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-          </form>
-          <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
-            <h3 data-ar="شكرًا لرسالتك">Thank you for your message</h3>
-            <p data-ar="من المفترض أن يكون برنامج البريد قد فُتح والرسالة جاهزة. إن لم يحدث ذلك، راسلني مباشرة على <a href='mailto:muazmearri1@gmail.com'>muazmearri1@gmail.com</a>.">Your email client should have opened with the message pre-filled. If it did not, write directly to <a href="mailto:muazmearri1@gmail.com">muazmearri1@gmail.com</a>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="container foot">
     <span>&copy; 2026 <span data-ar="معاذ معري">Muaz Mearri</span> · <span data-ar="صُمّم وبُني يدويًا بعناية.">Designed &amp; hand-coded with care.</span></span>
     <span class="foot-links">
-      <a href="https://github.com/mearrimuaz" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></a>
-      <a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></a>
       <a href="#home" data-ar="العودة للأعلى ↑">Back to top ↑</a>
     </span>
   </div>
@@ -750,14 +699,13 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 5 5.2-1.4A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 12 20z"/><path fill="currentColor" d="M16.4 14.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.5 1 1.4 2.3 2.6 3.9 3.3 1.7.7 2.1.5 2.5.5.6 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.75 2.6 4.75 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></symbol>
+
 </svg>
 
 <script>
 (function(){
   var root=document.documentElement;
-  var WA='905352513616',MAIL='muazmearri1@gmail.com';
+  var WA='905352513616';
   var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),calm=rmq.matches,reduced=false; /* core motion always runs; only cursor/tilt/parallax respect reduced motion */
   var fine=window.matchMedia('(pointer:fine)').matches;
   function $(s,c){return (c||document).querySelector(s)}
@@ -820,20 +768,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     $$('main > section').forEach(function(s){sio.observe(s)});
   }
 
-  /* ---------- form ---------- */
-  var form=$('#form'),thanks=$('#thanks');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var n=form.elements.name.value.trim(),em=form.elements.email.value.trim(),m=form.elements.message.value.trim();
-    var subj=form.elements.subject.value.trim()||((lang()==='ar'?'رسالة من ':'Message from ')+n);
-    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(m+'\n\n-- \n'+n+' ('+em+')');
-    form.hidden=true;thanks.hidden=false;thanks.focus();
-  });
-
   /* ---------- reveal ---------- */
   if(!reduced&&'IntersectionObserver' in window){
     root.classList.add('rv-js');
-    $$('.svc,.work-grid,.c-grid').forEach(function(w){$$('.rv',w).forEach(function(el,i){el.style.setProperty('--d',(i%6)*80+'ms')})});
+    $$('.svc,.work-grid').forEach(function(w){$$('.rv',w).forEach(function(el,i){el.style.setProperty('--d',(i%6)*80+'ms')})});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
       var el=e.target;el.classList.add('in');io.unobserve(el);
       setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--d')},1100+(parseInt(el.style.getPropertyValue('--d'))||0));
@@ -848,8 +786,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['phone apps','Android and Windows apps that put your business in your customers\' pockets.'],['smart web systems','Dashboards, accounts, reports and automation: smart systems that run your business for you.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI-powered sites','Chat assistants and smart search built right into your website or app.']],
       ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز تضع عملك في جيب عملائك.'],['أنظمة ويب ذكية','لوحات تحكم وحسابات وتقارير وأتمتة: أنظمة ذكية تُدير عملك عنك.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['مواقع بالذكاء الاصطناعي','مساعدو محادثة وبحث ذكي داخل موقعك أو تطبيقك مباشرة.']]
     },
-    band:{en:['project','website','phone app','smart web system'],ar:['مشروع','موقع','تطبيق جوال','نظام ويب ذكي']},
-    contact:{en:['website.','app.','online store.','next big idea.'],ar:['موقعك الإلكتروني','تطبيقك','متجرك الإلكتروني','فكرتك الكبيرة القادمة']}
+    band:{en:['project','website','phone app','smart web system'],ar:['مشروع','موقع','تطبيق جوال','نظام ويب ذكي']}
   };
   var seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
   function gr(s){return seg?Array.from(seg.segment(s),function(x){return x.segment}):Array.from(s)}
@@ -1005,8 +942,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       about:"Muaz is a web and app designer and full-stack developer, and the founder of Shaheen Vision. He takes projects from the first design all the way to launch.",
       services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Smart web systems and dashboards\n• Phone apps for Android, plus Windows apps\n• Arabic / English / Turkish sites with proper RTL\n• AI features: chat assistants and smart search",
       work:"Two live products: Shaheen Vision, an AI video-analytics startup site in 3 languages, and Al-Minhaj Academy, a learning platform running as a website, an Android app and a Windows app. Plus this bilingual portfolio, of course.",
-      contact:"The fastest way is WhatsApp: +90 535 251 36 16. You can also email "+MAIL+" or connect on LinkedIn.",
-      cv:"For a CV, just ask Muaz on WhatsApp or by email.",
+      contact:"Message Muaz on WhatsApp and he'll reply to you personally.",
+      cv:"For a CV, just ask Muaz on WhatsApp.",
       thanks:"You're welcome! Anything else I can help with?",
       fallback:"I'm not sure I understood that. Try one of these topics, or ask Muaz directly on WhatsApp.",
       q1:"Great! What would you like to build?",o1:['Website','Phone app','Smart web system','AI features','Something else'],
@@ -1016,7 +953,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       sumType:'Project',sumTime:'Timeline',sumDet:'Details',
       waMsg:function(a){return "Hi Muaz! I found your portfolio and I'd like to build: "+a.type+".\nTimeline: "+a.time+(a.det?"\nDetails: "+a.det:'')},
       waTopic:function(t){return "Hi Muaz! I found your portfolio and I have a question about "+t+"."},
-      act:{startApp:'Start my app',startSys:'Start my system',more:'Read more',wa:'Continue on WhatsApp',waSend:'Send on WhatsApp',mail:'Send by email',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'Al-Minhaj Academy ↗',hire:'Start a project',sec:'Open section'},
+      act:{startApp:'Start my app',startSys:'Start my system',more:'Read more',wa:'Continue on WhatsApp',waSend:'Send on WhatsApp',sh:'Shaheen Vision ↗',mh:'Al-Minhaj Academy ↗',hire:'Start a project',sec:'Open section'},
       topic:{about:'you',services:'your web design services',work:'your work',contact:'working together',app:'a phone app',system:'a smart web system',cv:'your CV'}
     },
     ar:{
@@ -1027,8 +964,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       about:"معاذ مصمم مواقع وتطبيقات ومطوّر متكامل، ومؤسس Shaheen Vision. يتولى المشروع من أول تصميم حتى الإطلاق.",
       services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• أنظمة ويب ذكية ولوحات تحكم\n• تطبيقات جوال لأندرويد، وتطبيقات ويندوز\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدو محادثة وبحث ذكي",
       work:"منتجان يعملان الآن: Shaheen Vision، موقع شركة ناشئة لتحليلات الفيديو بالذكاء الاصطناعي بثلاث لغات، وأكاديمية المنهاج، منصة تعليمية تعمل كموقع وتطبيق أندرويد وتطبيق ويندوز. إضافةً إلى هذا الموقع ثنائي اللغة طبعًا.",
-      contact:"أسرع طريقة هي واتساب: ‎+90 535 251 36 16‎. ويمكنك أيضًا مراسلته على "+MAIL+" أو التواصل عبر LinkedIn.",
-      cv:"للحصول على السيرة الذاتية، اطلبها من معاذ عبر واتساب أو البريد الإلكتروني.",
+      contact:"راسل معاذ على واتساب وسيردّ عليك شخصيًا.",
+      cv:"للحصول على السيرة الذاتية، اطلبها من معاذ عبر واتساب.",
       thanks:"العفو! هل من شيء آخر أساعدك به؟",
       fallback:"لم أفهم سؤالك تمامًا. جرّب أحد هذه المواضيع، أو اسأل معاذ مباشرة عبر واتساب.",
       q1:"رائع! ماذا تريد أن تبني؟",o1:['موقع إلكتروني','تطبيق جوال','نظام ويب ذكي','ميزات بالذكاء الاصطناعي','شيء آخر'],
@@ -1038,7 +975,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       sumType:'المشروع',sumTime:'الموعد',sumDet:'التفاصيل',
       waMsg:function(a){return "مرحبًا! وجدت موقعك الشخصي وأودّ بناء: "+a.type+".\nالموعد: "+a.time+(a.det?"\nالتفاصيل: "+a.det:'')},
       waTopic:function(t){return "مرحبًا! وجدت موقعك الشخصي ولديّ سؤال عن "+t+"."},
-      act:{startApp:'ابدأ تطبيقي',startSys:'ابدأ نظامي',more:'اقرأ المزيد',wa:'أكمل عبر واتساب',waSend:'أرسل عبر واتساب',mail:'أرسل بالبريد',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'أكاديمية المنهاج ↗',hire:'ابدأ مشروعًا',sec:'افتح القسم'},
+      act:{startApp:'ابدأ تطبيقي',startSys:'ابدأ نظامي',more:'اقرأ المزيد',wa:'أكمل عبر واتساب',waSend:'أرسل عبر واتساب',sh:'Shaheen Vision ↗',mh:'أكاديمية المنهاج ↗',hire:'ابدأ مشروعًا',sec:'افتح القسم'},
       topic:{about:'خبراتك',services:'خدمات تصميم المواقع',work:'أعمالك',contact:'العمل معًا',app:'تطبيق جوال',system:'نظام ويب ذكي',cv:'سيرتك الذاتية'}
     }
   };
@@ -1094,10 +1031,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       case 'about':addBot(T.about,[go('about'),waAct('about')]);break;
       case 'services':addBot(T.services,[go('services'),{label:a.hire,fn:function(){addMe(a.hire);startHire()}}]);break;
       case 'work':addBot(T.work,[{label:a.sh,href:'https://mearrimuaz.github.io/shaheen-vision/'},{label:a.mh,href:'https://alminhaj-academy.vercel.app/'},go('work')]);break;
-      case 'contact':addBot(T.contact,[waAct('contact'),{label:a.mail,href:'mailto:'+MAIL},{label:a.li,href:'https://www.linkedin.com/in/muaz-mearri'}]);break;
+      case 'contact':addBot(T.contact,[waAct('contact')]);break;
       case 'app':addBot(T.app,[{label:a.startApp,fn:function(){addMe(a.startApp);startWith(T.o1[1])}},{label:a.mh,href:'https://alminhaj-academy.vercel.app/'},waAct('app')]);break;
       case 'system':addBot(T.system,[{label:a.startSys,fn:function(){addMe(a.startSys);startWith(T.o1[2])}},go('services'),waAct('system')]);break;
-      case 'cv':addBot(T.cv,[waAct('cv'),{label:a.mail,href:'mailto:'+MAIL},go('about')]);break;
+      case 'cv':addBot(T.cv,[waAct('cv'),go('about')]);break;
       case 'hire':startHire();return;
       case 'thanks':addBot(T.thanks);break;
       case 'greet':addBot(T.greet);break;
@@ -1115,8 +1052,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   function finishHire(){
     var T=L(),a=T.act;flow=null;
     var sum=T.sumType+': '+answers.type+'\n'+T.sumTime+': '+answers.time+(answers.det?'\n'+T.sumDet+': '+answers.det:'');
-    var subj=lang()==='ar'?'طلب مشروع من موقعك':'Project request from your portfolio';
-    addBot(T.done,[{label:a.waSend,wa:true,href:waUrl(T.waMsg(answers))},{label:a.mail,href:'mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(T.waMsg(answers))}],sum);
+    addBot(T.done,[{label:a.waSend,wa:true,href:waUrl(T.waMsg(answers))}],sum);
     mainChips();
   }
   cform.addEventListener('submit',function(e){
