@@ -143,6 +143,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 [lang="ar"] .hero h1{line-height:1.45}
 .tw-line{display:block}
 .caret{display:inline-block;width:.08em;min-width:3px;height:.92em;margin-inline-start:.08em;vertical-align:-.1em;background:var(--accent);border-radius:2px;animation:blink 1s steps(1) infinite}
+.hero .lede.sub{font-size:clamp(1.15rem,1.9vw,1.45rem);color:var(--text);opacity:.88;font-weight:500}
 .sub{transition:opacity .35s,transform .35s var(--ease)}
 .sub.out{opacity:0;transform:translateY(8px)}
 .ch{display:inline-block;animation:chIn .9s var(--ease) both;animation-delay:calc(var(--i)*45ms + 120ms);transition:transform .45s var(--spring),color .3s}
@@ -169,8 +170,8 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .orbit{position:absolute;inset:0;pointer-events:none;animation:turn 48s linear infinite;z-index:3}
 .slot{position:absolute;inset:0;transform:rotate(var(--sa))}
 .pos{position:absolute;left:var(--r,96%);top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--sa)))}
-.orbit .ping{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:var(--card);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:0 10px 24px -10px rgba(0,0,0,.55);font-size:.8rem;font-weight:600;white-space:nowrap;transform:translate(-50%,-50%);animation:keep 48s linear infinite}
-.ping i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
+.orbit .ping{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,var(--accent));color:var(--text);border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 22px -6px color-mix(in srgb,var(--accent) 60%,transparent);font-size:1rem;font-weight:700;white-space:nowrap;transform:translate(-50%,-50%);animation:keep 48s linear infinite}
+.ping i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
 .ping-t{display:inline-block;transition:opacity .25s,transform .25s}
 .ping.swap .ping-t{opacity:0;transform:translateY(6px)}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -196,7 +197,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
   .hero-grid{grid-template-columns:1fr;gap:34px}
   #cv{opacity:.4}
   .portrait{order:-1;justify-self:center;max-width:300px;margin:10px 0 6px}
-  .slot{--r:92%}.orbit .ping{font-size:.68rem;padding:4px 9px;gap:6px}
+  .slot{--r:92%}.orbit .ping{font-size:.8rem;padding:6px 12px;gap:7px}
   .sticker{inset-inline-start:auto;inset-inline-end:-70%;bottom:10%}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero::after{background:linear-gradient(180deg,var(--bg) 0,transparent 90%)!important;opacity:.5}
@@ -581,8 +582,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   </section>
 
   <div class="marquee" aria-hidden="true" dir="ltr"><div class="track">
-    <span>Web Design</span><span>UI / UX</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Android</span><span>Electron</span><span>Computer Vision</span><span>PyTorch</span><span>YOLO</span><span>Edge AI</span><span>Robotics</span>
-    <span>Web Design</span><span>UI / UX</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Android</span><span>Electron</span><span>Computer Vision</span><span>PyTorch</span><span>YOLO</span><span>Edge AI</span><span>Robotics</span>
+    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Computer Vision</span><span>Video Analytics</span><span>Automation</span><span>Robotics</span>
+    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Computer Vision</span><span>Video Analytics</span><span>Automation</span><span>Robotics</span>
   </div><div class="track rev">
     <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
     <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
@@ -596,8 +597,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       <div class="svc">
         <article class="rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-ar="تصميم الواجهات وتجربة المستخدم">UI/UX &amp; visual design</h3><p data-ar="واجهات مميّزة بهوية واضحة وحركة سلسة وتخطيط يقود الزائر إلى اتخاذ الخطوة التالية.">Distinctive interfaces with a clear identity, smooth motion and layouts that guide visitors to act.</p></article>
         <article class="rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1.5"/><path d="M6 19h6"/></svg></div><h3 data-ar="مواقع متجاوبة">Responsive websites</h3><p data-ar="مواقع سريعة وسهلة الوصول تبدو رائعة على كل الشاشات، من الهاتف إلى الشاشات العريضة.">Fast, accessible sites that look sharp on every screen, from phones to wide desktops.</p></article>
-        <article class="rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3 data-ar="أنظمة ويب ذكية">Smart web systems</h3><p data-ar="لوحات تحكم وحسابات وقواعد بيانات وتقارير وأنظمة حجز وإدارة، مبنية باستخدام Next.js وSupabase.">Dashboards, accounts, databases, reports, booking and management systems, built with Next.js and Supabase.</p></article>
-        <article class="rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-ar="تطبيقات الجوال وسطح المكتب">Phone &amp; desktop apps</h3><p data-ar="قاعدة شيفرة واحدة تُقدَّم كموقع وتطبيق أندرويد وتطبيق ويندوز (Capacitor وElectron).">One codebase delivered as a website, an Android app and a Windows app (Capacitor, Electron).</p></article>
+        <article class="rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3 data-ar="أنظمة ويب ذكية">Smart web systems</h3><p data-ar="لوحات تحكم وحسابات مستخدمين وتقارير وأنظمة حجز وإدارة توفّر وقتك كل يوم.">Dashboards, user accounts, reports, booking and management systems that save you time every day.</p></article>
+        <article class="rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-ar="تطبيقات الجوال وسطح المكتب">Phone &amp; desktop apps</h3><p data-ar="منتج واحد يصل كموقع وتطبيق أندرويد وتطبيق ويندوز، ليجدك عملاؤك في كل مكان.">One product delivered as a website, an Android app and a Windows app, so your customers find you everywhere.</p></article>
         <article class="rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><h3 data-ar="مواقع متعددة اللغات">Multilingual &amp; RTL</h3><p data-ar="مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار، لا مجرد نص مترجم.">Arabic, English and Turkish sites with proper right-to-left layouts, not just translated text.</p></article>
         <article class="rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2"/></svg></div><h3 data-ar="ميزات بالذكاء الاصطناعي">AI-powered features</h3><p data-ar="مساعدون أذكياء وبحث ذكي ورؤية حاسوبية مدمجة في منتجك، على يد باحث في الذكاء الاصطناعي.">Assistants, smart search and computer vision built into your product by an AI researcher.</p></article>
       </div>
@@ -632,7 +633,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
             <div class="tag" data-ar="شركة ناشئة · مؤسس">Startup · Founder</div>
             <h3>Shaheen Vision</h3>
             <p data-ar="تحليلات فيديو بالذكاء الاصطناعي تحوّل الكاميرات الموجودة إلى تنبيهات فورية للسلامة والطوابير والتسلل والمركبات. موقع بثلاث لغات (الإنجليزية والعربية والتركية) مع مساعد تفاعلي وتواصل عبر واتساب.">AI video analytics that turns existing cameras into real-time alerts for safety, queues, intrusions and vehicles. Trilingual site (EN/AR/TR) with a guided assistant and WhatsApp contact.</p>
-            <ul class="chips"><li>Computer Vision</li><li>YOLO</li><li>Edge AI</li><li>EN · AR · TR</li></ul>
+            <ul class="chips"><li data-ar="تحليلات فيديو ذكية">AI video analytics</li><li data-ar="تنبيهات فورية">Real-time alerts</li><li data-ar="3 لغات">3 languages</li></ul>
             <a class="btn primary sm mag" href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener"><span data-ar="زيارة الموقع">Visit live site</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
@@ -650,7 +651,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
             <div class="tag" data-ar="تطوير متكامل · ويب وأندرويد وويندوز">Full-stack · Web, Android &amp; Windows</div>
             <h3 data-ar="أكاديمية المنهاج">Al-Minhaj Academy</h3>
             <p data-ar="منصة تعليم إلكتروني متكاملة تضم دروس فيديو واختبارات وحسابات للطلاب وتقارير ومساعدًا داخل التطبيق، وتعمل كموقع وتطبيق أندرويد محمي وتطبيق ويندوز.">A complete online-learning platform with video lessons, quizzes, student accounts, reports and an in-app assistant, served as a website, a protected Android app and a Windows desktop app.</p>
-            <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Capacitor</li><li>Electron</li></ul>
+            <ul class="chips"><li data-ar="دروس فيديو">Video lessons</li><li data-ar="اختبارات">Quizzes</li><li data-ar="تطبيق أندرويد">Android app</li><li data-ar="تطبيق ويندوز">Windows app</li></ul>
             <a class="btn primary sm mag" href="https://alminhaj-academy.vercel.app/" target="_blank" rel="noopener"><span data-ar="زيارة الموقع">Visit live site</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
@@ -668,7 +669,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
             <div class="tag" data-ar="تصميم · ثنائي اللغة">Design · Bilingual EN/AR</div>
             <h3 data-ar="هذا الموقع">This portfolio</h3>
             <p data-ar="مكتوب يدويًا دون أي إطار عمل: واجهة بشبكة عصبية تفاعلية، ومساعد محادثة، ونسخة عربية كاملة تعكس التخطيط بالكامل من اليمين إلى اليسار.">Hand-coded with no framework: an interactive neural-network hero, a guided chat assistant and a full Arabic version that mirrors the whole layout right-to-left.</p>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>RTL</li></ul>
+            <ul class="chips"><li data-ar="تصميم تفاعلي">Interactive design</li><li data-ar="ثنائي اللغة">Bilingual</li><li data-ar="مساعد محادثة">Chat assistant</li><li data-ar="حركة وألوان حيّة">Live motion &amp; colour</li></ul>
             <a class="btn ghost sm mag" href="#home" data-ar="أنت هنا ✦">You're here ✦</a>
           </div>
         </article>
@@ -703,7 +704,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       <h2 class="rv" data-ar="أين <span class='grad'>عملت</span>">Where I've <span class="grad">worked</span></h2>
       <p class="lead rv" data-ar="ريادة أعمال وعمل في الصناعة والمختبرات في الرؤية الحاسوبية والبرمجيات والأنظمة المدمجة وإنترنت الأشياء.">Entrepreneurship, industry and laboratory work in computer vision, software, embedded systems and IoT.</p>
       <ol class="timeline">
-        <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="المؤسس والرئيس التنفيذي، Shaheen Vision">Founder &amp; CEO, Shaheen Vision</h3><p data-ar="أسّست شركة للذكاء الاصطناعي والهندسة في إسطنبول: تحليلات فيديو بالرؤية الحاسوبية على الكاميرات الموجودة (السلامة، الطوابير، التسلل، المركبات)، إضافةً إلى تطبيقات الويب والجوال، وتصميم الإلكترونيات والدوائر المطبوعة، والتحكم بالمحركات والروبوتات. <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener' style='white-space:nowrap'>زيارة الموقع ↗</a>">Founded an AI and engineering company in Istanbul: computer-vision video analytics on existing cameras (safety, queues, intrusions, vehicles), plus web and mobile applications, electronics and PCB design, motor control and robotics. <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" style="white-space:nowrap">Visit site ↗</a></p></li>
+        <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="المؤسس والرئيس التنفيذي، Shaheen Vision">Founder &amp; CEO, Shaheen Vision</h3><p data-ar="أسّست شركة للذكاء الاصطناعي والهندسة: تحليلات فيديو بالرؤية الحاسوبية على الكاميرات الموجودة (السلامة، الطوابير، التسلل، المركبات)، إضافةً إلى تطبيقات الويب والجوال، وتصميم الإلكترونيات والدوائر المطبوعة، والتحكم بالمحركات والروبوتات. <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener' style='white-space:nowrap'>زيارة الموقع ↗</a>">Founded an AI and engineering company: computer-vision video analytics on existing cameras (safety, queues, intrusions, vehicles), plus web and mobile applications, electronics and PCB design, motor control and robotics. <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" style="white-space:nowrap">Visit site ↗</a></p></li>
         <li class="rv"><span class="date">2024</span><h3 data-ar="الأنظمة المدمجة وإنترنت الأشياء، Nardan Technology (ITU Teknopark)">Embedded Systems &amp; IoT, Nardan Technology (ITU Teknopark)</h3><p data-ar="قراءة بيانات حساسات المحركات وتطوير خوارزميات إنترنت الأشياء لربط المتحكمات الدقيقة بقواعد البيانات.">Embedded systems and IoT; read motor sensor data and implemented IoT algorithms for microcontroller-to-database communication.</p></li>
         <li class="rv"><span class="date">2023 — 2024</span><h3 data-ar="الرؤية الحاسوبية في الطائرات المسيّرة، مختبر تحويل الطاقة، جامعة إسطنبول التقنية">Computer Vision in Drones, Energy Conversion Lab, Istanbul Technical University</h3><p data-ar="تطبيق معالجة الصور باستخدام OpenCV وPyTorch لاكتشاف الأجسام في الطائرات المسيّرة ذاتية القيادة، مع تحسين الأداء للعمل في الزمن الحقيقي على NVIDIA Jetson Nano.">Applied image processing with OpenCV and PyTorch for object detection in autonomous drones, optimized for real-time performance on NVIDIA Jetson Nano.</p></li>
         <li class="rv"><span class="date">2022 — 2023</span><h3 data-ar="متدرّب هندسة أنظمة روبوتية مدمجة، Yasa Technology">Robotic Embedded Systems Engineering Intern, Yasa Technology</h3><p data-ar="تطوير برمجيات تشغيل المحركات لروبوت متنقل، وربط إنترنت الأشياء في الزمن الحقيقي مع Firebase للوصول إلى بيانات الحساسات عبر الويب (PIC وAVR وRaspberry Pi وESP).">Developed motor control software drivers for a mobile robot and integrated real-time IoT with Firebase for web-based remote sensor access (PIC, AVR, Raspberry Pi, ESP).</p></li>
@@ -789,7 +790,6 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
           <a class="c-link" href="mailto:muazmearri1@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small data-ar="البريد الإلكتروني">Email</small><strong>muazmearri1@gmail.com</strong></span><span class="go" aria-hidden="true">→</span></a>
           <a class="c-link" href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></span><span><small>LinkedIn</small><strong>linkedin.com/in/muaz-mearri</strong></span><span class="go" aria-hidden="true">→</span></a>
           <a class="c-link" href="https://github.com/mearrimuaz" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></span><span><small>GitHub</small><strong>github.com/mearrimuaz</strong></span><span class="go" aria-hidden="true">→</span></a>
-          <div class="c-link" style="cursor:default"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-ar="الموقع">Location</small><strong data-ar="إسطنبول، تركيا">Istanbul, Turkey</strong></span></div>
         </div>
         <div class="rv">
           <form id="form">
@@ -811,7 +811,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
 <footer>
   <div class="container foot">
-    <span>&copy; 2026 Muaz Mearri · <span data-ar="صُمّم وبُني يدويًا في إسطنبول.">Designed &amp; hand-coded in Istanbul.</span></span>
+    <span>&copy; 2026 Muaz Mearri · <span data-ar="صُمّم وبُني يدويًا بعناية.">Designed &amp; hand-coded with care.</span></span>
     <span class="foot-links">
       <a href="https://github.com/mearrimuaz" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></a>
       <a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></a>
@@ -955,8 +955,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   /* ---------- typewriter: write, hold, erase, next (like Shaheen Vision / Al-Minhaj) ---------- */
   var TW={
     hero:{
-      en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['phone apps','Android and Windows apps from one codebase, like the Al-Minhaj Academy app.'],['smart web systems','Dashboards, accounts, databases and automation: smart systems built with Next.js and Supabase.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI products','Assistants and computer vision inside your product, from a Ph.D. researcher in AI.']],
-      ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز من قاعدة شيفرة واحدة، مثل تطبيق أكاديمية المنهاج.'],['أنظمة ويب ذكية','لوحات تحكم وحسابات وقواعد بيانات وأتمتة: أنظمة ذكية مبنية بـ Next.js وSupabase.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['منتجات بالذكاء الاصطناعي','مساعدون أذكياء ورؤية حاسوبية داخل منتجك، على يد باحث دكتوراه في الذكاء الاصطناعي.']]
+      en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['phone apps','Android and Windows apps that put your business in your customers\' pockets.'],['smart web systems','Dashboards, accounts, reports and automation: smart systems that run your business for you.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI products','Assistants and computer vision inside your product, from a Ph.D. researcher in AI.']],
+      ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز تضع عملك في جيب عملائك.'],['أنظمة ويب ذكية','لوحات تحكم وحسابات وتقارير وأتمتة: أنظمة ذكية تُدير عملك عنك.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['منتجات بالذكاء الاصطناعي','مساعدون أذكياء ورؤية حاسوبية داخل منتجك، على يد باحث دكتوراه في الذكاء الاصطناعي.']]
     },
     band:{en:['project','website','phone app','smart web system'],ar:['مشروع','موقع','تطبيق جوال','نظام ويب ذكي']},
     contact:{en:['website.','app.','online store.','next big idea.'],ar:['موقعك الإلكتروني','تطبيقك','متجرك الإلكتروني','فكرتك الكبيرة القادمة']}
@@ -1093,10 +1093,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     en:{
       chips:[['app','Need a phone app?'],['system','Need a smart web system?'],['services','Web design services'],['work','See his work'],['hire','Start a project'],['about','About Muaz'],['skills','Skills'],['research','Research'],['contact','Contact']],
       greet:"Hi! 👋 I'm Muaz's assistant. Need a website, a phone app or a smart web system? I can tell you how Muaz builds them, show his work, or help you start your project.",
-      app:"Yes! Muaz builds phone apps for Android, plus Windows desktop apps, from the same codebase as the website. Example: the Al-Minhaj Academy app, with accounts, video lessons, quizzes and a protected Android build. Want to start yours?",
-      system:"Yes! Smart web systems are his speciality: dashboards, admin panels, user accounts, databases, reports, booking and management systems, with AI assistants built in where they help. Built with Next.js and Supabase. Want to start yours?",
+      app:"Yes! Muaz builds phone apps for Android, plus Windows desktop apps. Example: the Al-Minhaj Academy app, with accounts, video lessons, quizzes and a protected Android build. Want to start yours?",
+      system:"Yes! Smart web systems are his speciality: dashboards, admin panels, user accounts, databases, reports, booking and management systems, with AI assistants built in where they help. Want to start yours?",
       about:"Muaz is a web designer and full-stack developer, the founder of Shaheen Vision, and a Ph.D. student in Computer Science at Istanbul Technical University, researching computer vision. He speaks Arabic, English and Turkish.",
-      services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Full-stack web apps (Next.js + Supabase)\n• Android and Windows apps from one codebase\n• Arabic / English / Turkish sites with proper RTL\n• AI features: assistants and computer vision",
+      services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Smart web systems and dashboards\n• Phone apps for Android, plus Windows apps\n• Arabic / English / Turkish sites with proper RTL\n• AI features: assistants and computer vision",
       work:"Two live products: Shaheen Vision, an AI video-analytics startup site in 3 languages, and Al-Minhaj Academy, a learning platform running as a website, an Android app and a Windows app. Plus this bilingual portfolio, of course.",
       research:"His research is computer vision for microscopy: cell segmentation and tracking, including zero-shot tracking with foundation models. He has 3 IEEE conference papers (SIU 2025, SIU 2026, UBMK 2026).",
       skills:"Web: Next.js, React, TypeScript, Supabase, Capacitor, Electron.\nAI / vision: PyTorch, OpenCV, YOLO, TensorFlow.\nEngineering: Python, C/C++, ROS, Jetson, Raspberry Pi, ESP, KiCad.",
@@ -1117,10 +1117,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     ar:{
       chips:[['app','تحتاج تطبيق جوال؟'],['system','تحتاج نظام ويب ذكي؟'],['services','خدمات تصميم المواقع'],['work','أعماله'],['hire','ابدأ مشروعك'],['about','من هو معاذ؟'],['skills','المهارات'],['research','الأبحاث'],['contact','التواصل']],
       greet:"أهلًا وسهلًا! 👋 أنا مساعد معاذ. تحتاج موقعًا أو تطبيق جوال أو نظام ويب ذكي؟ يمكنني إخبارك كيف يبنيها معاذ، وعرض أعماله، أو مساعدتك في بدء مشروعك.",
-      app:"نعم! يبني معاذ تطبيقات جوال لأندرويد، وتطبيقات لسطح مكتب ويندوز، من قاعدة الشيفرة نفسها التي يُبنى بها الموقع. مثال: تطبيق أكاديمية المنهاج، بحسابات ودروس فيديو واختبارات ونسخة أندرويد محمية. هل تريد أن تبدأ تطبيقك؟",
-      system:"نعم! الأنظمة الذكية على الويب من تخصصه: لوحات تحكم، وإدارة المستخدمين والحسابات، وقواعد بيانات وتقارير، وأنظمة حجز وإدارة، مع مساعدات ذكاء اصطناعي حيث تفيد. مبنية بـ Next.js وSupabase. هل تريد أن تبدأ نظامك؟",
+      app:"نعم! يبني معاذ تطبيقات جوال لأندرويد، وتطبيقات لسطح مكتب ويندوز. مثال: تطبيق أكاديمية المنهاج، بحسابات ودروس فيديو واختبارات ونسخة أندرويد محمية. هل تريد أن تبدأ تطبيقك؟",
+      system:"نعم! الأنظمة الذكية على الويب من تخصصه: لوحات تحكم، وإدارة المستخدمين والحسابات، وقواعد بيانات وتقارير، وأنظمة حجز وإدارة، مع مساعدات ذكاء اصطناعي حيث تفيد. هل تريد أن تبدأ نظامك؟",
       about:"معاذ مصمم مواقع ومطوّر متكامل، ومؤسس Shaheen Vision، وطالب دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية يبحث في الرؤية الحاسوبية. يتحدث العربية والإنجليزية والتركية.",
-      services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• تطبيقات ويب متكاملة (Next.js وSupabase)\n• تطبيقات أندرويد وويندوز من قاعدة شيفرة واحدة\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدون ورؤية حاسوبية",
+      services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• أنظمة ويب ذكية ولوحات تحكم\n• تطبيقات جوال لأندرويد، وتطبيقات ويندوز\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدون ورؤية حاسوبية",
       work:"منتجان يعملان الآن: Shaheen Vision، موقع شركة ناشئة لتحليلات الفيديو بالذكاء الاصطناعي بثلاث لغات، وأكاديمية المنهاج، منصة تعليمية تعمل كموقع وتطبيق أندرويد وتطبيق ويندوز. إضافةً إلى هذا الموقع ثنائي اللغة طبعًا.",
       research:"يبحث في الرؤية الحاسوبية لصور المجهر: تقطيع الخلايا وتتبّعها، ومنها التتبّع الصفري بالنماذج التأسيسية. لديه 3 أوراق في مؤتمرات IEEE (SIU 2025 وSIU 2026 وUBMK 2026).",
       skills:"الويب: Next.js وReact وTypeScript وSupabase وCapacitor وElectron.\nالذكاء الاصطناعي والرؤية: PyTorch وOpenCV وYOLO وTensorFlow.\nالهندسة: Python وC/C++ وROS وJetson وRaspberry Pi وESP وKiCad.",
@@ -1266,8 +1266,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* ---------- orbiting labels (swap text every few seconds) ---------- */
   var PINGS={
-    en:[['Web Design','Mobile Apps','UI / UX','AI Vision'],['Next.js','Android & Windows','Arabic RTL','Chatbots'],['Open to projects','Based in Istanbul','EN · AR · TR','Ph.D. researcher']],
-    ar:[['تصميم المواقع','تطبيقات الجوال','واجهات المستخدم','رؤية بالذكاء الاصطناعي'],['Next.js','أندرويد وويندوز','مواقع عربية','مساعدات ذكية'],['متاح للمشاريع','مقيم في إسطنبول','EN · AR · TR','باحث دكتوراه']]
+    en:[['Web Design','Mobile Apps','UI / UX','AI Vision'],['Smart Systems','Android & Windows','Arabic & English','Chatbots'],['Open to projects','Websites & Apps','EN · AR · TR','Ph.D. researcher']],
+    ar:[['تصميم المواقع','تطبيقات الجوال','واجهات المستخدم','رؤية بالذكاء الاصطناعي'],['أنظمة ذكية','أندرويد وويندوز','عربي وإنجليزي','مساعدات ذكية'],['متاح للمشاريع','مواقع وتطبيقات','EN · AR · TR','باحث دكتوراه']]
   };
   var pingEls=$$('.orbit .ping'),pSet=0;
   function fillPings(){var set=PINGS[lang()][pSet%3];pingEls.forEach(function(p,i){$('.ping-t',p).textContent=set[i]})}
