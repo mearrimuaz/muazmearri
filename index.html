@@ -472,11 +472,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   .container{padding:0 20px}
 }
 
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv-js .rv,.rv-js h2.rv{opacity:1;transform:none;clip-path:none}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -813,7 +809,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 (function(){
   var root=document.documentElement;
   var WA='905352513616',MAIL='muazmearri1@gmail.com';
-  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),reduced=rmq.matches;
+  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),calm=rmq.matches,reduced=false; /* core motion always runs; only cursor/tilt/parallax respect reduced motion */
   var fine=window.matchMedia('(pointer:fine)').matches;
   function $(s,c){return (c||document).querySelector(s)}
   function $$(s,c){return [].slice.call((c||document).querySelectorAll(s))}
@@ -856,7 +852,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   var PALS=['aurora','sunset','ocean','lime'],palI=0;
   function setPal(n){palI=n%PALS.length;var p=PALS[palI];if(p==='aurora')root.removeAttribute('data-palette');else root.setAttribute('data-palette',p)}
   $('#palBtn').addEventListener('click',function(){setPal(palI+1)});
-  if(!reduced)setInterval(function(){if(!document.hidden)setPal(palI+1)},7000);
+  if(!reduced)setInterval(function(){if(!document.hidden)setPal(palI+1)},6000);
 
   /* ---------- nav ---------- */
   var menu=$('#menuBtn'),links=$('#links'),header=$('#top');
@@ -954,7 +950,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rzT);rzT=setTimeout(twStart,400)});
 
   /* ---------- pointer effects (desktop only) ---------- */
-  if(fine&&!reduced){
+  if(fine&&!calm){
     var dot=$('.cursor.dot'),ring=$('.cursor.ring'),cx=-100,cy=-100,rx=-100,ry=-100;
     addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;dot.classList.add('on');ring.classList.add('on')},{passive:true});
     document.addEventListener('mouseleave',function(){dot.classList.remove('on');ring.classList.remove('on')});
@@ -973,7 +969,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   }
 
   /* ---------- parallax + label scramble ---------- */
-  if(!reduced){
+  if(!calm){
     var par=$$('[data-speed]');
     (function pl(){par.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;el.style.translate='0 '+(c*+el.dataset.speed).toFixed(1)+'px'});requestAnimationFrame(pl)})();
     if('IntersectionObserver' in window){
@@ -1206,7 +1202,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* ---------- init ---------- */
   applyLang(lang(),false);
-  if(rmq.addEventListener)rmq.addEventListener('change',function(){location.reload()});
+  
 })();
 </script>
 </body>
