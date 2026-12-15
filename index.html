@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muaz Mearri — Web &amp; App Designer, Developer &amp; Computer Vision Researcher</title>
-<meta name="description" content="Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.">
-<meta property="og:title" content="Muaz Mearri — Web Designer, Developer &amp; Computer Vision Researcher">
+<title>Muaz Mearri — Web &amp; App Designer &amp; Developer</title>
+<meta name="description" content="Muaz Mearri designs and builds memorable websites and apps. Responsive sites, smart web systems and phone apps, from design to launch.">
+<meta property="og:title" content="Muaz Mearri — Web &amp; App Designer &amp; Developer">
 <meta property="og:description" content="Memorable websites and apps, with real AI inside. Bilingual English / Arabic.">
 <meta name="theme-color" content="#08080d">
 <script>
@@ -239,10 +239,6 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 [dir="rtl"] .sticker{transform:rotate(6deg)}
 @keyframes bob{50%{translate:0 -8px}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(48px,7vw,84px);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fadeUp 1s .7s var(--ease) both}
-.stat{background:color-mix(in srgb,var(--bg) 80%,transparent);padding:22px 24px}
-.stat b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:4px}
-.stat span{font-size:.86rem;color:var(--muted)}
 .hero-grid>div:first-child>*{animation:fadeUp .9s var(--ease) both}
 .hero-grid>div>*:nth-child(1){animation-delay:.05s}.hero-grid>div>*:nth-child(3){animation-delay:.55s}.hero-grid>div>*:nth-child(4){animation-delay:.65s}.hero-grid>div>*:nth-child(5){animation-delay:.75s}
 
@@ -253,7 +249,6 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
   .portrait{order:-1;justify-self:center;max-width:300px;margin:10px 0 6px}
   .slot{--r:92%}.orbit .ping{font-size:.8rem;padding:6px 12px;gap:7px}
   .sticker{inset-inline-start:auto;inset-inline-end:-70%;bottom:10%}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero::after{background:linear-gradient(180deg,var(--bg) 0,transparent 90%)!important;opacity:.5}
 }
 
@@ -301,7 +296,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 /* reveal */
 .rv-js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 .rv-js .rv.in{opacity:1;transform:none}
-.rv-js h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity .6s}
+.rv-js h2.rv{clip-path:inset(0 0 60% 0);transform:translateY(30px);transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity .6s}
 .rv-js h2.rv.in{clip-path:inset(-10% -10% -20% -10%);transform:none}
 
 /* services */
@@ -396,72 +391,9 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .about h3.sub{font-size:.85rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:32px 0 14px;font-weight:500}
 @media (max-width:860px){.about{grid-template-columns:1fr;gap:24px}.about .big-q{position:static}}
 
-/* timeline */
-.timeline{list-style:none;margin:0;padding:0;padding-inline-start:36px;border-inline-start:1px solid var(--line);max-width:820px}
-.timeline li{position:relative;padding-bottom:48px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;inset-inline-start:-44px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transition:background .3s,transform .4s var(--spring)}
-.timeline li:hover::before{background:var(--accent);transform:scale(1.3)}
-.timeline .date{font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--accent)}
-.timeline h3{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:6px 0 8px;font-family:var(--display)}
-.timeline p{margin:0;color:var(--muted);max-width:65ch}
 section.alt{background:var(--bg2)}
-section.alt .timeline li::before{background:var(--bg2)}
 
-/* projects */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
-.card::before{content:"";position:absolute;inset-inline-start:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-[dir="rtl"] .card::before{transform-origin:right}
-.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.card:hover::before{transform:scaleX(1)}
-.metric{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent2);margin-bottom:14px;line-height:1.5}
-[lang="ar"] .metric,[lang="ar"] .work .tag{font-family:Cairo,sans-serif}
-.card h3{font-size:1.25rem;margin-bottom:10px;font-family:var(--display)}
-.card p{color:var(--muted);font-size:.98rem;margin:0 0 20px;flex:1}
-.card .chips{margin-bottom:6px}
-.card .chips li{font-size:.75rem;padding:1px 10px}
-.card-links{display:flex;gap:20px;font-weight:600;font-size:.92rem;padding-top:18px;margin-top:16px;border-top:1px solid var(--line)}
-.card-links a{text-decoration:none}
-.card-links a:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* publications */
-.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pub{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:28px;align-items:center;padding:30px 6px;border-bottom:1px solid var(--line);transition:background .4s,padding .4s var(--ease)}
-.pub:hover{background:var(--chip);padding-inline:22px}
-.pub .yr{font-family:var(--display);font-size:1.8rem;font-weight:700;color:var(--muted)}
-.pub:hover .yr{color:var(--accent)}
-.pub h3{font-size:1.12rem;line-height:1.4;margin-bottom:8px}
-.pub p{margin:0;color:var(--muted);font-size:.94rem}
-.pub .authors strong{color:var(--text)}
-.pub .venue{font-style:italic}
-.pub-body{direction:ltr;text-align:left}
-[dir="rtl"] .pub-body{text-align:right;direction:ltr;unicode-bidi:plaintext}
-@media (max-width:700px){.pub{grid-template-columns:1fr;gap:12px}}
-
-/* background */
-.bg-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:60px}
-.bg-grid>div>h3{font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:500;margin-bottom:28px}
-.honour{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;margin-bottom:18px;transition:transform .4s var(--ease)}
-.honour:hover{transform:translateY(-4px) rotate(-.5deg)}
-.honour .medal{font-size:1.6rem;line-height:1;margin-bottom:12px}
-.honour h4{margin:0 0 6px;font-size:1.1rem;font-family:var(--display)}
-.honour p{margin:0;color:var(--muted);font-size:.95rem}
-@media (max-width:860px){.bg-grid{grid-template-columns:1fr;gap:40px}}
-
-/* skills */
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:border-color .3s}
-.group:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.group h3{font-size:1.05rem;margin-bottom:18px;font-family:var(--display)}
-.group .chips li{transition:background .3s,color .3s,transform .3s var(--spring)}
-.group .chips li:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-2px)}
-
-.tiles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.group.tile{display:flex;align-items:center;gap:18px;padding:26px 28px;transition:transform .4s var(--ease),border-color .3s,background .3s}
-.group.tile:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--card) 88%,var(--accent))}
-.tile .tn{font-family:var(--mono);font-size:.85rem;color:var(--accent);flex:none}
-.group.tile h3{margin:0;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+[lang="ar"] .work .tag{font-family:Cairo,sans-serif}
 .off,.off *{animation-play-state:paused!important}
 /* contact */
 .contact h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.98;letter-spacing:-.045em;max-width:14ch}
@@ -579,8 +511,6 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
           <li><a href="#services" data-ar="الخدمات">Services</a></li>
           <li><a href="#work" data-ar="أعمالي">Work</a></li>
           <li><a href="#about" data-ar="نبذة">About</a></li>
-          <li><a href="#experience" data-ar="الخبرة">Experience</a></li>
-          <li><a href="#publications" data-ar="الأبحاث">Research</a></li>
           <li><a href="#contact" data-ar="تواصل">Contact</a></li>
         </ul>
       </nav>
@@ -603,7 +533,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-ar="مصمم مواقع وتطبيقات · مؤسس Shaheen Vision · باحث دكتوراه في جامعة إسطنبول التقنية">Web &amp; App Designer · Founder of Shaheen Vision · Ph.D. Researcher at ITU</span></span>
+          <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-ar="مصمم ومطوّر مواقع وتطبيقات · متاح للمشاريع">Web &amp; App Designer &amp; Developer · Open to projects</span></span>
           <p class="hi" data-ar="مرحبًا، أنا <b>معاذ معري</b> <span class='wave'>👋</span>">Hi, I'm <b>Muaz Mearri</b> <span class="wave">👋</span></p>
           <h1><span data-ar="أصمّم وأبني">I design &amp; build</span><span class="tw-line"><span class="tw" id="heroTw"></span><span class="caret" aria-hidden="true"></span></span></h1>
           <p class="lede sub" id="heroSub" aria-live="polite"></p>
@@ -635,25 +565,19 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
             <span class="slot" style="--sa:-60deg"><span class="pos"><span class="ping" style="--c:var(--accent)"><i></i><span class="ping-t">Web Design</span></span></span></span>
             <span class="slot" style="--sa:30deg"><span class="pos"><span class="ping" style="--c:var(--accent2)"><i></i><span class="ping-t">Mobile Apps</span></span></span></span>
             <span class="slot" style="--sa:120deg"><span class="pos"><span class="ping" style="--c:var(--accent3)"><i></i><span class="ping-t">UI / UX</span></span></span></span>
-            <span class="slot" style="--sa:210deg"><span class="pos"><span class="ping" style="--c:#25d366"><i></i><span class="ping-t">AI Vision</span></span></span></span>
+            <span class="slot" style="--sa:210deg"><span class="pos"><span class="ping" style="--c:#25d366"><i></i><span class="ping-t">AI Features</span></span></span></span>
           </div>
         </div>
-      </div>
-      <div class="stats" role="list" aria-label="Highlights" data-ar-aria="أبرز الأرقام">
-        <div class="stat" role="listitem"><b data-count="3">3</b><span data-ar="منتجات ويب منشورة">Live web products</span></div>
-        <div class="stat" role="listitem"><b data-count="3">3</b><span data-ar="أوراق بحثية في IEEE">IEEE papers</span></div>
-        <div class="stat" role="listitem"><b data-count="4">4</b><span data-ar="لغات أتحدثها">Languages spoken</span></div>
-        <div class="stat" role="listitem"><b>#2</b><span data-ar="الترتيب في القسم (من 120)">Dept. rank (of 120)</span></div>
       </div>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true" dir="ltr"><div class="track">
-    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Computer Vision</span><span>Video Analytics</span><span>Automation</span><span>Robotics</span>
-    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Computer Vision</span><span>Video Analytics</span><span>Automation</span><span>Robotics</span>
+    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Responsive Design</span><span>Online Stores</span><span>Automation</span><span>Web Development</span>
+    <span>Web Design</span><span>UI / UX</span><span>Phone Apps</span><span>Smart Web Systems</span><span>AI Assistants</span><span>Responsive Design</span><span>Online Stores</span><span>Automation</span><span>Web Development</span>
   </div><div class="track rev">
-    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
-    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Arabic · English · Türkçe</span><span>Motion</span><span>Chatbots</span>
+    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Multilingual Sites</span><span>Motion</span><span>Chatbots</span>
+    <span>App Design</span><span>Landing Pages</span><span>Dashboards</span><span>E-Learning</span><span>Android Apps</span><span>Desktop Apps</span><span>Multilingual Sites</span><span>Motion</span><span>Chatbots</span>
   </div></div>
 
   <section id="services">
@@ -667,7 +591,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
         <article class="rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3 data-ar="أنظمة ويب ذكية">Smart web systems</h3><p data-ar="لوحات تحكم وحسابات مستخدمين وتقارير وأنظمة حجز وإدارة توفّر وقتك كل يوم.">Dashboards, user accounts, reports, booking and management systems that save you time every day.</p></article>
         <article class="rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-ar="تطبيقات الجوال وسطح المكتب">Phone &amp; desktop apps</h3><p data-ar="منتج واحد يصل كموقع وتطبيق أندرويد وتطبيق ويندوز، ليجدك عملاؤك في كل مكان.">One product delivered as a website, an Android app and a Windows app, so your customers find you everywhere.</p></article>
         <article class="rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><h3 data-ar="مواقع متعددة اللغات">Multilingual &amp; RTL</h3><p data-ar="مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار، لا مجرد نص مترجم.">Arabic, English and Turkish sites with proper right-to-left layouts, not just translated text.</p></article>
-        <article class="rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2"/></svg></div><h3 data-ar="ميزات بالذكاء الاصطناعي">AI-powered features</h3><p data-ar="مساعدون أذكياء وبحث ذكي ورؤية حاسوبية مدمجة في منتجك، على يد باحث في الذكاء الاصطناعي.">Assistants, smart search and computer vision built into your product by an AI researcher.</p></article>
+        <article class="rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2"/></svg></div><h3 data-ar="ميزات بالذكاء الاصطناعي">AI-powered features</h3><p data-ar="مساعدو محادثة وبحث ذكي وأتمتة مدمجة في موقعك أو تطبيقك.">Chat assistants, smart search and automation built into your website or app.</p></article>
       </div>
       <div class="cta-band rv">
         <h3 data-ar="لديك <span class='tw' data-k='band'></span><span class='caret' aria-hidden='true'></span> في بالك؟">Have a <span class="tw" data-k="band"></span><span class="caret" aria-hidden="true"></span> in mind?</h3>
@@ -749,102 +673,22 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       <span class="label rv" data-ar="03 — نبذة">03 — About</span>
       <div class="about">
         <div>
-          <h2 class="rv" data-ar="مصمم، مهندس، <span class='grad'>وباحث</span>">Designer, engineer, <span class="grad">researcher</span></h2>
+          <h2 class="rv" data-ar="مصمم <span class='grad'>ومطوّر ويب</span>">Designer &amp; <span class="grad">web developer</span></h2>
           <p class="big-q rv" data-ar="أحب أن تبدو المنتجات جميلة، وأن تعمل بإتقان تحت السطح.">I like products that look beautiful and work flawlessly underneath.</p>
         </div>
         <div>
-          <p class="rv" data-ar="أنا طالب دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية (ITU). أنهيت الماجستير في هندسة المعلومات والاتصالات في الجامعة نفسها، والبكالوريوس في هندسة الميكاترونكس من جامعة يلدز التقنية بمعدل 3.54 من 4.0، وكنت الثاني على القسم من بين 120 طالبًا مع مرتبة الشرف العليا.">I'm a Ph.D. student in Computer Science at Istanbul Technical University (ITU). I completed an M.Sc. in Information and Communication Engineering at ITU and a B.Sc. in Mechatronics Engineering at Yildiz Technical University (GPA 3.54/4.0, ranked 2nd of 120, high honour).</p>
-          <p class="rv" data-ar="يتركّز بحثي على الرؤية الحاسوبية والتعلّم العميق، وخاصةً تقطيع الصور الطبية الحيوية والمجهرية وتتبّعها. وتتيح لي خلفيتي القوية في الأنظمة المدمجة والروبوتات وإنترنت الأشياء أن أنقل الأفكار من البحث إلى التطبيق الفعلي.">My research focuses on computer vision and deep learning, especially biomedical and microscopy image segmentation and tracking. A strong background in embedded systems, robotics and IoT lets me take ideas from research all the way to real-world deployment.</p>
-          <p class="rv" data-ar="أسّستُ <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener'>Shaheen Vision</a> التي تقدّم تحليلات الفيديو بالذكاء الاصطناعي وهندسة البرمجيات والإلكترونيات لعمليات حقيقية، وأصمّم وأبني منصات ويب وجوال متكاملة مثل منصة أكاديمية المنهاج التعليمية.">I founded <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener">Shaheen Vision</a>, which brings AI video analytics, software and electronics engineering to real-world operations, and I design and build full-stack web and mobile platforms such as the Al-Minhaj Academy learning platform.</p>
-          <h3 class="sub rv" data-ar="الاهتمامات البحثية">Research interests</h3>
-          <ul class="chips rv"><li data-ar="الرؤية الحاسوبية">Computer Vision</li><li data-ar="معالجة الصور">Image Processing</li><li data-ar="تعلّم الآلة والتعلّم العميق">Machine/Deep Learning</li><li data-ar="تحليل الصور الطبية الحيوية">Biomedical Image Analysis</li><li data-ar="النماذج التأسيسية">Foundation Models</li><li data-ar="إنترنت الأشياء">Internet of Things</li><li data-ar="الأنظمة المدمجة">Embedded Systems</li></ul>
-          <h3 class="sub rv" data-ar="اللغات">Languages</h3>
-          <ul class="chips rv"><li data-ar="العربية (اللغة الأم)">Arabic (Native)</li><li data-ar="الإنجليزية (بطلاقة)">English (Fluent)</li><li data-ar="التركية (بطلاقة)">Turkish (Fluent)</li><li data-ar="الإسبانية (مبتدئ)">Spanish (Basic)</li></ul>
+          <p class="rv" data-ar="أصمّم وأبني مواقع وتطبيقات وأنظمة ويب متكاملة، من أول رسم للواجهة حتى الإطلاق. أهتم بالتصميم الواضح والحركة السلسة والسرعة على كل الشاشات.">I design and build websites, apps and complete web systems, from the first interface sketch to launch. I care about clear design, smooth motion and speed on every screen.</p>
+          <p class="rv" data-ar="من أعمالي موقع <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener'>Shaheen Vision</a>، الشركة التي أسّستها، ومنصة <a href='https://alminhaj-academy.vercel.app/' target='_blank' rel='noopener'>أكاديمية المنهاج</a> التعليمية التي تعمل كموقع وتطبيق أندرويد وتطبيق ويندوز.">My work includes the site for <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener">Shaheen Vision</a>, the company I founded, and <a href="https://alminhaj-academy.vercel.app/" target="_blank" rel="noopener">Al-Minhaj Academy</a>, a learning platform that runs as a website, an Android app and a Windows app.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="alt" id="experience">
-    <div class="container">
-      <span class="label rv" data-ar="04 — الخبرة">04 — Experience</span>
-      <h2 class="rv" data-ar="أين <span class='grad'>عملت</span>">Where I've <span class="grad">worked</span></h2>
-      <p class="lead rv" data-ar="ريادة أعمال وعمل في الصناعة والمختبرات في الرؤية الحاسوبية والبرمجيات والأنظمة المدمجة وإنترنت الأشياء.">Entrepreneurship, industry and laboratory work in computer vision, software, embedded systems and IoT.</p>
-      <ol class="timeline">
-        <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="المؤسس والرئيس التنفيذي، Shaheen Vision">Founder &amp; CEO, Shaheen Vision</h3><p data-ar="أسّست شركة للذكاء الاصطناعي والهندسة: تحليلات فيديو بالرؤية الحاسوبية على الكاميرات الموجودة (السلامة، الطوابير، التسلل، المركبات)، إضافةً إلى تطبيقات الويب والجوال، وتصميم الإلكترونيات والدوائر المطبوعة، والتحكم بالمحركات والروبوتات. <a href='https://mearrimuaz.github.io/shaheen-vision/' target='_blank' rel='noopener' style='white-space:nowrap'>زيارة الموقع ↗</a>">Founded an AI and engineering company: computer-vision video analytics on existing cameras (safety, queues, intrusions, vehicles), plus web and mobile applications, electronics and PCB design, motor control and robotics. <a href="https://mearrimuaz.github.io/shaheen-vision/" target="_blank" rel="noopener" style="white-space:nowrap">Visit site ↗</a></p></li>
-        <li class="rv"><span class="date">2024</span><h3 data-ar="الأنظمة المدمجة وإنترنت الأشياء، Nardan Technology (ITU Teknopark)">Embedded Systems &amp; IoT, Nardan Technology (ITU Teknopark)</h3><p data-ar="قراءة بيانات حساسات المحركات وتطوير خوارزميات إنترنت الأشياء لربط المتحكمات الدقيقة بقواعد البيانات.">Embedded systems and IoT; read motor sensor data and implemented IoT algorithms for microcontroller-to-database communication.</p></li>
-        <li class="rv"><span class="date">2023 — 2024</span><h3 data-ar="الرؤية الحاسوبية في الطائرات المسيّرة، مختبر تحويل الطاقة، جامعة إسطنبول التقنية">Computer Vision in Drones, Energy Conversion Lab, Istanbul Technical University</h3><p data-ar="تطبيق معالجة الصور لاكتشاف الأجسام في الطائرات المسيّرة ذاتية القيادة، مع تحسين الأداء للعمل في الزمن الحقيقي على حاسوب مدمج في الطائرة.">Applied image processing for object detection in autonomous drones, optimized to run in real time on the drone's onboard computer.</p></li>
-        <li class="rv"><span class="date">2022 — 2023</span><h3 data-ar="متدرّب هندسة أنظمة روبوتية مدمجة، Yasa Technology">Robotic Embedded Systems Engineering Intern, Yasa Technology</h3><p data-ar="تطوير برمجيات التحكم بالمحركات لروبوت متنقل، وربطه بالويب للوصول إلى بيانات الحساسات عن بُعد في الزمن الحقيقي.">Developed motor control software for a mobile robot and connected it to the web for real-time remote sensor access.</p></li>
-        <li class="rv"><span class="date">2022</span><h3 data-ar="متدرّب في ورشة النماذج الأولية، YTÜ Yıldız Teknopark">Prototype Workshop Intern, YTÜ Yıldız Teknopark</h3><p data-ar="تشغيل آلات CNC واستخدام برامج التصميم لتصميم عجلات سيارات وتصنيعها.">Operated CNC machines and used CAD to design and manufacture car wheels.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <span class="label rv" data-ar="05 — مشاريع هندسية وبحثية">05 — Engineering &amp; research</span>
-      <h2 class="rv" data-ar="ما <span class='grad'>وراء الويب</span>">Beyond <span class="grad">the web</span></h2>
-      <p class="lead rv" data-ar="الروبوتات والأنظمة المدمجة وأبحاث الرؤية الحاسوبية.">Robotics, embedded systems and computer-vision research.</p>
-      <div class="grid">
-        <article class="card rv"><div class="metric" data-ar="روبوتات · محاكاة">Robotics · Simulation</div><h3 data-ar="ذراع روبوتية موجّهة بالرؤية">Vision-Guided Robot Arm</h3><p data-ar="ذراع روبوتية صناعية تكتشف الأكواب الزجاجية على الطاولة بكاميرتها ثم تلتقطها وتضعها، طُوّرت واختُبرت في محاكاة ثلاثية الأبعاد واقعية.">A factory robot arm that finds glasses on a table with its camera and picks and places them, developed and tested in a realistic 3D simulation.</p></article>
-        <article class="card rv"><div class="metric" data-ar="بحث">Research</div><h3 data-ar="التتبّع الصفري للخلايا بالنماذج التأسيسية">Zero-Shot Cell Tracking with Foundation Models</h3><p data-ar="نماذج تأسيسية مُحسَّنة بالتلقين لتقطيع الخلايا وتتبّعها في صور المجهر بتباين الطور، دون أي تدريب خاص بالمهمة.">Prompt-optimized foundation models for instance segmentation and tracking in phase-contrast microscopy, with no task-specific training.</p><div class="card-links"><a href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener">DOI ↗</a></div></article>
-        <article class="card rv"><div class="metric" data-ar="بحث">Research</div><h3 data-ar="دمج القرارات التكيّفي لتقطيع الخلايا">Adaptive Decision Fusion for Cell Segmentation</h3><p data-ar="دمج قرارات التقطيع عبر تسلسلات صور المجهر الزمنية.">Fusing segmentation decisions across time-lapse microscopy sequences.</p><div class="card-links"><a href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener">DOI ↗</a></div></article>
-        <article class="card rv"><div class="metric" data-ar="مشروع تخرّج البكالوريوس، TÜBİTAK 2209-B، DRONETECH">B.Sc. thesis, TÜBİTAK 2209-B, DRONETECH</div><h3 data-ar="طائرة مسيّرة لاصطياد الطائرات المسيّرة">Drone Catcher Drone</h3><p data-ar="طائرة ذاتية القيادة تكتشف الطائرات المسيّرة غير المشروعة بنموذج كشف مُدرَّب، ثم تتتبّعها وتحدد موقعها، مع مثبّت كاميرا للتصويب والاعتراض.">Autonomous drone that detects illegal drones with a trained detection model, then tracks and localizes them. It uses a camera gimbal for targeting and interception.</p></article>
-        <article class="card rv"><div class="metric">Yasa Technology, Atalay</div><h3 data-ar="نظام اتصال لإنترنت الأشياء">IoT Communication System</h3><p data-ar="واجهة ويب لمراقبة بيانات الحساسات والتحكم بالآلات في الزمن الحقيقي، مبنية على متحكم دقيق مع قاعدة بيانات فورية.">Web interface to monitor sensor data and control machinery in real time, built on a microcontroller with a real-time database.</p></article>
-        <article class="card rv"><div class="metric" data-ar="جائزة أفضل مشروع، مقرر المعالجات الدقيقة">Best Project award, Microprocessors course</div><h3 data-ar="نظام تتبّع شمسي ذاتي">Autonomous Sun Tracking System</h3><p data-ar="متتبّع شمسي بمحورين ومحركات سيرفو، مبني على متحكم دقيق.">Two-axis servo solar tracker built on a microcontroller.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="publications">
-    <div class="container">
-      <span class="label rv" data-ar="06 — المنشورات">06 — Publications</span>
-      <h2 class="rv" data-ar="أبحاث <span class='grad'>محكّمة</span>">Peer-reviewed <span class="grad">research</span></h2>
-      <p class="lead rv" data-ar="أوراق مؤتمرات IEEE، الأحدث أولًا.">IEEE conference papers, newest first.</p>
-      <ol class="pubs">
-        <li class="pub rv"><span class="yr">2026</span><div class="pub-body"><h3>Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences</h3><p class="authors">Y. Ata, <strong>M. Mearri</strong>, B. Mayalı, O. Vural, D. Ünay, B. U. Töreyin</p><p class="venue">2026 11th International Conference on Computer Science and Engineering (UBMK)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/ubmk71847.2026.11745239" target="_blank" rel="noopener" aria-label="DOI for Cell Segmentation by Adaptive Decision Fusion in Time-Lapse Microscopy Image Sequences">DOI ↗</a></li>
-        <li class="pub rv"><span class="yr">2026</span><div class="pub-body"><h3>Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models</h3><p class="authors"><strong>M. Mearri</strong>, B. U. Töreyin</p><p class="venue">2026 34th Signal Processing and Communications Applications Conference (SIU)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/siu71813.2026.11636900" target="_blank" rel="noopener" aria-label="DOI for Zero-Shot Cell Tracking and Instance Segmentation in Phase-Contrast Microscopy via Prompt-Optimized Foundation Models">DOI ↗</a></li>
-        <li class="pub rv"><span class="yr">2025</span><div class="pub-body"><h3>Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs</h3><p class="authors">M. Amhan, <strong>M. Mearri</strong>, C. Topal</p><p class="venue">2025 33rd Signal Processing and Communications Applications Conference (SIU)</p></div><a class="btn ghost sm" href="https://doi.org/10.1109/siu66497.2025.11111906" target="_blank" rel="noopener" aria-label="DOI for Hybrid Pooling As A Balanced Approach to Reduce False Positives in CNNs">DOI ↗</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="container">
-      <span class="label rv" data-ar="07 — التعليم والجوائز">07 — Education &amp; honours</span>
-      <h2 class="rv" data-ar="الخلفية <span class='grad'>الأكاديمية</span>">Academic <span class="grad">background</span></h2>
-      <div class="bg-grid">
-        <div>
-          <h3 class="rv" data-ar="التعليم">Education</h3>
-          <ol class="timeline">
-            <li class="rv"><span class="date" data-ar="2026 — حتى الآن">2026 — Present</span><h3 data-ar="دكتوراه في علوم الحاسوب">Ph.D. in Computer Science</h3><p data-ar="جامعة إسطنبول التقنية">Istanbul Technical University</p></li>
-            <li class="rv"><span class="date">2024 — 2026</span><h3 data-ar="ماجستير في هندسة المعلومات والاتصالات">M.Sc. in Information and Communication Engineering</h3><p data-ar="جامعة إسطنبول التقنية">Istanbul Technical University</p></li>
-            <li class="rv"><span class="date">2020 — 2024</span><h3 data-ar="بكالوريوس في هندسة الميكاترونكس">B.Sc. in Mechatronics Engineering</h3><p data-ar="جامعة يلدز التقنية. المعدل 3.54 من 4.0، الثاني على القسم، مرتبة الشرف العليا.">Yildiz Technical University. GPA 3.54/4.0, ranked 2nd in department, High Honour.</p></li>
-          </ol>
-        </div>
-        <div>
-          <h3 class="rv" data-ar="الجوائز والتكريمات">Honours &amp; awards</h3>
-          <div class="honour rv"><div class="medal" aria-hidden="true">🥈</div><h4 data-ar="المرتبة الثانية ومرتبة الشرف العليا">Second Rank &amp; High Honour</h4><p data-ar="جامعة يلدز التقنية (بكالوريوس الميكاترونكس، الثاني من بين 120 طالبًا)">Yildiz Technical University (B.Sc. Mechatronics, 2nd of 120 students)</p></div>
-          <div class="honour rv"><div class="medal" aria-hidden="true">🏆</div><h4 data-ar="جائزة أفضل مشروع">Best Project Award</h4><p data-ar="مقرر المعالجات الدقيقة والبرمجة (نظام تتبّع شمسي ذاتي)">Microprocessors and Programming course (Autonomous Sun Tracking System)</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="skills">
-    <div class="container">
-      <span class="label rv" data-ar="08 — المهارات">08 — Skills</span>
-      <h2 class="rv" data-ar="ما <span class='grad'>أتقنه</span>">What I'm <span class="grad">good at</span></h2>
-      <p class="lead rv" data-ar="المجالات التي أعمل فيها في التصميم والتطوير والبحث.">The areas I work in across design, development and research.</p>
-      <div class="groups tiles"><div class="group tile rv"><span class="tn">01</span><h3 data-ar="تصميم الواجهات وتجربة المستخدم">UI/UX &amp; visual design</h3></div><div class="group tile rv"><span class="tn">02</span><h3 data-ar="المواقع وأنظمة الويب الذكية">Websites &amp; smart web systems</h3></div><div class="group tile rv"><span class="tn">03</span><h3 data-ar="تطبيقات الجوال وسطح المكتب">Phone &amp; desktop apps</h3></div><div class="group tile rv"><span class="tn">04</span><h3 data-ar="الذكاء الاصطناعي والرؤية الحاسوبية">AI &amp; computer vision</h3></div><div class="group tile rv"><span class="tn">05</span><h3 data-ar="الأنظمة المدمجة والروبوتات">Embedded systems &amp; robotics</h3></div><div class="group tile rv"><span class="tn">06</span><h3 data-ar="الإلكترونيات والدوائر المطبوعة والمحاكاة">Electronics, PCB &amp; simulation</h3></div></div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="container">
-      <span class="label rv" data-ar="09 — تواصل">09 — Contact</span>
+      <span class="label rv" data-ar="04 — تواصل">04 — Contact</span>
       <h2 class="rv" data-ar="لنبنِ معًا <span class='tw' data-k='contact'></span><span class='caret' aria-hidden='true'></span>">Let's build your <span class="tw" data-k="contact"></span><span class="caret" aria-hidden="true"></span></h2>
-      <p class="lead rv" data-ar="تحتاج موقعًا أو تطبيقًا أو ذكاءً اصطناعيًا في منتجك؟ أو تريد الحديث عن البحث العلمي؟ راسلني على واتساب لأسرع رد، أو أرسل بريدًا إلكترونيًا.">Need a website, an app or AI in your product? Or want to talk research? Message me on WhatsApp for the fastest reply, or send an email.</p>
+      <p class="lead rv" data-ar="تحتاج موقعًا أو تطبيقًا أو نظام ويب؟ راسلني على واتساب لأسرع رد، أو أرسل بريدًا إلكترونيًا.">Need a website, an app or a web system? Message me on WhatsApp for the fastest reply, or send an email.</p>
       <div class="c-grid">
         <div class="c-links rv">
           <a class="c-link wa wa-link" href="https://wa.me/905352513616" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small data-ar="واتساب · أسرع رد">WhatsApp · fastest reply</small><strong dir="ltr">+90 535 251 36 16</strong></span><span class="go" aria-hidden="true">→</span></a>
@@ -922,12 +766,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* ---------- i18n ---------- */
   var META={
-    en:{title:'Muaz Mearri — Web & App Designer, Developer & Computer Vision Researcher',desc:'Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.'},
-    ar:{title:'معاذ معري — مصمم ومطوّر مواقع وتطبيقات وباحث في الرؤية الحاسوبية',desc:'أصمّم وأبني مواقع وتطبيقات لا تُنسى. مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية.'}
-  };
-  var WORDS={
-    en:['Web Design','App Design','UI/UX Design','Full-Stack Web Apps','Mobile & Desktop Apps','Computer Vision','AI Video Analytics','Embedded AI & Robotics'],
-    ar:['تصميم المواقع','تصميم التطبيقات','تصميم واجهات المستخدم','تطبيقات الويب المتكاملة','تطبيقات الجوال وسطح المكتب','الرؤية الحاسوبية','تحليلات الفيديو بالذكاء الاصطناعي','الذكاء الاصطناعي المدمج والروبوتات']
+    en:{title:'Muaz Mearri — Web & App Designer & Developer',desc:'Muaz Mearri designs and builds memorable websites and apps. Responsive sites, smart web systems and phone apps, from design to launch.'},
+    ar:{title:'معاذ معري — مصمم ومطوّر مواقع وتطبيقات',desc:'أصمّم وأبني مواقع وتطبيقات لا تُنسى. مواقع متجاوبة وأنظمة ويب ذكية وتطبيقات جوال، من التصميم حتى الإطلاق.'}
   };
   var txtEls=$$('[data-ar]'),ariaEls=$$('[data-ar-aria]'),altEls=$$('[data-ar-alt]');
   txtEls.forEach(function(el){el._en=el.innerHTML});
@@ -993,7 +833,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   /* ---------- reveal ---------- */
   if(!reduced&&'IntersectionObserver' in window){
     root.classList.add('rv-js');
-    $$('.svc,.grid,.groups,.timeline,.pubs,.work-grid,.c-grid').forEach(function(w){$$('.rv',w).forEach(function(el,i){el.style.setProperty('--d',(i%6)*80+'ms')})});
+    $$('.svc,.work-grid,.c-grid').forEach(function(w){$$('.rv',w).forEach(function(el,i){el.style.setProperty('--d',(i%6)*80+'ms')})});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
       var el=e.target;el.classList.add('in');io.unobserve(el);
       setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--d')},1100+(parseInt(el.style.getPropertyValue('--d'))||0));
@@ -1001,23 +841,12 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     $$('.rv').forEach(function(el){io.observe(el)});
   }
 
-  /* ---------- counters ---------- */
-  var counters=$$('[data-count]');
-  if(!reduced&&'IntersectionObserver' in window){
-    counters.forEach(function(el){el.textContent='0'});
-    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!e.isIntersecting)return;cio.unobserve(e.target);
-      var el=e.target,end=+el.dataset.count,t0=performance.now();
-      (function tick(t){var p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
-    })},{threshold:.5});
-    counters.forEach(function(el){cio.observe(el)});
-  }
 
   /* ---------- typewriter: write, hold, erase, next (like Shaheen Vision / Al-Minhaj) ---------- */
   var TW={
     hero:{
-      en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['phone apps','Android and Windows apps that put your business in your customers\' pockets.'],['smart web systems','Dashboards, accounts, reports and automation: smart systems that run your business for you.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI products','Assistants and computer vision inside your product, from a Ph.D. researcher in AI.']],
-      ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز تضع عملك في جيب عملائك.'],['أنظمة ويب ذكية','لوحات تحكم وحسابات وتقارير وأتمتة: أنظمة ذكية تُدير عملك عنك.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['منتجات بالذكاء الاصطناعي','مساعدون أذكياء ورؤية حاسوبية داخل منتجك، على يد باحث دكتوراه في الذكاء الاصطناعي.']]
+      en:[['websites','Fast, beautiful websites that turn visitors into customers, on every screen.'],['phone apps','Android and Windows apps that put your business in your customers\' pockets.'],['smart web systems','Dashboards, accounts, reports and automation: smart systems that run your business for you.'],['Arabic & English sites','Real right-to-left layouts in Arabic, English and Turkish, not just translated text.'],['AI-powered sites','Chat assistants and smart search built right into your website or app.']],
+      ar:[['مواقع إلكترونية','مواقع سريعة وجميلة تحوّل الزوّار إلى عملاء، على كل الشاشات.'],['تطبيقات جوال','تطبيقات أندرويد وويندوز تضع عملك في جيب عملائك.'],['أنظمة ويب ذكية','لوحات تحكم وحسابات وتقارير وأتمتة: أنظمة ذكية تُدير عملك عنك.'],['مواقع عربية وإنجليزية','تخطيط حقيقي من اليمين إلى اليسار بالعربية والإنجليزية والتركية، لا مجرد ترجمة.'],['مواقع بالذكاء الاصطناعي','مساعدو محادثة وبحث ذكي داخل موقعك أو تطبيقك مباشرة.']]
     },
     band:{en:['project','website','phone app','smart web system'],ar:['مشروع','موقع','تطبيق جوال','نظام ويب ذكي']},
     contact:{en:['website.','app.','online store.','next big idea.'],ar:['موقعك الإلكتروني','تطبيقك','متجرك الإلكتروني','فكرتك الكبيرة القادمة']}
@@ -1169,20 +998,18 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   /* ---------- chatbot (rule-based, no backend) ---------- */
   var B={
     en:{
-      chips:[['app','Need a phone app?'],['system','Need a smart web system?'],['services','Web design services'],['work','See his work'],['hire','Start a project'],['about','About Muaz'],['skills','Skills'],['research','Research'],['contact','Contact']],
+      chips:[['app','Need a phone app?'],['system','Need a smart web system?'],['services','Web design services'],['work','See his work'],['hire','Start a project'],['about','About Muaz'],['contact','Contact']],
       greet:"Hi! 👋 I'm Muaz's assistant. Need a website, a phone app or a smart web system? I can tell you how Muaz builds them, show his work, or help you start your project.",
       app:"Yes! Muaz builds phone apps for Android, plus Windows desktop apps. Example: the Al-Minhaj Academy app, with accounts, video lessons, quizzes and a protected Android build. Want to start yours?",
       system:"Yes! Smart web systems are his speciality: dashboards, admin panels, user accounts, databases, reports, booking and management systems, with AI assistants built in where they help. Want to start yours?",
-      about:"Muaz is a web designer and full-stack developer, the founder of Shaheen Vision, and a Ph.D. student in Computer Science at Istanbul Technical University, researching computer vision. He speaks Arabic, English and Turkish.",
-      services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Smart web systems and dashboards\n• Phone apps for Android, plus Windows apps\n• Arabic / English / Turkish sites with proper RTL\n• AI features: assistants and computer vision",
+      about:"Muaz is a web and app designer and full-stack developer, and the founder of Shaheen Vision. He takes projects from the first design all the way to launch.",
+      services:"He designs and builds:\n• UI/UX and visual design\n• Responsive websites\n• Smart web systems and dashboards\n• Phone apps for Android, plus Windows apps\n• Arabic / English / Turkish sites with proper RTL\n• AI features: chat assistants and smart search",
       work:"Two live products: Shaheen Vision, an AI video-analytics startup site in 3 languages, and Al-Minhaj Academy, a learning platform running as a website, an Android app and a Windows app. Plus this bilingual portfolio, of course.",
-      research:"His research is computer vision for microscopy: cell segmentation and tracking, including zero-shot tracking with foundation models. He has 3 IEEE conference papers (SIU 2025, SIU 2026, UBMK 2026).",
-      skills:"His main areas:\n• UI/UX and visual design\n• Websites and smart web systems\n• Phone and desktop apps\n• AI and computer vision\n• Embedded systems and robotics\n• Electronics and PCB design",
       contact:"The fastest way is WhatsApp: +90 535 251 36 16. You can also email "+MAIL+" or connect on LinkedIn.",
-      cv:"His education, experience and publications are all on this page. For a full CV, just ask Muaz on WhatsApp or by email.",
+      cv:"For a CV, just ask Muaz on WhatsApp or by email.",
       thanks:"You're welcome! Anything else I can help with?",
       fallback:"I'm not sure I understood that. Try one of these topics, or ask Muaz directly on WhatsApp.",
-      q1:"Great! What would you like to build?",o1:['Website','Phone app','Smart web system','AI / computer vision','Something else'],
+      q1:"Great! What would you like to build?",o1:['Website','Phone app','Smart web system','AI features','Something else'],
       q2:"When would you like to start?",o2:['As soon as possible','Within a month','In 1–3 months','Just exploring'],
       q3:"Describe your project in one line (or tap Skip).",skip:'Skip',
       done:"Perfect, thanks! Send this to Muaz on WhatsApp and he'll get back to you personally:",
@@ -1190,23 +1017,21 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       waMsg:function(a){return "Hi Muaz! I found your portfolio and I'd like to build: "+a.type+".\nTimeline: "+a.time+(a.det?"\nDetails: "+a.det:'')},
       waTopic:function(t){return "Hi Muaz! I found your portfolio and I have a question about "+t+"."},
       act:{startApp:'Start my app',startSys:'Start my system',more:'Read more',wa:'Continue on WhatsApp',waSend:'Send on WhatsApp',mail:'Send by email',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'Al-Minhaj Academy ↗',hire:'Start a project',sec:'Open section'},
-      topic:{about:'you',services:'your web design services',work:'your work',research:'your research',skills:'your skills',contact:'working together',app:'a phone app',system:'a smart web system',cv:'your CV'}
+      topic:{about:'you',services:'your web design services',work:'your work',contact:'working together',app:'a phone app',system:'a smart web system',cv:'your CV'}
     },
     ar:{
-      chips:[['app','تحتاج تطبيق جوال؟'],['system','تحتاج نظام ويب ذكي؟'],['services','خدمات تصميم المواقع'],['work','أعماله'],['hire','ابدأ مشروعك'],['about','من هو معاذ؟'],['skills','المهارات'],['research','الأبحاث'],['contact','التواصل']],
+      chips:[['app','تحتاج تطبيق جوال؟'],['system','تحتاج نظام ويب ذكي؟'],['services','خدمات تصميم المواقع'],['work','أعماله'],['hire','ابدأ مشروعك'],['about','من هو معاذ؟'],['contact','التواصل']],
       greet:"أهلًا وسهلًا! 👋 أنا مساعد معاذ. تحتاج موقعًا أو تطبيق جوال أو نظام ويب ذكي؟ يمكنني إخبارك كيف يبنيها معاذ، وعرض أعماله، أو مساعدتك في بدء مشروعك.",
       app:"نعم! يبني معاذ تطبيقات جوال لأندرويد، وتطبيقات لسطح مكتب ويندوز. مثال: تطبيق أكاديمية المنهاج، بحسابات ودروس فيديو واختبارات ونسخة أندرويد محمية. هل تريد أن تبدأ تطبيقك؟",
       system:"نعم! الأنظمة الذكية على الويب من تخصصه: لوحات تحكم، وإدارة المستخدمين والحسابات، وقواعد بيانات وتقارير، وأنظمة حجز وإدارة، مع مساعدات ذكاء اصطناعي حيث تفيد. هل تريد أن تبدأ نظامك؟",
-      about:"معاذ مصمم مواقع ومطوّر متكامل، ومؤسس Shaheen Vision، وطالب دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية يبحث في الرؤية الحاسوبية. يتحدث العربية والإنجليزية والتركية.",
-      services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• أنظمة ويب ذكية ولوحات تحكم\n• تطبيقات جوال لأندرويد، وتطبيقات ويندوز\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدون ورؤية حاسوبية",
+      about:"معاذ مصمم مواقع وتطبيقات ومطوّر متكامل، ومؤسس Shaheen Vision. يتولى المشروع من أول تصميم حتى الإطلاق.",
+      services:"يصمّم ويبني:\n• تصميم الواجهات وتجربة المستخدم\n• مواقع متجاوبة مع كل الشاشات\n• أنظمة ويب ذكية ولوحات تحكم\n• تطبيقات جوال لأندرويد، وتطبيقات ويندوز\n• مواقع بالعربية والإنجليزية والتركية بتخطيط صحيح من اليمين إلى اليسار\n• ميزات ذكاء اصطناعي: مساعدو محادثة وبحث ذكي",
       work:"منتجان يعملان الآن: Shaheen Vision، موقع شركة ناشئة لتحليلات الفيديو بالذكاء الاصطناعي بثلاث لغات، وأكاديمية المنهاج، منصة تعليمية تعمل كموقع وتطبيق أندرويد وتطبيق ويندوز. إضافةً إلى هذا الموقع ثنائي اللغة طبعًا.",
-      research:"يبحث في الرؤية الحاسوبية لصور المجهر: تقطيع الخلايا وتتبّعها، ومنها التتبّع الصفري بالنماذج التأسيسية. لديه 3 أوراق في مؤتمرات IEEE (SIU 2025 وSIU 2026 وUBMK 2026).",
-      skills:"مجالاته الرئيسية:\n• تصميم الواجهات وتجربة المستخدم\n• المواقع وأنظمة الويب الذكية\n• تطبيقات الجوال وسطح المكتب\n• الذكاء الاصطناعي والرؤية الحاسوبية\n• الأنظمة المدمجة والروبوتات\n• الإلكترونيات وتصميم الدوائر المطبوعة",
       contact:"أسرع طريقة هي واتساب: ‎+90 535 251 36 16‎. ويمكنك أيضًا مراسلته على "+MAIL+" أو التواصل عبر LinkedIn.",
-      cv:"تجد تعليمه وخبراته وأبحاثه كلها في هذه الصفحة. وللحصول على السيرة الذاتية كاملة، اطلبها من معاذ عبر واتساب أو البريد الإلكتروني.",
+      cv:"للحصول على السيرة الذاتية، اطلبها من معاذ عبر واتساب أو البريد الإلكتروني.",
       thanks:"العفو! هل من شيء آخر أساعدك به؟",
       fallback:"لم أفهم سؤالك تمامًا. جرّب أحد هذه المواضيع، أو اسأل معاذ مباشرة عبر واتساب.",
-      q1:"رائع! ماذا تريد أن تبني؟",o1:['موقع إلكتروني','تطبيق جوال','نظام ويب ذكي','ذكاء اصطناعي / رؤية حاسوبية','شيء آخر'],
+      q1:"رائع! ماذا تريد أن تبني؟",o1:['موقع إلكتروني','تطبيق جوال','نظام ويب ذكي','ميزات بالذكاء الاصطناعي','شيء آخر'],
       q2:"متى تريد أن تبدأ؟",o2:['في أقرب وقت','خلال شهر','خلال 1–3 أشهر','أستكشف الخيارات فقط'],
       q3:"صِف مشروعك في سطر واحد (أو اضغط تخطٍّ).",skip:'تخطٍّ',
       done:"ممتاز، شكرًا لك! أرسل هذا إلى معاذ عبر واتساب وسيردّ عليك شخصيًا:",
@@ -1214,7 +1039,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       waMsg:function(a){return "مرحبًا! وجدت موقعك الشخصي وأودّ بناء: "+a.type+".\nالموعد: "+a.time+(a.det?"\nالتفاصيل: "+a.det:'')},
       waTopic:function(t){return "مرحبًا! وجدت موقعك الشخصي ولديّ سؤال عن "+t+"."},
       act:{startApp:'ابدأ تطبيقي',startSys:'ابدأ نظامي',more:'اقرأ المزيد',wa:'أكمل عبر واتساب',waSend:'أرسل عبر واتساب',mail:'أرسل بالبريد',li:'LinkedIn',sh:'Shaheen Vision ↗',mh:'أكاديمية المنهاج ↗',hire:'ابدأ مشروعًا',sec:'افتح القسم'},
-      topic:{about:'خبراتك',services:'خدمات تصميم المواقع',work:'أعمالك',research:'أبحاثك',skills:'مهاراتك',contact:'العمل معًا',app:'تطبيق جوال',system:'نظام ويب ذكي',cv:'سيرتك الذاتية'}
+      topic:{about:'خبراتك',services:'خدمات تصميم المواقع',work:'أعمالك',contact:'العمل معًا',app:'تطبيق جوال',system:'نظام ويب ذكي',cv:'سيرتك الذاتية'}
     }
   };
   var KW=[
@@ -1224,8 +1049,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     ['contact',['contact','whatsapp','email','e-mail','mail','phone','number','call','reach','linkedin','تواصل','واتس','ايميل','بريد','رقم','هاتف','اتصال','جوال']],
     ['hire',['hire','build','project','start','work with','freelance','need a','want a','i want','order','مشروع','اريد','ابغى','بدي','احتاج','توظيف','اطلب','اعمل معك','ابني','بناء']],
     ['work',['portfolio','your work','his work','example','sample','shaheen','minhaj','client','اعمال','اعماله','نماذج','امثله','شاهين','المنهاج','منهاج']],
-    ['research','research,paper,publication,phd,ph.d,cell,microscopy,ieee,thesis,بحث,ابحاث,دكتوراه,ورقه,اوراق,منشور,خلايا,مجهر'.split(',')],
-    ['skills','skill,tech,stack,tool,react,next,python,language,framework,مهار,تقنيات,ادوات,برمجه,لغات'.split(',')],
+    ['services','skill,tech,stack,tool,react,next,python,language,framework,مهار,تقنيات,ادوات,برمجه,لغات'.split(',')],
     ['services','service,design,website,site,web,app,develop,landing,store,shop,ui,ux,خدم,تصميم,موقع,مواقع,تطبيق,برمج,متجر,ويب'.split(',')],
     ['about','who,about,muaz,yourself,background,من هو,من انت,عن,معاذ,نبذه,خلفيه'.split(',')],
     ['thanks','thank,thx,great,awesome,شكر,ممتاز,رائع,جميل'.split(',')],
@@ -1270,12 +1094,10 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       case 'about':addBot(T.about,[go('about'),waAct('about')]);break;
       case 'services':addBot(T.services,[go('services'),{label:a.hire,fn:function(){addMe(a.hire);startHire()}}]);break;
       case 'work':addBot(T.work,[{label:a.sh,href:'https://mearrimuaz.github.io/shaheen-vision/'},{label:a.mh,href:'https://alminhaj-academy.vercel.app/'},go('work')]);break;
-      case 'research':addBot(T.research,[go('publications'),waAct('research')]);break;
-      case 'skills':addBot(T.skills,[go('skills')]);break;
       case 'contact':addBot(T.contact,[waAct('contact'),{label:a.mail,href:'mailto:'+MAIL},{label:a.li,href:'https://www.linkedin.com/in/muaz-mearri'}]);break;
       case 'app':addBot(T.app,[{label:a.startApp,fn:function(){addMe(a.startApp);startWith(T.o1[1])}},{label:a.mh,href:'https://alminhaj-academy.vercel.app/'},waAct('app')]);break;
       case 'system':addBot(T.system,[{label:a.startSys,fn:function(){addMe(a.startSys);startWith(T.o1[2])}},go('services'),waAct('system')]);break;
-      case 'cv':addBot(T.cv,[waAct('cv'),{label:a.mail,href:'mailto:'+MAIL},go('experience')]);break;
+      case 'cv':addBot(T.cv,[waAct('cv'),{label:a.mail,href:'mailto:'+MAIL},go('about')]);break;
       case 'hire':startHire();return;
       case 'thanks':addBot(T.thanks);break;
       case 'greet':addBot(T.greet);break;
@@ -1344,8 +1166,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
   /* ---------- orbiting labels (swap text every few seconds) ---------- */
   var PINGS={
-    en:[['Web Design','Mobile Apps','UI / UX','AI Vision'],['Smart Systems','Android & Windows','Arabic & English','Chatbots'],['Open to projects','Websites & Apps','EN · AR · TR','Ph.D. researcher']],
-    ar:[['تصميم المواقع','تطبيقات الجوال','واجهات المستخدم','رؤية بالذكاء الاصطناعي'],['أنظمة ذكية','أندرويد وويندوز','عربي وإنجليزي','مساعدات ذكية'],['متاح للمشاريع','مواقع وتطبيقات','EN · AR · TR','باحث دكتوراه']]
+    en:[['Web Design','Mobile Apps','UI / UX','AI Features'],['Smart Systems','Android & Windows','Arabic & English','Chatbots'],['Open to projects','Websites & Apps','Landing Pages','Online Stores']],
+    ar:[['تصميم المواقع','تطبيقات الجوال','واجهات المستخدم','ميزات ذكية'],['أنظمة ذكية','أندرويد وويندوز','عربي وإنجليزي','مساعدات ذكية'],['متاح للمشاريع','مواقع وتطبيقات','صفحات هبوط','متاجر إلكترونية']]
   };
   var pingEls=$$('.orbit .ping'),pSet=0;
   function fillPings(){var set=PINGS[lang()][pSet%3];pingEls.forEach(function(p,i){$('.ping-t',p).textContent=set[i]})}
