@@ -137,6 +137,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 @keyframes ping{to{transform:scale(3);opacity:0}}
 .hi{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:500;color:var(--muted);margin:0 0 12px}
 .hi b{font-family:var(--display);font-weight:800}
+[lang="ar"] .hi b,[lang="ar"] .logo span,[lang="ar"] .big{font-family:Cairo,sans-serif}
 .shim,.hi b,.tw{background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent3),var(--accent2),var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
 @keyframes shimmer{to{background-position:-250% 0}}
 .wave{display:inline-block;animation:wave 2.6s ease-in-out infinite;transform-origin:70% 70%}
@@ -566,7 +567,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
 <header id="top">
   <div class="container nav">
-    <a class="logo" href="#home" aria-label="Muaz Mearri, home" data-ar-aria="Muaz Mearri، الصفحة الرئيسية"><b aria-hidden="true">MM</b><span aria-hidden="true">Muaz Mearri</span></a>
+    <a class="logo" href="#home" aria-label="Muaz Mearri, home" data-ar-aria="معاذ معري، الصفحة الرئيسية"><b aria-hidden="true">MM</b><span aria-hidden="true" data-ar="معاذ معري">Muaz Mearri</span></a>
     <div class="nav-right">
       <nav aria-label="Main" data-ar-aria="القائمة الرئيسية">
         <ul class="links" id="links">
@@ -598,7 +599,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
       <div class="hero-grid">
         <div>
           <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-ar="مصمم مواقع وتطبيقات · مؤسس Shaheen Vision · باحث دكتوراه في جامعة إسطنبول التقنية">Web &amp; App Designer · Founder of Shaheen Vision · Ph.D. Researcher at ITU</span></span>
-          <p class="hi" data-ar="مرحبًا، أنا <b>Muaz Mearri</b> <span class='wave'>👋</span>">Hi, I'm <b>Muaz Mearri</b> <span class="wave">👋</span></p>
+          <p class="hi" data-ar="مرحبًا، أنا <b>معاذ معري</b> <span class='wave'>👋</span>">Hi, I'm <b>Muaz Mearri</b> <span class="wave">👋</span></p>
           <h1><span data-ar="أصمّم وأبني">I design &amp; build</span><span class="tw-line"><span class="tw" id="heroTw"></span><span class="caret" aria-hidden="true"></span></span></h1>
           <p class="lede sub" id="heroSub" aria-live="polite"></p>
           <div class="cta">
@@ -722,7 +723,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
             <div class="screen s-pf">
               <span class="pill">EN | ع</span>
               <span class="nd" style="left:62%;top:22%"></span><span class="nd" style="left:74%;top:40%;animation-delay:.6s"></span><span class="nd" style="left:86%;top:26%;animation-delay:1.2s"></span><span class="nd" style="left:80%;top:60%;animation-delay:1.8s"></span>
-              <div class="big">Muaz<br>Mearri</div><div class="ln"></div><div class="ln"></div>
+              <div class="big" data-ar="معاذ<br>معري">Muaz<br>Mearri</div><div class="ln"></div><div class="ln"></div>
               <span class="bub"></span>
             </div>
           </div>
@@ -866,7 +867,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 
 <footer>
   <div class="container foot">
-    <span>&copy; 2026 Muaz Mearri · <span data-ar="صُمّم وبُني يدويًا بعناية.">Designed &amp; hand-coded with care.</span></span>
+    <span>&copy; 2026 <span data-ar="معاذ معري">Muaz Mearri</span> · <span data-ar="صُمّم وبُني يدويًا بعناية.">Designed &amp; hand-coded with care.</span></span>
     <span class="foot-links">
       <a href="https://github.com/mearrimuaz" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg></a>
       <a href="https://www.linkedin.com/in/muaz-mearri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg></a>
@@ -917,7 +918,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   /* ---------- i18n ---------- */
   var META={
     en:{title:'Muaz Mearri — Web & App Designer, Developer & Computer Vision Researcher',desc:'Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.'},
-    ar:{title:'Muaz Mearri — مصمم ومطوّر مواقع وتطبيقات وباحث في الرؤية الحاسوبية',desc:'أصمّم وأبني مواقع وتطبيقات لا تُنسى. مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية.'}
+    ar:{title:'معاذ معري — مصمم ومطوّر مواقع وتطبيقات وباحث في الرؤية الحاسوبية',desc:'أصمّم وأبني مواقع وتطبيقات لا تُنسى. مؤسس Shaheen Vision وباحث دكتوراه في الرؤية الحاسوبية بجامعة إسطنبول التقنية.'}
   };
   var WORDS={
     en:['Web Design','App Design','UI/UX Design','Full-Stack Web Apps','Mobile & Desktop Apps','Computer Vision','AI Video Analytics','Embedded AI & Robotics'],
