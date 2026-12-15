@@ -7,7 +7,6 @@
 <meta name="description" content="Muaz Mearri designs and builds memorable websites and apps. Founder of Shaheen Vision and Ph.D. researcher in computer vision at Istanbul Technical University.">
 <meta property="og:title" content="Muaz Mearri — Web Designer, Developer &amp; Computer Vision Researcher">
 <meta property="og:description" content="Memorable websites and apps, with real AI inside. Bilingual English / Arabic.">
-<meta property="og:image" content="https://mearrimuaz.github.io/muazmearri/muaz_face.png">
 <meta name="theme-color" content="#08080d">
 <script>
 /* set theme + language before paint */
@@ -178,6 +177,45 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .rings .sweep{transform-box:view-box;transform-origin:center;animation:turn 7s linear infinite}
 .rings .s0{stop-color:var(--accent);stop-opacity:0}.rings .s1{stop-color:var(--accent);stop-opacity:.5}
 .lens{position:absolute;inset:22%;border-radius:50%}
+.scenes{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:5px solid var(--bg);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--accent2) 30%,#0c0c14),#07070c 72%)}
+.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.8) rotate(-8deg);filter:blur(8px);transition:opacity .7s var(--ease),transform .9s var(--spring),filter .7s}
+.sc.on{opacity:1;transform:none;filter:none}
+.mw{width:64%;border-radius:10px;background:#f7f7fb;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+.mw-bar{display:flex;gap:4px;padding:6px 8px;background:#e6e6ef}.mw-bar i{width:6px;height:6px;border-radius:50%;background:#ff5f57}.mw-bar i:nth-child(2){background:#febc2e}.mw-bar i:nth-child(3){background:#28c840}
+.mw-hero{margin:8px;height:64px;border-radius:7px;background:linear-gradient(120deg,var(--accent),var(--accent2));position:relative;padding:10px}
+.mw-hero b{display:block;height:7px;width:62%;border-radius:4px;background:rgba(255,255,255,.95);margin-bottom:6px}.mw-hero b+b{width:40%;opacity:.7}
+.mw-hero span{position:absolute;left:10px;bottom:9px;width:34px;height:12px;border-radius:6px;background:#fff;animation:pp 2s infinite}
+.mw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 8px 10px}.mw-row u{height:26px;border-radius:5px;background:#e4e4ef}
+.sc-web.on .mw-row u{animation:pop .5s var(--spring) both}.sc-web.on .mw-row u:nth-child(2){animation-delay:.12s}.sc-web.on .mw-row u:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{transform:scale(0)}}
+.sc-map svg{width:80%;overflow:visible}
+.sc-map path{fill:color-mix(in srgb,var(--accent) 30%,transparent);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:0}
+.sc-map.on path{animation:draw 2.4s ease both}
+@keyframes draw{from{stroke-dashoffset:1000;fill-opacity:0}60%{fill-opacity:0}}
+.city circle{fill:var(--accent3)}.city .ring{fill:none;stroke:var(--accent3);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:cping 2s ease-out infinite;animation-delay:calc(var(--d) * .35s)}
+@keyframes cping{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+.map-flag{position:absolute;bottom:17%;width:34px;height:23px;border-radius:4px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.5)}.map-flag svg{width:100%;height:100%;display:block}
+.ph2{width:30%;aspect-ratio:9/18;border-radius:16px;background:#111;padding:4px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.15);animation:float 4s ease-in-out infinite}
+.ph2-s{height:100%;border-radius:12px;background:#f7f7fb;overflow:hidden;position:relative}
+.ph2-s em{display:block;height:22%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.ph2-s i{display:block;margin:8% 9% 0;height:13%;border-radius:6px;background:#e4e4ef}.ph2-s i:nth-of-type(2){width:70%}
+.ph2-s b{position:absolute;left:9%;right:9%;bottom:6%;height:8%;border-radius:99px;background:var(--accent2)}
+.notif{position:absolute;top:26%;right:26%;font-size:1.3rem;animation:bell 1.6s ease-in-out infinite}
+@keyframes bell{0%,60%,100%{transform:none}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-14deg)}}
+.db{width:66%;border-radius:10px;background:#12121c;border:1px solid rgba(255,255,255,.12);padding:10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+.db-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.db-top b{width:40%;height:7px;border-radius:4px;background:rgba(255,255,255,.7)}.db-top span{width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--accent) 0 70%,rgba(255,255,255,.15) 0)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:70px}
+.bars i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform-origin:bottom;transform:scaleY(0)}
+.sc-dash.on .bars i{animation:grow .8s var(--spring) forwards;animation-delay:calc(var(--k) * .1s + .2s)}
+@keyframes grow{to{transform:scaleY(1)}}
+.cam2{position:relative;width:62%;aspect-ratio:4/3;border-radius:8px;background:linear-gradient(180deg,#1b2a44,#0d1628);overflow:hidden}
+.person{position:absolute;left:36%;bottom:0;width:28%;height:72%}
+.person::before{content:"";position:absolute;left:28%;top:0;width:44%;aspect-ratio:1;border-radius:50%;background:#3d5378}
+.person::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:40% 40% 0 0;background:#3d5378}
+.det{position:absolute;left:30%;top:18%;width:40%;height:80%;border:2px solid var(--accent);border-radius:3px}
+.det::before{content:"person 0.97";position:absolute;top:-13px;left:-2px;background:var(--accent);color:var(--on-accent);font:700 7px/1 var(--mono);padding:2px 4px;border-radius:2px;white-space:nowrap}
+.scan2{position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 35%,transparent));animation:scan 2.4s linear infinite}
+.cam2 i{position:absolute;width:12px;height:12px;border:2px solid #fff;opacity:.8}.cam2 .c1{top:6px;left:6px;border-right:0;border-bottom:0}.cam2 .c2{top:6px;right:6px;border-left:0;border-bottom:0}.cam2 .c3{bottom:6px;left:6px;border-right:0;border-top:0}.cam2 .c4{bottom:6px;right:6px;border-left:0;border-top:0}
 .orbit{position:absolute;inset:0;pointer-events:none;animation:turn 48s linear infinite;z-index:3}
 .slot{position:absolute;inset:0;transform:rotate(var(--sa))}
 .pos{position:absolute;left:var(--r,96%);top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--sa)))}
@@ -480,7 +518,8 @@ section.chat{padding:0}
 body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
 @keyframes chatIn{from{opacity:0;transform:scale(.85) translateY(20px)}}
 .chat-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 22%,transparent));border-bottom:1px solid var(--line)}
-.av{position:relative;width:42px;height:42px;border-radius:50%;flex:none;background:url(profile.jpg) center/cover,var(--accent);border:2px solid var(--card)}
+.av{position:relative;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font:800 .8rem var(--display);border:2px solid var(--card)}
+.av::before{content:"MM"}
 .av::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#25d366;border:2px solid var(--card)}
 .chat-head h2{font-family:var(--body);font-size:1rem;font-weight:700;letter-spacing:0;margin:0;line-height:1.3}
 .chat-head p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
@@ -578,7 +617,13 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
           </svg>
           <div class="lens">
             <span class="ringc" aria-hidden="true"></span>
-            <img src="muaz_face.png" width="1350" height="900" alt="Muaz Mearri with a face-mesh landmark overlay" data-ar-alt="معاذ مع شبكة نقاط ملامح الوجه" fetchpriority="high">
+            <div class="scenes" aria-hidden="true">
+              <div class="sc sc-web on"><div class="mw"><div class="mw-bar"><i></i><i></i><i></i></div><div class="mw-hero"><b></b><b></b><span></span></div><div class="mw-row"><u></u><u></u><u></u></div></div></div>
+              <div class="sc sc-map"><svg viewBox="0 0 250 190"><path d="M28.5 60.1 L37.7 62.4 L43.6 57.5 L51.6 50.2 L53.5 30.4 L67.4 36.1 L83.9 34.4 L103.7 27.8 L120.2 33.7 L136.7 35.4 L156.5 29.4 L176.3 24.5 L196.1 21.9 L215.9 21.9 L241.0 20.9 L229.1 32.8 L224.2 44.3 L209.3 70.0 L204.4 83.9 L196.1 109.6 L169.7 125.1 L146.6 136.0 L123.2 144.0 L93.8 158.1 L64.1 174.6 L58.8 179.3 L44.3 177.0 L24.5 165.7 L19.6 153.2 L25.2 146.6 L31.1 140.0 L42.7 129.1 L44.3 116.9 L50.9 115.2 L46.0 103.7 L30.1 102.4 L27.8 92.1 L26.8 83.9 L28.5 75.6 L23.8 73.3 L24.5 65.8 Z"/><g class="city" style="--d:0"><circle cx="40.7" cy="139.7" r="7" class="ring"/><circle cx="40.7" cy="139.7" r="3"/></g><g class="city" style="--d:1"><circle cx="69.4" cy="50.9" r="7" class="ring"/><circle cx="69.4" cy="50.9" r="3"/></g><g class="city" style="--d:2"><circle cx="54.9" cy="99.4" r="7" class="ring"/><circle cx="54.9" cy="99.4" r="3"/></g><g class="city" style="--d:3"><circle cx="23.8" cy="73.3" r="7" class="ring"/><circle cx="23.8" cy="73.3" r="3"/></g><g class="city" style="--d:4"><circle cx="167.7" cy="79.6" r="7" class="ring"/><circle cx="167.7" cy="79.6" r="3"/></g></svg><span class="map-flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007a3d"/><rect y="13.33" width="30" height="6.67" fill="#000"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(8 10) scale(2.3)"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(15 10) scale(2.3)"/><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.4 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" fill="#ce1126" transform="translate(22 10) scale(2.3)"/></svg></span></div>
+              <div class="sc sc-app"><div class="ph2"><div class="ph2-s"><em></em><i></i><i></i><i></i><b></b></div></div><span class="notif">🔔</span></div>
+              <div class="sc sc-dash"><div class="db"><div class="db-top"><b></b><span></span></div><div class="bars"><i style="--h:45%;--k:0"></i><i style="--h:70%;--k:1"></i><i style="--h:55%;--k:2"></i><i style="--h:85%;--k:3"></i><i style="--h:65%;--k:4"></i><i style="--h:95%;--k:5"></i></div></div></div>
+              <div class="sc sc-ai"><div class="cam2"><span class="person"></span><span class="det"></span><span class="scan2"></span><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div>
+            </div>
           </div>
           <div class="orbit" aria-hidden="true">
             <span class="slot" style="--sa:-60deg"><span class="pos"><span class="ping" style="--c:var(--accent)"><i></i><span class="ping-t">Web Design</span></span></span></span>
@@ -1290,7 +1335,8 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   };
   var pingEls=$$('.orbit .ping'),pSet=0;
   function fillPings(){var set=PINGS[lang()][pSet%3];pingEls.forEach(function(p,i){$('.ping-t',p).textContent=set[i]})}
-  setInterval(function(){if(document.hidden)return;pSet++;pingEls.forEach(function(p){p.classList.add('swap')});setTimeout(function(){fillPings();pingEls.forEach(function(p){p.classList.remove('swap')})},260)},3400);
+  var scs=$$('.sc'),si=0;
+  setInterval(function(){if(document.hidden)return;scs[si].classList.remove('on');si=(si+1)%scs.length;scs[si].classList.add('on');pSet++;pingEls.forEach(function(p){p.classList.add('swap')});setTimeout(function(){fillPings();pingEls.forEach(function(p){p.classList.remove('swap')})},260)},3400);
   langListeners.push(fillPings);
 
   /* ---------- init ---------- */
