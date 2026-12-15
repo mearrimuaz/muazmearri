@@ -130,7 +130,7 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 5%,transparent 75%);opacity:.75}
 [dir="rtl"] .hero::after{background:linear-gradient(270deg,var(--bg) 5%,transparent 75%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;background:var(--chip);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem;font-weight:500;padding:7px 16px 7px 12px;border-radius:99px;margin-bottom:26px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--bg) 80%,var(--chip));border:1px solid var(--line);font-size:.82rem;font-weight:500;padding:7px 16px 7px 12px;border-radius:99px;margin-bottom:26px;color:var(--muted)}
 [dir="rtl"] .badge{padding:7px 12px 7px 16px}
 .pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
 .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 1.8s var(--ease) infinite}
@@ -171,16 +171,20 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .portrait{position:relative;justify-self:end;width:100%;max-width:440px;aspect-ratio:1;container-type:inline-size;animation:fadeUp 1s .5s var(--ease) both}
 .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rings .r{fill:none;stroke:var(--text);stroke-opacity:.14}
-.rings .r1{stroke-dasharray:2 7;stroke-opacity:.4;transform-box:view-box;transform-origin:center;animation:turn 90s linear infinite reverse}
+.rings .r1{stroke-dasharray:2 7;stroke-opacity:.4}
+.rot{position:absolute;border-radius:50%;will-change:transform;pointer-events:none}
+.rot1{inset:1%;border:1.5px dotted color-mix(in srgb,var(--text) 40%,transparent);animation:turn 90s linear infinite reverse}
+.rot3{inset:17%;border:1.5px dashed color-mix(in srgb,var(--accent2) 45%,transparent);animation:turn 30s linear infinite}
+.rots{inset:10%;background:conic-gradient(from 0deg,transparent 0deg,transparent 315deg,color-mix(in srgb,var(--accent) 45%,transparent) 360deg);-webkit-mask:radial-gradient(circle,#000 69%,transparent 70%);mask:radial-gradient(circle,#000 69%,transparent 70%);animation:turn 7s linear infinite}
 .rings .r2{stroke:var(--accent);stroke-opacity:.5}
-.rings .r3{stroke:var(--accent2);stroke-opacity:.3;stroke-dasharray:60 14;transform-box:view-box;transform-origin:center;animation:turn 30s linear infinite}
+.rings .r3{stroke:var(--accent2);stroke-opacity:.3;stroke-dasharray:60 14}
 .rings .ticks line{stroke:var(--text);stroke-opacity:.45;stroke-width:1.5}
-.rings .sweep{transform-box:view-box;transform-origin:center;animation:turn 7s linear infinite}
 .rings .s0{stop-color:var(--accent);stop-opacity:0}.rings .s1{stop-color:var(--accent);stop-opacity:.5}
 .lens{position:absolute;inset:22%;border-radius:50%}
 .scenes{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:5px solid var(--bg);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--accent2) 30%,#0c0c14),#07070c 72%)}
-.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.8) rotate(-8deg);filter:blur(8px);transition:opacity .7s var(--ease),transform .9s var(--spring),filter .7s}
-.sc.on{opacity:1;transform:none;filter:none}
+.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.8) rotate(-8deg);transition:opacity .7s var(--ease),transform .9s var(--spring)}
+.sc.on{opacity:1;transform:none}
+.sc:not(.on) *{animation-play-state:paused!important}
 .mw{width:64%;border-radius:10px;background:#f7f7fb;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
 .mw-bar{display:flex;gap:4px;padding:6px 8px;background:#e6e6ef}.mw-bar i{width:6px;height:6px;border-radius:50%;background:#ff5f57}.mw-bar i:nth-child(2){background:#febc2e}.mw-bar i:nth-child(3){background:#28c840}
 .mw-hero{margin:8px;height:64px;border-radius:7px;background:linear-gradient(120deg,var(--accent),var(--accent2));position:relative;padding:10px}
@@ -217,16 +221,16 @@ html[lang="en"] .lang .l-en,html[lang="ar"] .lang .l-ar{background:var(--text);c
 .det::before{content:"person 0.97";position:absolute;top:-13px;left:-2px;background:var(--accent);color:var(--on-accent);font:700 7px/1 var(--mono);padding:2px 4px;border-radius:2px;white-space:nowrap}
 .scan2{position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 35%,transparent));animation:scan 2.4s linear infinite}
 .cam2 i{position:absolute;width:12px;height:12px;border:2px solid #fff;opacity:.8}.cam2 .c1{top:6px;left:6px;border-right:0;border-bottom:0}.cam2 .c2{top:6px;right:6px;border-left:0;border-bottom:0}.cam2 .c3{bottom:6px;left:6px;border-right:0;border-top:0}.cam2 .c4{bottom:6px;right:6px;border-left:0;border-top:0}
-.orbit{position:absolute;inset:0;pointer-events:none;animation:turn 48s linear infinite;z-index:3}
+.orbit{position:absolute;inset:0;pointer-events:none;animation:turn 48s linear infinite;z-index:3;will-change:transform}
 .slot{position:absolute;inset:0;transform:rotate(var(--sa))}
 .pos{position:absolute;left:var(--r,96%);top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--sa)))}
-.orbit .ping{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,var(--accent));color:var(--text);border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 22px -6px color-mix(in srgb,var(--accent) 60%,transparent);font-size:1rem;font-weight:700;white-space:nowrap;transform:translate(-50%,-50%);animation:keep 48s linear infinite}
+.orbit .ping{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,var(--accent));color:var(--text);border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 8px 18px -8px rgba(0,0,0,.6),0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);font-size:1rem;font-weight:700;white-space:nowrap;transform:translate(-50%,-50%);animation:keep 48s linear infinite}
 .ping i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
 .ping-t{display:inline-block;transition:opacity .25s,transform .25s}
 .ping.swap .ping-t{opacity:0;transform:translateY(6px)}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes keep{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
-.portrait .ringc{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from var(--a,0deg),var(--accent),var(--accent2),var(--accent3),var(--accent));animation:spin 8s linear infinite;filter:blur(1px);opacity:.9}
+.portrait .ringc{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));animation:turn 8s linear infinite;will-change:transform;opacity:.9}
 .portrait .ringc::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
@@ -458,6 +462,7 @@ section.alt .timeline li::before{background:var(--bg2)}
 .group.tile:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--card) 88%,var(--accent))}
 .tile .tn{font-family:var(--mono);font-size:.85rem;color:var(--accent);flex:none}
 .group.tile h3{margin:0;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.off,.off *{animation-play-state:paused!important}
 /* contact */
 .contact h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.98;letter-spacing:-.045em;max-width:14ch}
 [lang="ar"] .contact h2{line-height:1.25}
@@ -610,12 +615,12 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
         <div class="portrait" data-speed="-0.12">
           <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
             <defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>
-            <circle cx="200" cy="200" r="196" class="r r1"/>
             <circle cx="200" cy="200" r="160" class="r r2"/>
-            <circle cx="200" cy="200" r="132" class="r r3"/>
             <g class="ticks"><line x1="200" y1="4" x2="200" y2="18"/><line x1="200" y1="382" x2="200" y2="396"/><line x1="4" y1="200" x2="18" y2="200"/><line x1="382" y1="200" x2="396" y2="200"/></g>
-            <g class="sweep"><path d="M200 200L200 40A160 160 0 0 1 313.1 86.9Z" fill="url(#swg)"/></g>
           </svg>
+          <span class="rot rot1" aria-hidden="true"></span>
+          <span class="rot rot3" aria-hidden="true"></span>
+          <span class="rot rots" aria-hidden="true"></span>
           <div class="lens">
             <span class="ringc" aria-hidden="true"></span>
             <div class="scenes" aria-hidden="true">
@@ -1058,12 +1063,18 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   var lastW=innerWidth,rzT;
   addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rzT);rzT=setTimeout(twStart,400)});
 
+  /* ---------- pause animations off screen ---------- */
+  if('IntersectionObserver' in window){
+    var offIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'120px 0px'});
+    $$('main>section,.hero,.marquee,section').forEach(function(el){offIO.observe(el)});
+  }
+
   /* ---------- pointer effects (desktop only) ---------- */
   if(fine&&!calm){
     var dot=$('.cursor.dot'),ring=$('.cursor.ring'),cx=-100,cy=-100,rx=-100,ry=-100;
-    addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;dot.classList.add('on');ring.classList.add('on')},{passive:true});
+    var cur=false;addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;dot.classList.add('on');ring.classList.add('on');if(!cur){cur=true;requestAnimationFrame(loop)}},{passive:true});
     document.addEventListener('mouseleave',function(){dot.classList.remove('on');ring.classList.remove('on')});
-    (function loop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;dot.style.transform='translate('+cx+'px,'+cy+'px)';ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
+    function loop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;dot.style.transform='translate('+cx+'px,'+cy+'px)';ring.style.transform='translate('+rx+'px,'+ry+'px)';if(Math.abs(cx-rx)+Math.abs(cy-ry)>.3)requestAnimationFrame(loop);else cur=false}
     document.addEventListener('mouseover',function(e){ring.classList.toggle('big',!!e.target.closest('a,button,.work,input,textarea'))});
     $$('.mag').forEach(function(b){
       b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
@@ -1080,7 +1091,9 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   /* ---------- parallax + label scramble ---------- */
   if(!calm){
     var par=$$('[data-speed]');
-    (function pl(){par.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;el.style.translate='0 '+(c*+el.dataset.speed).toFixed(1)+'px'});requestAnimationFrame(pl)})();
+    var plq=false;function pl(){plq=false;par.forEach(function(el){el.style.translate='';var r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;el.style.translate='0 '+(c*+el.dataset.speed).toFixed(1)+'px'})}
+    function plReq(){if(!plq){plq=true;requestAnimationFrame(pl)}}
+    addEventListener('scroll',plReq,{passive:true});addEventListener('resize',plReq);pl();
     if('IntersectionObserver' in window){
       var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*';
       var lio=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -1114,7 +1127,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
   function fire(l,i,t){var o=layers[l][i];o.a=1;if(l>=layers.length-1||t-o.fired<700)return;o.fired=t;
     var next=layers[l+1].length,k=Math.min(next,2+((Math.random()*2)|0));
     for(var c=0;c<k&&pulses.length<160;c++)pulses.push({l:l,i:i,j:(Math.random()*next)|0,p:0,sp:rnd(.0011,.0017)})}
-  function resize(){var r=hero.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);readCol();build();if(!running)draw()}
+  function resize(){var r=hero.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);readCol();build();if(!running)draw()}
   function draw(){
     ctx.clearRect(0,0,W,H);var l,i,o,p,e,k;
     for(l=0;l<edges.length;l++)for(k=0;k<edges[l].length;k++){e=edges[l][k];o=layers[l][e.i];p=layers[l+1][e.j];
@@ -1132,7 +1145,7 @@ body.chat-open .wa-fab{opacity:0;pointer-events:none;transform:scale(.6)}
     ctx.globalAlpha=1;
   }
   function step(t){
-    if(!running)return;var dt=Math.min(40,t-last)||16;last=t;if((++fc&7)===0)readCol();place(t);
+    if(!running)return;if(t-last<15){requestAnimationFrame(step);return}var dt=Math.min(40,t-last)||16;last=t;if((++fc&7)===0)readCol();place(t);
     if(t>nextPass){var m=1+((Math.random()*2)|0);for(var c=0;c<m;c++)fire(0,(Math.random()*layers[0].length)|0,t);nextPass=t+rnd(900,1600)}
     if(fine)for(var l=0;l<layers.length;l++)for(var i=0;i<layers[l].length;i++){var o=layers[l][i],dx=o.x-mx,dy=o.y-my;if(dx*dx+dy*dy<30*30)fire(l,i,t)}
     for(var k=pulses.length-1;k>=0;k--){var s=pulses[k];s.p+=s.sp*dt;if(s.p>=1){pulses.splice(k,1);fire(s.l+1,s.j,t)}}
